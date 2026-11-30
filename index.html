@@ -1742,58 +1742,91 @@
         navigator.clipboard.writeText(textToCopy).then(() => {
           showToast(customToastMsg, 'success');
         }).catch(() => {
-          fallbackCopy(textToCopy, customToastMsg);
+          fallbackCopyText(textToCopy, customToastMsg);
         });
       } else {
-        fallbackCopy(textToCopy, customToastMsg);
+        fallbackCopyText(textToCopy, customToastMsg);
       }
     };
 
-    function fallbackCopy(textToCopy, customToastMsg) {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = textToCopy;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-      showToast(customToastMsg, 'success');
+    function fallbackCopyText(text, customToastMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(customToastMsg, 'success');
+      } catch (e) {
+        showToast('Không thể sao chép tự động, hãy chọn và copy thủ công!', 'error');
+      }
+      document.body.removeChild(ta);
     }
 
-    // -------------------- 4. UI UTILITIES & NAVIGATION --------------------
-    window.showToast = function(msg, type = 'info') {
+    // -------------------- 4. TOAST, THEME & NAVIGATION --------------------
+    window.showToast = function(message, type = 'info') {
       const container = document.getElementById('toast-container');
       if (!container) return;
-      const colors = {
-        success: 'bg-emerald-600 text-white',
-        error: 'bg-rose-600 text-white',
-        info: 'bg-stone-900 dark:bg-white text-white dark:text-stone-900'
+
+      const styles = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-rose-600 text-white border-rose-500',
+        info: 'bg-stone-900 dark:bg-white text-white dark:text-stone-900 border-stone-700 dark:border-stone-200'
       };
-      const el = document.createElement('div');
-      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2 fade-in-up ${colors[type] || colors.info}`;
-      el.innerHTML = `<span>${msg}</span>`;
-      container.appendChild(el);
+      const icons = {
+        success: 'fa-circle-check',
+        error: 'fa-circle-exclamation',
+        info: 'fa-circle-info'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold fade-in-up ${styles[type] || styles.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
       setTimeout(() => {
-        el.classList.add('opacity-0', 'transition-opacity', 'duration-300');
-        setTimeout(() => el.remove(), 300);
-      }, 3200);
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2800);
     };
 
     window.toggleThemeMode = function() {
       const html = document.documentElement;
       const isDark = html.classList.toggle('dark');
+      localStorage.setItem('simbu_theme_mode', isDark ? 'dark' : 'light');
       const icon = document.getElementById('theme-icon');
-      if (icon) icon.className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+      if (icon) {
+        icon.className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+      }
     };
+
+    (function restoreSavedTheme() {
+      const savedTheme = localStorage.getItem('simbu_theme_mode');
+      const html = document.documentElement;
+      if (savedTheme === 'light') {
+        html.classList.remove('dark');
+      } else {
+        html.classList.add('dark');
+      }
+      const icon = document.getElementById('theme-icon');
+      if (icon) {
+        icon.className = html.classList.contains('dark') ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+      }
+    })();
 
     window.handleBrandLogoClick = function() {
       if (isAdminInConsoleMode) {
-        switchConsoleTab('ctab-home-editor');
+        exitAdminConsoleToGuest('home');
       } else {
         navigateTo('home');
       }
     };
 
-    window.navigateTo = function(pageKey, skipScrollTop = false) {
+    window.navigateTo = function(pageKey, skipScrollTop = false, skipPushState = false) {
       if (isAdminInConsoleMode && pageKey !== 'admin-console') {
         exitAdminConsoleToGuest(pageKey);
         return;
@@ -1802,6 +1835,36 @@
       document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(`page-${pageKey}`);
       if (target) target.classList.remove('hidden');
+
+      const ROUTE_MAP = {
+        home: '/',
+        news: '/news',
+        portfolio: '/portfolio',
+        diary: '/secret-diary',
+        about: '/about-me',
+        'admin-console': '/admin-console'
+      };
+      const TITLE_MAP = {
+        home: 'Phelan Amity • Personal space',
+        news: 'News • Phelan Amity',
+        portfolio: 'Portfolio • Phelan Amity',
+        diary: 'Secret Diary • Phelan Amity',
+        about: 'About Me • Phelan Amity',
+        'admin-console': 'Admin Console • Phelan Amity'
+      };
+
+      if (!skipPushState && window.history && window.history.pushState) {
+        const nextPath = ROUTE_MAP[pageKey] || '/';
+        const currentSearch = pageKey === 'news' ? window.location.search : '';
+        if (window.location.pathname !== nextPath) {
+          try {
+            window.history.pushState({ pageKey }, '', `${nextPath}${currentSearch}`);
+          } catch (e) {}
+        }
+      }
+      if (TITLE_MAP[pageKey]) {
+        document.title = TITLE_MAP[pageKey];
+      }
 
       document.querySelectorAll('.nav-pill').forEach(btn => {
         const active = btn.dataset.nav === pageKey;
@@ -1826,6 +1889,25 @@
       }
     };
 
+    function resolveInitialRouteFromPathname() {
+      const path = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+      if (path === '/news') return 'news';
+      if (path === '/portfolio') return 'portfolio';
+      if (path === '/secret-diary' || path === '/diary') return 'diary';
+      if (path === '/about-me' || path === '/about') return 'about';
+      return 'home';
+    }
+
+    window.addEventListener('popstate', (event) => {
+      const targetPage = event.state?.pageKey || resolveInitialRouteFromPathname();
+      if (targetPage === 'diary' && !isDiaryUnlocked) {
+        navigateTo('diary', true, true);
+        renderDiaryViewState();
+      } else {
+        navigateTo(targetPage, true, true);
+      }
+    });
+
     // -------------------- 5. ADMIN CONSOLE MODE SWITCHING --------------------
     window.enterAdminConsole = function() {
       if (currentUser?.role !== 'admin') return;
@@ -1843,6 +1925,8 @@
 
       document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
       document.getElementById('page-admin-console')?.classList.remove('hidden');
+      try { window.history.pushState({ pageKey: 'admin-console' }, '', '/admin-console'); } catch (e) {}
+      document.title = 'Admin Console • Phelan Amity';
       switchConsoleTab('ctab-home-editor');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -4166,7 +4250,8 @@
     updateVietnamHolidayBanner();
     setInterval(updateVietnamHolidayBanner, 1000);
     if (!focusSharedNewsPostFromUrl()) {
-      navigateTo('home', true);
+      const initialRoute = resolveInitialRouteFromPathname();
+      navigateTo(initialRoute, true, true);
     }
     triggerSplashLoader('Đang mở không gian cá nhân...', true);
     initFirebase();
