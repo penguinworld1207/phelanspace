@@ -2,7 +2,13 @@
 <html lang="vi" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Phelan Amity (Simbu) • Personal Space</title>
+  <title>Phelan Amity • Personal space</title>
+
+  <!-- Open Graph Meta Tags for Social Sharing -->
+  <meta id="og-title" property="og:title" content="Phelan Amity • Personal space">
+  <meta id="og-description" property="og:description" content="Không gian cá nhân lưu giữ những góc nhìn, cảm xúc và dự án sáng tạo của Phelan Amity.">
+  <meta id="og-image" property="og:image" content="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=80">
+  <meta property="og:type" content="article">
 
   <!-- Google Fonts: Inter & Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +45,6 @@
       -webkit-tap-highlight-color: transparent;
       -webkit-text-size-adjust: 100%;
     }
-    /* Prevent iOS Safari auto-zoom when focusing inputs/selects/textareas */
     @media screen and (max-width: 768px) {
       input, select, textarea {
         font-size: 16px !important;
@@ -91,7 +96,6 @@
       animation: clickRipple 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(168, 162, 158, 0.4); border-radius: 999px; }
@@ -109,16 +113,10 @@
         <span id="splash-context-label" class="text-[11px] sm:text-xs font-bold tracking-wide text-rose-600 dark:text-rose-400">Đang tải trang...</span>
       </div>
 
-      <!-- Original Logo with Text (Vercel Ready) -->
-      <div class="flex items-center justify-center min-h-[76px] sm:min-h-[100px] px-2">
-        <img id="splash-logo-img" src="./P with logo and text (Transparent).png" alt="Phelan Amity Logo" onerror="this.style.display='none'; document.getElementById('splash-logo-fallback').classList.remove('hidden');" class="max-h-20 sm:max-h-28 w-auto max-w-full object-contain select-none">
-        <div id="splash-logo-fallback" class="hidden flex items-center gap-3">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-rose-600 to-red-800 text-white font-serif font-extrabold text-xl sm:text-2xl flex items-center justify-center shadow-lg">P</div>
-          <div class="text-left">
-            <div class="font-serif text-xl sm:text-3xl font-extrabold tracking-tight text-rose-600">Phelan Amity</div>
-            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-stone-400">Simbu personal space</div>
-          </div>
-        </div>
+      <!-- Pure Logo Only (Clean & Natural, no extra text box) -->
+      <div class="flex items-center justify-center min-h-[84px] sm:min-h-[112px] px-2">
+        <img id="splash-logo-img" src="./P%20with%20logo%20and%20text%20(Transparent).png" alt="Phelan Amity" onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='P with logo and text (Transparent).png';}else{this.style.display='none';document.getElementById('splash-logo-fallback').classList.remove('hidden');}" class="max-h-24 sm:max-h-32 w-auto max-w-full object-contain select-none">
+        <span id="splash-logo-fallback" class="hidden font-serif text-2xl sm:text-4xl font-extrabold tracking-widest uppercase text-stone-900 dark:text-white">PHELAN AMITY</span>
       </div>
 
       <!-- Smooth 0% -> 100% Progress Bar -->
@@ -147,15 +145,15 @@
       <!-- Left: Theme-aware Original P Logo + Brand -->
       <button onclick="handleBrandLogoClick()" class="flex items-center gap-2 sm:gap-3 text-left group min-w-0 focus:outline-none">
         <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-1 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform overflow-hidden shrink-0">
-          <!-- Light Mode: P (Black No Transparent).jpg -->
-          <img id="header-logo-light" src="./P (Black No Transparent).jpg" alt="P Logo Light" onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');" class="block dark:hidden w-full h-full object-contain">
-          <!-- Dark Mode: P (Red No Transparent).png -->
-          <img id="header-logo-dark" src="./P (Red No Transparent).png" alt="P Logo Dark" onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');" class="hidden dark:block w-full h-full object-contain">
+          <!-- Light Mode: P (Black No Transparent).jpg / .png -->
+          <img id="header-logo-light" src="./P%20(Black%20No%20Transparent).jpg" alt="P Logo Light" onload="document.getElementById('header-logo-fallback').classList.add('hidden');" onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='./P%20(Black%20No%20Transparent).png';}else{this.style.display='none';document.getElementById('header-logo-fallback').classList.remove('hidden');}" class="block dark:hidden w-full h-full object-contain">
+          <!-- Dark Mode: P (Red No Transparent).png / .jpg -->
+          <img id="header-logo-dark" src="./P%20(Red%20No%20Transparent).png" alt="P Logo Dark" onload="document.getElementById('header-logo-fallback').classList.add('hidden');" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='./P%20(Red%20No%20Transparent).jpg';}else{this.style.display='none';document.getElementById('header-logo-fallback').classList.remove('hidden');}" class="hidden dark:block w-full h-full object-contain">
           <span id="header-logo-fallback" class="hidden font-serif font-extrabold text-lg sm:text-xl text-stone-900 dark:text-rose-500">P</span>
         </div>
         <div class="leading-tight min-w-0">
-          <div class="font-serif font-bold text-sm sm:text-lg tracking-tight text-stone-900 dark:text-white truncate">Phelan Amity</div>
-          <div class="text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.15em] sm:tracking-[0.18em] text-stone-400 truncate">Simbu • Personal space</div>
+          <div class="font-serif font-bold text-sm sm:text-lg tracking-wide uppercase text-stone-900 dark:text-white truncate">PHELAN AMITY</div>
+          <div class="text-[10px] sm:text-[11px] font-medium tracking-[0.08em] text-stone-400 truncate">Personal space</div>
         </div>
       </button>
 
@@ -306,7 +304,7 @@
             </div>
           </div>
 
-          <!-- Right Column: Full-bleed Hero Cover Image (Appears on top on mobile for visual balance) -->
+          <!-- Right Column: Full-bleed Hero Cover Image -->
           <div class="md:col-span-5 order-1 md:order-2">
             <div class="relative w-full aspect-[16/10] sm:aspect-[4/3] rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden bg-stone-100 dark:bg-neutral-800 border border-stone-200/70 dark:border-neutral-800 shadow-lg">
               <img id="home-hero-image" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Phelan Amity Cover" onerror="this.src='https://placehold.co/1000x750/1c1917/fafaf9?text=Phelan+Amity'" class="w-full h-full object-cover object-center block">
@@ -324,125 +322,7 @@
         <p id="news-emotion-quote" class="font-serif italic text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed">“Cảm xúc là thứ ngôn ngữ không cần phiên dịch, chỉ cần một trái tim biết lắng nghe.” — Trịnh Công Sơn</p>
       </div>
 
-      <div id="news-feed-container" class="space-y-6">
-          <article id="news-news-seed-1" class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 overflow-hidden shadow-sm">
-            <div class="aspect-[16/9] overflow-hidden bg-stone-100 dark:bg-neutral-800">
-              <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Chiều nắng nghiêng qua khung cửa sổ nhỏ" class="w-full h-full object-cover">
-            </div>
-            <div class="p-6 sm:p-8 space-y-4">
-              <div class="flex items-center justify-between text-xs">
-                <span class="px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 font-bold">Góc nhìn</span>
-                <span class="text-stone-400">11:38:40 27/11/2026</span>
-              </div>
-              <h2 class="font-serif text-2xl sm:text-3xl font-bold">Chiều nắng nghiêng qua khung cửa sổ nhỏ</h2>
-              <div class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed break-words">Có những buổi chiều chỉ cần cầm chiếc máy ảnh đi bộ dọc theo những con hẻm cũ ở Sài Gòn cũng đủ thấy lòng nhẹ bẫng. Ánh nắng cuối ngày luôn mang một gam màu rất điện ảnh.</div>
-
-              <!-- Like, Comment & Share Action Bar -->
-              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-stone-100 dark:border-neutral-800">
-                <div class="flex flex-wrap items-center gap-2">
-                  <button onclick="toggleLikeNewsPost('news-seed-1')" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all bg-stone-100 hover:bg-rose-50 dark:bg-neutral-800 text-stone-700 dark:text-stone-200">
-                    <i class="fa-regular fa-heart"></i>
-                    <span>0 Yêu thích</span>
-                  </button>
-                  <button onclick="document.getElementById('comment-input-news-seed-1').focus()" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-stone-100 hover:bg-stone-200 dark:bg-neutral-800 text-stone-700 dark:text-stone-200 flex items-center gap-2">
-                    <i class="fa-regular fa-comment-dots text-amber-600 dark:text-amber-400"></i>
-                    <span>0 Bình luận</span>
-                  </button>
-                </div>
-
-                <!-- Share Dropdown Trigger -->
-                <div class="relative">
-                  <button onclick="toggleShareMenu('news-seed-1')" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-stone-100 hover:bg-stone-200 dark:bg-neutral-800 text-stone-700 dark:text-stone-200 flex items-center gap-2 transition-all">
-                    <i class="fa-solid fa-share-nodes text-sky-600 dark:text-sky-400"></i>
-                    <span>Chia sẻ</span>
-                  </button>
-                  <div id="share-menu-news-seed-1" class="hidden absolute right-0 bottom-full mb-2 w-48 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 shadow-2xl p-1.5 z-30 space-y-1 text-xs font-bold">
-                    <button onclick="shareNewsPost('news-seed-1', 'facebook')" class="w-full px-3 py-2 rounded-xl hover:bg-stone-100 dark:hover:bg-neutral-800 text-left flex items-center gap-2.5 text-blue-600">
-                      <i class="fa-brands fa-facebook w-4"></i>
-                      <span>Facebook</span>
-                    </button>
-                    <button onclick="shareNewsPost('news-seed-1', 'instagram')" class="w-full px-3 py-2 rounded-xl hover:bg-stone-100 dark:hover:bg-neutral-800 text-left flex items-center gap-2.5 text-pink-600">
-                      <i class="fa-brands fa-instagram w-4"></i>
-                      <span>Instagram</span>
-                    </button>
-                    <button onclick="shareNewsPost('news-seed-1', 'download')" class="w-full px-3 py-2 rounded-xl hover:bg-stone-100 dark:hover:bg-neutral-800 text-left flex items-center gap-2.5 text-emerald-600 border-t border-stone-100 dark:border-neutral-800 pt-2">
-                      <i class="fa-solid fa-download w-4"></i>
-                      <span>Tải ảnh (1)</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Comments Thread & Input -->
-              <div class="space-y-3 pt-2">
-                <p class="text-xs text-stone-400 italic">Chưa có bình luận nào. Hãy là người đầu tiên chia sẻ cảm nghĩ!</p>
-                <div class="flex items-center gap-2 pt-1">
-                  <input id="comment-input-news-seed-1" type="text" placeholder="Nhập bình luận..." onkeyup="handleCommentInputKey(event, 'news-seed-1')" class="flex-1 px-4 py-3 rounded-2xl bg-stone-100 dark:bg-neutral-800 border border-stone-200/70 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
-                  <button onclick="submitCommentPost('news-seed-1')" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold shadow-sm transition-all shrink-0">
-                    Gửi
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article id="news-news-seed-2" class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 overflow-hidden shadow-sm">
-            <div class="p-6 sm:p-8 space-y-4">
-              <div class="flex items-center justify-between text-xs">
-                <span class="px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 font-bold">Sáng tạo</span>
-                <span class="text-stone-400">11:38:40 24/11/2026</span>
-              </div>
-              <h2 class="font-serif text-2xl sm:text-3xl font-bold">Khởi động không gian cá nhân Phelan Amity</h2>
-              <div class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed break-words">Chính thức hoàn thiện góc lưu trữ cá nhân phi thương mại. Cảm ơn tất cả bạn bè đã luôn ủng hộ và đồng hành cùng những ý tưởng nhỏ của Simbu!</div>
-
-              <!-- Like, Comment & Share Action Bar -->
-              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-stone-100 dark:border-neutral-800">
-                <div class="flex flex-wrap items-center gap-2">
-                  <button onclick="toggleLikeNewsPost('news-seed-2')" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all bg-stone-100 hover:bg-rose-50 dark:bg-neutral-800 text-stone-700 dark:text-stone-200">
-                    <i class="fa-regular fa-heart"></i>
-                    <span>0 Yêu thích</span>
-                  </button>
-                  <button onclick="document.getElementById('comment-input-news-seed-2').focus()" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-stone-100 hover:bg-stone-200 dark:bg-neutral-800 text-stone-700 dark:text-stone-200 flex items-center gap-2">
-                    <i class="fa-regular fa-comment-dots text-amber-600 dark:text-amber-400"></i>
-                    <span>0 Bình luận</span>
-                  </button>
-                </div>
-
-                <!-- Share Dropdown Trigger -->
-                <div class="relative">
-                  <button onclick="toggleShareMenu('news-seed-2')" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-stone-100 hover:bg-stone-200 dark:bg-neutral-800 text-stone-700 dark:text-stone-200 flex items-center gap-2 transition-all">
-                    <i class="fa-solid fa-share-nodes text-sky-600 dark:text-sky-400"></i>
-                    <span>Chia sẻ</span>
-                  </button>
-                  <div id="share-menu-news-seed-2" class="hidden absolute right-0 bottom-full mb-2 w-48 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 shadow-2xl p-1.5 z-30 space-y-1 text-xs font-bold">
-                    <button onclick="shareNewsPost('news-seed-2', 'facebook')" class="w-full px-3 py-2 rounded-xl hover:bg-stone-100 dark:hover:bg-neutral-800 text-left flex items-center gap-2.5 text-blue-600">
-                      <i class="fa-brands fa-facebook w-4"></i>
-                      <span>Facebook</span>
-                    </button>
-                    <button onclick="shareNewsPost('news-seed-2', 'instagram')" class="w-full px-3 py-2 rounded-xl hover:bg-stone-100 dark:hover:bg-neutral-800 text-left flex items-center gap-2.5 text-pink-600">
-                      <i class="fa-brands fa-instagram w-4"></i>
-                      <span>Instagram</span>
-                    </button>
-                    <button onclick="shareNewsPost('news-seed-2', 'download')" class="w-full px-3 py-2 rounded-xl hover:bg-stone-100 dark:hover:bg-neutral-800 text-left flex items-center gap-2.5 text-emerald-600 border-t border-stone-100 dark:border-neutral-800 pt-2">
-                      <i class="fa-solid fa-download w-4"></i>
-                      <span>Tải ảnh</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Comments Thread & Input -->
-              <div class="space-y-3 pt-2">
-                <p class="text-xs text-stone-400 italic">Chưa có bình luận nào. Hãy là người đầu tiên chia sẻ cảm nghĩ!</p>
-                <div class="flex items-center gap-2 pt-1">
-                  <input id="comment-input-news-seed-2" type="text" placeholder="Nhập bình luận..." onkeyup="handleCommentInputKey(event, 'news-seed-2')" class="flex-1 px-4 py-3 rounded-2xl bg-stone-100 dark:bg-neutral-800 border border-stone-200/70 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
-                  <button onclick="submitCommentPost('news-seed-2')" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold shadow-sm transition-all shrink-0">
-                    Gửi
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-      </div>
+      <div id="news-feed-container" class="space-y-6"></div>
     </section>
 
     <!-- ==================== PAGE 3: PORTFOLIO (DYNAMIC TAGS) ==================== -->
@@ -457,27 +337,10 @@
         </div>
 
         <!-- Dynamic Filter Tags Bar -->
-        <div id="portfolio-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1.5 rounded-2xl bg-stone-100 dark:bg-neutral-900 border border-stone-200/70 dark:border-neutral-800"><button data-tag="Tất cả" onclick="setPortfolioTagFilter(this.dataset.tag)" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition-all bg-white dark:bg-neutral-800 text-stone-900 dark:text-white shadow-sm">Tất cả</button><button data-tag="Nhiếp ảnh" onclick="setPortfolioTagFilter(this.dataset.tag)" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition-all text-stone-500 hover:text-stone-900 dark:text-stone-400">Nhiếp ảnh</button><button data-tag="Thiết kế đồ họa" onclick="setPortfolioTagFilter(this.dataset.tag)" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition-all text-stone-500 hover:text-stone-900 dark:text-stone-400">Thiết kế đồ họa</button><button data-tag="Ứng dụng Web" onclick="setPortfolioTagFilter(this.dataset.tag)" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition-all text-stone-500 hover:text-stone-900 dark:text-stone-400">Ứng dụng Web</button></div>
+        <div id="portfolio-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1.5 rounded-2xl bg-stone-100 dark:bg-neutral-900 border border-stone-200/70 dark:border-neutral-800"></div>
       </div>
 
-      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div onclick="openPortfolioLightbox('port-seed-1')" class="cursor-pointer group rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
-              <div class="aspect-[4/3] overflow-hidden bg-stone-100 dark:bg-neutral-800 relative">
-                <img src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Nhịp sống Bưu điện Sài Gòn" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-                <div class="space-y-1.5">
-                  <span class="text-[11px] font-bold tracking-wider text-amber-600 dark:text-amber-400">Nhiếp ảnh</span>
-                  <h3 class="font-serif text-xl font-bold">Nhịp sống Bưu điện Sài Gòn</h3>
-                  <p class="text-xs text-stone-500 dark:text-stone-400 line-clamp-2">Bộ ảnh phóng sự đường phố ghi lại khoảnh khắc giao thoa giữa kiến trúc cổ điển và nhịp sống hiện đại tại Quận 1, TP.HCM.</p>
-                </div>
-                <div class="pt-2 border-t border-stone-100 dark:border-neutral-800 text-[11px] text-stone-400 flex items-center gap-1.5">
-                  <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>
-                  <span>Canon EOS • Lightroom</span>
-                </div>
-              </div>
-            </div></div>
+      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
     <!-- ==================== PAGE 4: SECRET DIARY ==================== -->
@@ -519,25 +382,7 @@
           </button>
         </div>
 
-        <div id="diary-entries-container" class="space-y-6">
-          <article class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 sm:p-8 shadow-sm space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 text-xs font-bold">✨ Cảm hứng</span>
-              <span class="text-xs text-stone-400">11:38:40 26/11/2026</span>
-            </div>
-            <h3 class="font-serif text-2xl font-bold">Những đêm thức cùng ánh đèn bàn &amp; chiếc máy ảnh cũ</h3>
-            <div class="grid grid-cols-1  gap-3"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=900&amp;q=80" class="w-full max-h-96 object-cover rounded-2xl border border-stone-200/60 dark:border-neutral-800"></div>
-            <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed whitespace-pre-line">Có những khoảnh khắc chỉ khi thành phố đã ngủ yên, mình mới thực sự nghe rõ nhịp đập của những ý tưởng. Mỗi bức ảnh chụp được không chỉ là ánh sáng đi qua ống kính, mà là mảnh ký ức được giữ lại nguyên vẹn.</p>
-          </article>
-          <article class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 sm:p-8 shadow-sm space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 text-xs font-bold">🌧️ Trầm tư</span>
-              <span class="text-xs text-stone-400">11:38:40 22/11/2026</span>
-            </div>
-            <h3 class="font-serif text-2xl font-bold">Ghi chép nhỏ sau buổi chiều mưa Sài Gòn</h3>
-            
-            <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed whitespace-pre-line">Cơn mưa bất chợt ngang qua mái hiên làm mọi thứ chậm lại một nhịp. Đôi khi sự tĩnh lặng lại là câu trả lời đẹp nhất cho những băn khoăn tuổi trẻ.</p>
-          </article></div>
+        <div id="diary-entries-container" class="space-y-6"></div>
       </div>
     </section>
 
@@ -546,7 +391,6 @@
       <div class="rounded-[2rem] sm:rounded-[2.5rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-8 lg:p-10 shadow-sm">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
           <div class="md:col-span-4 flex flex-col items-center text-center space-y-3 sm:space-y-4">
-            <!-- Avatar Container (Shows uploaded photo if set, otherwise clean blank placeholder) -->
             <div class="relative w-32 h-32 sm:w-44 sm:h-44 lg:w-48 lg:h-48 rounded-[2rem] sm:rounded-[2.25rem] border-2 border-dashed border-stone-300 dark:border-neutral-700 bg-stone-50 dark:bg-neutral-800/60 flex items-center justify-center shadow-inner overflow-hidden">
               <img id="about-avatar-img" src="" alt="Phelan Amity Avatar" class="hidden w-full h-full object-cover object-center">
               <i id="about-avatar-placeholder" class="fa-regular fa-user text-4xl sm:text-6xl text-stone-300 dark:text-neutral-600"></i>
@@ -565,40 +409,25 @@
 
             <p id="about-bio-text" class="text-xs sm:text-sm lg:text-base text-stone-600 dark:text-stone-300 leading-relaxed whitespace-pre-line">Mình là Phelan Amity (biệt danh Simbu). Trang web này là ngôi nhà nhỏ trên internet hoàn toàn phi thương mại, nơi mình tự do lưu giữ những bức ảnh đường phố, các thiết kế đồ họa và những dòng suy ngẫm cá nhân.</p>
 
-            <!-- Dynamic Info Cards Grid (Add/Edit/Delete from Admin Console) -->
-            <div id="about-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 sm:pt-2">
-        <div class="p-3.5 sm:p-4 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 border border-stone-200/70 dark:border-neutral-700/70">
-          <div class="text-[11px] font-bold text-stone-400">Học tập &amp; đam mê</div>
-          <div class="text-xs sm:text-sm font-semibold mt-1">Truyền thông đa phương tiện &amp; Nhiếp ảnh</div>
-        </div>
-        <div class="p-3.5 sm:p-4 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 border border-stone-200/70 dark:border-neutral-700/70">
-          <div class="text-[11px] font-bold text-stone-400">Địa điểm</div>
-          <div class="text-xs sm:text-sm font-semibold mt-1">TP. Hồ Chí Minh, Việt Nam</div>
-        </div></div>
+            <div id="about-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 sm:pt-2"></div>
 
-            <!-- Customizable Email & Social URL Links -->
             <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 pt-2">
               <a id="about-link-email" href="mailto:contact@phelanamity.vn" class="px-4 py-2.5 rounded-2xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold flex items-center gap-2 hover:opacity-90 transition-opacity" target="_blank" rel="noopener noreferrer">
                 <i class="fa-regular fa-envelope"></i>
                 <span id="about-email-label">Liên hệ Email</span>
               </a>
-              <div id="about-social-links-list" class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-xs font-bold flex items-center gap-2 transition-colors">
-                  <i class="fa-brands fa-instagram text-pink-500"></i>
-                  <span>@phelanamity</span>
-                </a>
-              </div>
+              <div id="about-social-links-list" class="flex flex-wrap items-center justify-center md:justify-start gap-2.5"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PAGE 6: ADMIN CONSOLE (LEFT SIDEBAR DESIGN) ==================== -->
+    <!-- ==================== PAGE 6: ADMIN CONSOLE ==================== -->
     <section id="page-admin-console" class="page-section hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-8 fade-in-up">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
 
-        <!-- Left Youthful Sidebar (Responsive Grid on Mobile/Tablet, Sticky Sidebar on Laptop/PC) -->
+        <!-- Left Youthful Sidebar -->
         <aside class="lg:col-span-3 rounded-[1.75rem] sm:rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-4 sm:p-5 shadow-sm lg:sticky lg:top-24 space-y-3.5">
           <div class="flex items-center justify-between lg:block p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-600 text-white space-y-0.5 sm:space-y-1 shadow-md">
             <div>
@@ -608,7 +437,6 @@
             <div class="text-[11px] sm:text-xs opacity-90">Quản trị hệ thống</div>
           </div>
 
-          <!-- Exit Console to Guest View & Sign Out Buttons -->
           <div class="grid grid-cols-2 lg:grid-cols-1 gap-2">
             <button onclick="exitAdminConsoleToGuest()" class="w-full py-2.5 px-3 sm:px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-950 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 sm:gap-2 transition-all">
               <i class="fa-solid fa-eye"></i>
@@ -620,7 +448,6 @@
             </button>
           </div>
 
-          <!-- Console Navigation Tabs (2-col Mobile, 3-col Tablet, 1-col Laptop/PC) -->
           <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5">
             <button data-ctab="ctab-home-editor" onclick="switchConsoleTab('ctab-home-editor')" class="ctab-btn px-3 sm:px-3.5 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold text-left flex items-center gap-2 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-neutral-800 transition-all">
               <i class="fa-solid fa-house-laptop w-4 text-center shrink-0"></i>
@@ -648,7 +475,6 @@
             </button>
           </nav>
 
-          <!-- Quick Live Stats (4-col on Mobile/Tablet, 2-col on Laptop/PC) -->
           <div class="pt-3 border-t border-stone-100 dark:border-neutral-800 grid grid-cols-4 lg:grid-cols-2 gap-2 text-center">
             <div class="p-2 sm:p-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800/70">
               <div id="stat-news-count" class="text-sm sm:text-base font-extrabold text-rose-600">2</div>
@@ -668,7 +494,6 @@
             </div>
           </div>
 
-          <!-- Realtime Cloud Sync Status Pill -->
           <div id="cloud-sync-badge" class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 flex items-center justify-between gap-2 text-[11px]">
             <span class="font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
               <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
@@ -683,7 +508,6 @@
 
           <!-- CONSOLE TAB 1: HOME HERO SYNC EDITOR & CUSTOM EVENTS -->
           <div id="ctab-home-editor" class="console-panel space-y-6 fade-in-up hidden">
-            <!-- Realtime Cloud Database Connector Card -->
             <div id="cloud-config-card" class="rounded-[2rem] bg-gradient-to-br from-sky-50/90 via-white to-violet-50/80 dark:from-sky-950/25 dark:via-neutral-900 dark:to-violet-950/25 border border-sky-200/80 dark:border-sky-800/50 p-6 shadow-sm space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -705,7 +529,6 @@
               </div>
             </div>
 
-            <!-- Hero Live Sync Editor -->
             <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
               <div>
                 <span class="text-[11px] font-bold tracking-wider text-violet-600 dark:text-violet-400">Real-time live sync</span>
@@ -744,7 +567,6 @@
               </div>
             </div>
 
-            <!-- Custom Home Event Creator (With Countdown & Unlimited Image Attachment) -->
             <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
               <div>
                 <h3 class="font-serif text-xl font-bold text-amber-600 dark:text-amber-400">Đặt sự kiện riêng lên Trang chủ (kèm đếm ngược &amp; ảnh đính kèm)</h3>
@@ -768,7 +590,6 @@
 
           <!-- CONSOLE TAB 2: NEWS MANAGER -->
           <div id="ctab-news-mgr" class="console-panel space-y-6 fade-in-up">
-            <!-- Dynamic News Tags Manager -->
             <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-3">
               <div>
                 <h3 class="font-serif text-xl font-bold text-rose-600 dark:text-rose-400">Quản lý thẻ chủ đề (Tags) Bảng tin</h3>
@@ -790,7 +611,6 @@
                 <select id="console-news-tag-select" class="px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm font-semibold"></select>
               </div>
 
-              <!-- Rich Text Formatting Toolbar (Bold, Italic, Underline, Color - No Font Change) -->
               <div class="rounded-2xl border border-stone-200 dark:border-neutral-700 bg-stone-50 dark:bg-neutral-800 overflow-hidden">
                 <div class="flex flex-wrap items-center gap-1.5 px-3 py-2 border-b border-stone-200 dark:border-neutral-700 bg-white/70 dark:bg-neutral-900/60">
                   <button type="button" onmousedown="event.preventDefault(); formatNewsRichText('bold')" class="w-8 h-8 rounded-lg hover:bg-stone-200 dark:hover:bg-neutral-700 text-xs font-extrabold flex items-center justify-center" title="In đậm">
@@ -828,35 +648,12 @@
 
             <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
               <h3 class="font-serif text-xl font-bold">Kiểm duyệt bài viết &amp; chi tiết bình luận</h3>
-              <div id="console-news-inspector-list" class="space-y-4">
-            <div class="p-4 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 border border-stone-200/70 dark:border-neutral-700 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <span class="text-sm font-bold">Chiều nắng nghiêng qua khung cửa sổ nhỏ</span>
-                  <span class="ml-2 text-xs text-stone-400">(0 tim • 0 bình luận)</span>
-                </div>
-                <button onclick="deleteNewsPost('news-seed-1')" class="px-3 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-600 text-xs font-bold shrink-0">Xóa bài hẳn</button>
-              </div>
-              <div class="space-y-1"><div class="flex items-center gap-2 text-[10px]"><span class="font-bold text-stone-400 shrink-0">Source ảnh #1:</span><input readonly="" value="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" class="flex-1 px-2 py-1 rounded bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-stone-500"><button onclick="copySourceText('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=1000&amp;q=80', true)" class="px-2 py-1 rounded bg-stone-200 dark:bg-neutral-700 font-bold shrink-0">Copy</button></div></div>
-              
-            </div>
-            <div class="p-4 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 border border-stone-200/70 dark:border-neutral-700 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <span class="text-sm font-bold">Khởi động không gian cá nhân Phelan Amity</span>
-                  <span class="ml-2 text-xs text-stone-400">(0 tim • 0 bình luận)</span>
-                </div>
-                <button onclick="deleteNewsPost('news-seed-2')" class="px-3 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-600 text-xs font-bold shrink-0">Xóa bài hẳn</button>
-              </div>
-              
-              
-            </div></div>
+              <div id="console-news-inspector-list" class="space-y-4"></div>
             </div>
           </div>
 
-          <!-- CONSOLE TAB 3: SECRET DIARY, MULTI-KEY GENERATOR, IMAGE UPLOAD & ORDERING -->
+          <!-- CONSOLE TAB 3: SECRET DIARY -->
           <div id="ctab-diary-mgr" class="console-panel space-y-6 fade-in-up hidden">
-            <!-- Key Management -->
             <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
               <div>
                 <h3 class="font-serif text-2xl font-bold text-amber-600 dark:text-amber-400">Quản lý mã Key Secret Diary</h3>
@@ -869,17 +666,9 @@
                   <i class="fa-solid fa-plus mr-1"></i> Tạo Key mới
                 </button>
               </div>
-              <div id="console-diary-keys-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
-        <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/40 flex items-center justify-between gap-2">
-          <div>
-            <div class="font-mono text-sm font-extrabold text-amber-700 dark:text-amber-300">simbubel</div>
-            <div class="text-[11px] text-stone-500">Key mặc định của Simbu</div>
-          </div>
-          <span class="text-[10px] font-bold text-stone-400">Mặc định</span>
-        </div></div>
+              <div id="console-diary-keys-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2"></div>
             </div>
 
-            <!-- Add New Secret Diary with Photo Upload -->
             <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
               <h3 class="font-serif text-xl font-bold">Viết trang Secret Diary mới (hỗ trợ tải ảnh trực tiếp)</h3>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -903,29 +692,7 @@
 
               <div class="pt-4 border-t border-stone-100 dark:border-neutral-800 space-y-3">
                 <h4 class="font-bold text-sm">Sắp xếp &amp; quản lý các trang Secret Diary</h4>
-                <div id="console-diary-entries-list" class="space-y-2.5">
-        <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 flex items-center justify-between gap-2 text-xs">
-          <div>
-            <span class="font-bold">Những đêm thức cùng ánh đèn bàn &amp; chiếc máy ảnh cũ</span>
-            <span class="text-stone-400 ml-2">(11:38:40 26/11/2026)</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="moveDiaryEntryOrder('diary-seed-1', -1)" class="w-7 h-7 rounded-lg bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700"><i class="fa-solid fa-arrow-up"></i></button>
-            <button onclick="moveDiaryEntryOrder('diary-seed-1', 1)" class="w-7 h-7 rounded-lg bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700"><i class="fa-solid fa-arrow-down"></i></button>
-            <button onclick="deleteDiaryEntry('diary-seed-1')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-600 font-bold">Xóa</button>
-          </div>
-        </div>
-        <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 flex items-center justify-between gap-2 text-xs">
-          <div>
-            <span class="font-bold">Ghi chép nhỏ sau buổi chiều mưa Sài Gòn</span>
-            <span class="text-stone-400 ml-2">(11:38:40 22/11/2026)</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="moveDiaryEntryOrder('diary-seed-2', -1)" class="w-7 h-7 rounded-lg bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700"><i class="fa-solid fa-arrow-up"></i></button>
-            <button onclick="moveDiaryEntryOrder('diary-seed-2', 1)" class="w-7 h-7 rounded-lg bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700"><i class="fa-solid fa-arrow-down"></i></button>
-            <button onclick="deleteDiaryEntry('diary-seed-2')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-600 font-bold">Xóa</button>
-          </div>
-        </div></div>
+                <div id="console-diary-entries-list" class="space-y-2.5"></div>
               </div>
             </div>
           </div>
@@ -938,7 +705,6 @@
                 <p class="text-xs text-stone-500 mt-0.5">Toàn bộ thông tin tài khoản do khách đăng ký (Họ tên, Nickname, Username, Email) được nạp tự động về đây để Admin điều khiển, thêm mới hoặc xóa.</p>
               </div>
 
-              <!-- Admin Add Guest Account Form -->
               <div class="p-4 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 border border-stone-200 dark:border-neutral-700 space-y-3">
                 <p class="text-xs font-bold text-stone-500">Thêm tài khoản Guest thủ công</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -953,39 +719,36 @@
                 </div>
               </div>
 
-              <div id="console-guest-accounts-list" class="space-y-3"><p class="text-xs text-stone-400 italic">Chưa có tài khoản Guest nào đăng ký.</p></div>
+              <div id="console-guest-accounts-list" class="space-y-3"></div>
             </div>
           </div>
 
           <!-- CONSOLE TAB 5: MERGED NEWS NOTIFICATIONS & ANONYMOUS GUEST LOGS -->
           <div id="ctab-anon-logs" class="console-panel space-y-6 fade-in-up hidden">
-            <!-- Section A: Real-time News Interactions & Direct Admin Reply -->
             <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[10px] font-bold">Real-time News feed</span>
                   <h3 class="font-serif text-2xl font-bold mt-1">Thông báo tương tác News &amp; phản hồi nhanh</h3>
-                  <p class="text-xs text-stone-500 mt-0.5">Tự động nhận thông báo khi có Guest thả tim hoặc bình luận trên tab News. Admin có thể phản hồi trực tiếp ngay tại đây.</p>
+                  <p class="text-xs text-stone-500 mt-0.5">Tự động nhận thông báo khi có Guest thả tim hoặc bình luận trên tab News.</p>
                 </div>
                 <button onclick="markAllNotificationsRead()" class="px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold hover:opacity-80">Đánh dấu đã đọc tất cả</button>
               </div>
-              <div id="console-news-notifications-list" class="space-y-3"><p class="text-xs text-stone-400 italic">Chưa có thông báo tương tác nào từ tab News.</p></div>
+              <div id="console-news-notifications-list" class="space-y-3"></div>
             </div>
 
-            <!-- Section B: Immutable Anonymous Guest Legal Audit Log -->
             <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
               <div>
                 <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-[10px] font-bold">Immutable audit trail</span>
                 <h3 class="font-serif text-xl font-bold mt-1">Hồ sơ khai báo pháp lý của Guest ẩn danh</h3>
-                <p class="text-xs text-stone-500 mt-0.5">Lưu trữ toàn bộ thông tin định danh (Họ tên, Nickname, Ngày sinh, SĐT, Email) của khách chưa có tài khoản khi bình luận. Dữ liệu log được khóa bảo toàn (không thể xóa ở cả Guest lẫn Admin).</p>
+                <p class="text-xs text-stone-500 mt-0.5">Lưu trữ toàn bộ thông tin định danh của khách chưa có tài khoản khi bình luận.</p>
               </div>
-              <div id="console-anon-logs-list" class="space-y-3"><p class="text-xs text-stone-400 italic">Chưa có lịch sử bình luận ẩn danh nào.</p></div>
+              <div id="console-anon-logs-list" class="space-y-3"></div>
             </div>
           </div>
 
-          <!-- CONSOLE TAB 6: PORTFOLIO (DYNAMIC TAGS & UNLIMITED UPLOAD) & ABOUT ME SYNC EDITOR -->
+          <!-- CONSOLE TAB 6: PORTFOLIO & ABOUT ME SYNC EDITOR -->
           <div id="ctab-port-mgr" class="console-panel hidden space-y-6 fade-in-up">
-            <!-- Dynamic Portfolio Tags Manager -->
             <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
               <div>
                 <h3 class="font-serif text-2xl font-bold text-amber-600 dark:text-amber-400">Quản lý thẻ (Tags) &amp; tác phẩm Portfolio</h3>
@@ -998,26 +761,13 @@
                   <i class="fa-solid fa-tag mr-1"></i> Thêm thẻ
                 </button>
               </div>
-              <div id="console-portfolio-tags-list" class="flex flex-wrap gap-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/50 text-xs font-bold text-amber-700 dark:text-amber-300">
-            <span>#Nhiếp ảnh</span>
-            <button data-tag="Nhiếp ảnh" onclick="removePortfolioTag(this.dataset.tag)" class="hover:text-rose-600"><i class="fa-solid fa-xmark"></i></button>
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/50 text-xs font-bold text-amber-700 dark:text-amber-300">
-            <span>#Thiết kế đồ họa</span>
-            <button data-tag="Thiết kế đồ họa" onclick="removePortfolioTag(this.dataset.tag)" class="hover:text-rose-600"><i class="fa-solid fa-xmark"></i></button>
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/50 text-xs font-bold text-amber-700 dark:text-amber-300">
-            <span>#Ứng dụng Web</span>
-            <button data-tag="Ứng dụng Web" onclick="removePortfolioTag(this.dataset.tag)" class="hover:text-rose-600"><i class="fa-solid fa-xmark"></i></button>
-          </span></div>
+              <div id="console-portfolio-tags-list" class="flex flex-wrap gap-2"></div>
 
-              <!-- Add Portfolio Item Form -->
               <div class="pt-4 border-t border-stone-100 dark:border-neutral-800 space-y-3">
                 <h4 class="font-bold text-sm">Đăng tác phẩm Portfolio mới</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <input id="port-title-input" type="text" placeholder="Tên tác phẩm / dự án..." class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm">
-                  <select id="port-tag-select" class="px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm"><option value="Nhiếp ảnh">Nhiếp ảnh</option><option value="Thiết kế đồ họa">Thiết kế đồ họa</option><option value="Ứng dụng Web">Ứng dụng Web</option></select>
+                  <select id="port-tag-select" class="px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm"></select>
                 </div>
                 <input id="port-tools-input" type="text" placeholder="Công cụ / thiết bị thực hiện (VD: Canon EOS, Figma...)" class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm">
                 <textarea id="port-desc-input" rows="3" placeholder="Mô tả chi tiết câu chuyện phía sau tác phẩm..." class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm"></textarea>
@@ -1031,14 +781,7 @@
                 <div id="portfolio-attachments-preview" class="flex flex-wrap gap-2"></div>
               </div>
 
-              <div id="console-portfolio-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-        <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 flex items-center justify-between gap-2 text-xs">
-          <div>
-            <span class="font-bold text-amber-600">[Nhiếp ảnh]</span>
-            <span class="font-bold ml-1">Nhịp sống Bưu điện Sài Gòn</span>
-          </div>
-          <button onclick="deletePortfolioItem('port-seed-1')" class="text-rose-600 font-bold">Xóa</button>
-        </div></div>
+              <div id="console-portfolio-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
             </div>
 
             <!-- About Me Two-Way Sync Editor -->
@@ -1048,7 +791,6 @@
                 <h3 class="font-serif text-xl font-bold">Chỉnh sửa thông tin trang About Me</h3>
               </div>
 
-              <!-- Avatar Upload & Sync Control -->
               <div class="p-4 rounded-2xl bg-stone-50 dark:bg-neutral-800/60 border border-stone-200/70 dark:border-neutral-700 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Ảnh đại diện cá nhân (Avatar About Me)</label>
@@ -1088,7 +830,6 @@
                 <textarea id="edit-about-bio" rows="3" oninput="liveSyncAboutConfig()" class="mt-1 w-full px-4 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm"></textarea>
               </div>
 
-              <!-- Dynamic About Cards Manager (Add / Edit / Delete) -->
               <div class="p-4 rounded-2xl bg-stone-50 dark:bg-neutral-800/60 border border-stone-200/70 dark:border-neutral-700 space-y-3">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-bold text-stone-600 dark:text-stone-300">Các thẻ thông tin nổi bật (Thêm / sửa / xóa linh hoạt)</span>
@@ -1100,25 +841,9 @@
                     + Thêm thẻ
                   </button>
                 </div>
-                <div id="console-about-cards-list" class="space-y-2">
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200/70 dark:border-neutral-700">
-              <input type="text" value="Học tập &amp; đam mê" oninput="updateAboutInfoCard(0, 'label', this.value)" class="sm:col-span-4 px-3 py-1.5 rounded-lg bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs font-bold">
-              <input type="text" value="Truyền thông đa phương tiện &amp; Nhiếp ảnh" oninput="updateAboutInfoCard(0, 'value', this.value)" class="sm:col-span-7 px-3 py-1.5 rounded-lg bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs">
-              <button type="button" onclick="removeAboutInfoCard(0)" class="sm:col-span-1 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-600 text-xs font-bold" title="Xóa thẻ">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200/70 dark:border-neutral-700">
-              <input type="text" value="Địa điểm" oninput="updateAboutInfoCard(1, 'label', this.value)" class="sm:col-span-4 px-3 py-1.5 rounded-lg bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs font-bold">
-              <input type="text" value="TP. Hồ Chí Minh, Việt Nam" oninput="updateAboutInfoCard(1, 'value', this.value)" class="sm:col-span-7 px-3 py-1.5 rounded-lg bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs">
-              <button type="button" onclick="removeAboutInfoCard(1)" class="sm:col-span-1 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-600 text-xs font-bold" title="Xóa thẻ">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
-            </div>
-                </div>
+                <div id="console-about-cards-list" class="space-y-2"></div>
               </div>
 
-              <!-- Custom Email & Multiple Social Links Editor -->
               <div class="p-4 rounded-2xl bg-stone-50 dark:bg-neutral-800/60 border border-stone-200/70 dark:border-neutral-700 space-y-3">
                 <span class="text-xs font-bold text-stone-600 dark:text-stone-300">Liên kết Email &amp; danh sách đường dẫn cá nhân / Social Media</span>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-stone-200/70 dark:border-neutral-700">
@@ -1132,7 +857,6 @@
                   </div>
                 </div>
 
-                <!-- Add New Social / External Link -->
                 <div class="space-y-2">
                   <label class="text-[11px] font-bold text-stone-500">Thêm đường dẫn liên kết mới (Instagram, Facebook, Threads, YouTube, Portfolio...)</label>
                   <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -1144,7 +868,6 @@
                   </div>
                 </div>
 
-                <!-- Editable Social Links List -->
                 <div id="console-about-links-list" class="space-y-2"></div>
               </div>
 
@@ -1203,27 +926,23 @@
         </button>
       </div>
 
-      <!-- Portal Switcher: Guest vs Admin -->
       <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-stone-100 dark:bg-neutral-800">
         <button id="portal-tab-guest" onclick="switchAuthPortal('guest')" class="py-2.5 rounded-xl text-xs font-bold text-stone-500">Cổng Guest</button>
         <button id="portal-tab-admin" onclick="switchAuthPortal('admin')" class="py-2.5 rounded-xl text-xs font-extrabold bg-white dark:bg-neutral-900 text-violet-600 shadow-sm">Cổng Admin</button>
       </div>
 
-      <!-- GUEST PORTAL (LOGIN / REGISTER) -->
       <div id="portal-guest-box" class="space-y-4 hidden">
         <div class="flex gap-4 border-b border-stone-100 dark:border-neutral-800 pb-2 text-xs font-bold">
           <button id="guest-sub-login" onclick="switchGuestAuthMode('login')" class="text-stone-400 pb-1">Đăng nhập Guest</button>
           <button id="guest-sub-register" onclick="switchGuestAuthMode('register')" class="text-emerald-600 border-b-2 border-emerald-600 pb-1">Đăng ký tài khoản</button>
         </div>
 
-        <!-- Guest Login Form -->
         <div id="guest-login-form" class="space-y-3 hidden">
           <input id="g-login-username" type="text" placeholder="Username..." class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm">
           <input id="g-login-pass" type="password" onkeyup="if(event.key==='Enter') submitGuestLogin()" placeholder="Password..." class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm">
           <button onclick="submitGuestLogin()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold shadow">Đăng nhập tài khoản Guest</button>
         </div>
 
-        <!-- Guest Register Form -->
         <div id="guest-register-form" class="space-y-2.5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <input id="g-reg-fullname" type="text" placeholder="Họ và tên *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
@@ -1241,7 +960,6 @@
         </div>
       </div>
 
-      <!-- ADMIN PORTAL (NO CREDENTIALS EXPOSED) -->
       <div id="portal-admin-box" class="space-y-3">
         <div class="p-3 rounded-xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200/70 dark:border-violet-800/40 text-xs text-violet-700 dark:text-violet-300">
           Khu vực xác thực quản trị viên hệ thống. Vui lòng nhập thông tin định danh được cấp.
@@ -1253,7 +971,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL B: ANONYMOUS GUEST LEGAL VERIFICATION (FOR NEWS COMMENT) ==================== -->
+  <!-- ==================== MODAL B: ANONYMOUS GUEST LEGAL VERIFICATION ==================== -->
   <div id="anon-legal-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm fade-in-up hidden">
     <div class="w-full max-w-lg rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 p-6 sm:p-7 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -1284,7 +1002,6 @@
         <input id="anon-email" type="email" placeholder="Địa chỉ Email *" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
       </div>
 
-      <!-- Mandatory Legal & Privacy Notice -->
       <div class="p-3.5 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 space-y-2 text-[11px] leading-relaxed text-stone-700 dark:text-stone-300">
         <p class="font-semibold text-amber-800 dark:text-amber-300">
           <i class="fa-solid fa-scale-balanced mr-1"></i> Lưu ý tuân thủ pháp luật: Việc điền đúng và đầy đủ các thông tin trên nhằm tuân thủ quy định pháp luật về An ninh mạng cũng như trách nhiệm pháp lý tại Việt Nam.
@@ -1307,7 +1024,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL C: REGISTERED GUEST PROFILE EDITOR & ACCOUNT DELETE ==================== -->
+  <!-- ==================== MODAL C: REGISTERED GUEST PROFILE EDITOR ==================== -->
   <div id="guest-profile-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm fade-in-up">
     <div class="w-full max-w-md rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 p-6 sm:p-7 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -1390,7 +1107,7 @@
         <span class="text-[11px] font-bold tracking-wider text-amber-600">Cảnh báo vùng riêng tư</span>
         <h3 class="font-serif text-2xl font-bold">Bạn đang bước vào Secret Diary</h3>
         <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-          Đây là khu vực lưu giữ những trang nhật ký riêng tư của Phelan Amity (Simbu) và yêu cầu mã Key xác thực từ Admin để đọc. Bạn có chắc chắn muốn tiếp tục vào khu vực này không?
+          Đây là khu vực lưu giữ những trang nhật ký riêng tư của Phelan Amity và yêu cầu mã Key xác thực từ Admin để đọc. Bạn có chắc chắn muốn tiếp tục vào khu vực này không?
         </p>
       </div>
       <div class="grid grid-cols-2 gap-3 pt-1">
@@ -1409,7 +1126,6 @@
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Bộ mã cấu hình dự án Firebase của bạn (đã tích hợp sẵn cho Vercel):
     const MANUAL_CLOUD_CONFIG = {
       apiKey: "AIzaSyDY9EIJK-YpwIgYlKAiUPjvWiIRU76DTwM",
       authDomain: "phelanspace-bc72f.firebaseapp.com",
@@ -1491,7 +1207,6 @@
         clockEl.textContent = `${pad(d)}/${pad(m)}/${vnTime.getFullYear()} • ${pad(vnTime.getHours())}:${pad(vnTime.getMinutes())}:${pad(vnTime.getSeconds())}`;
       }
 
-      // Compute exact end-of-day timestamp for each event in VN timezone so once today ends, it immediately rotates to next year and promotes the next upcoming event
       const nowMs = vnTime.getTime();
       const startOfTodayMs = new Date(vnTime.getFullYear(), m - 1, d, 0, 0, 0).getTime();
 
@@ -1535,13 +1250,12 @@
         if (nextCountEl) nextCountEl.textContent = secondaryEv.isToday ? '🎉 Hôm nay' : `Còn ${secondaryEv.diffDays} ngày nữa`;
       }
 
-      // Live update countdown badges on custom home events
       document.querySelectorAll('[data-event-countdown]').forEach(el => {
         el.textContent = formatCountdownText(el.dataset.eventCountdown);
       });
     };
 
-    // -------------------- 2. SPLASH SCREEN & QUOTES (CA DAO / TỤC NGỮ / TÁC GIẢ) --------------------
+    // -------------------- 2. SPLASH SCREEN & QUOTES --------------------
     const INSPIRING_QUOTES = [
       { quote: "“Không có việc gì khó, chỉ sợ lòng không bền, đào núi và lấp biển, quyết chí ắt làm nên.”", author: "Trích từ câu nói của Chủ tịch Hồ Chí Minh" },
       { quote: "“Công cha như núi Thái Sơn, nghĩa mẹ như nước trong nguồn chảy ra.”", author: "Trích từ Ca dao Việt Nam" },
@@ -1721,12 +1435,9 @@
 
     let newsPosts = [], portfolioItems = [], customHomeEvents = [], diaryEntries = [], diaryKeys = [], adminNotifications = [], registeredAccounts = [], anonCommentLogs = [];
 
-    // Track deleted IDs & seed state so Admin deletions persist permanently (never respawn)
     const DELETED_IDS_STORAGE_KEY = 'simbu_deleted_ids_v1';
-    const SEEDED_FLAG_KEY = 'simbu_seeded_collections_v1';
     const LOCAL_DB_STORAGE_KEY = 'simbu_local_db_sync_v1';
     let deletedIdsSet = new Set(JSON.parse(localStorage.getItem(DELETED_IDS_STORAGE_KEY) || '[]'));
-    let seededFlags = JSON.parse(localStorage.getItem(SEEDED_FLAG_KEY) || '{}');
 
     function persistLocalState() {
       try {
@@ -1767,7 +1478,6 @@
       }
     }
 
-    // Optimize uploaded images so Data URIs stay lightweight and sync smoothly across Cloud & localStorage
     function compressImageFile(file, maxWidth = 1280, quality = 0.82) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -1801,11 +1511,6 @@
       persistLocalState();
     }
 
-    function markCollectionSeeded(colName) {
-      seededFlags[colName] = true;
-      localStorage.setItem(SEEDED_FLAG_KEY, JSON.stringify(seededFlags));
-    }
-
     function escapeHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -1815,20 +1520,38 @@
         .replace(/'/g, '&#39;');
     }
 
-    window.copySourceText = function(inputIdOrRawText, isRaw = false) {
+    function stripHtmlToPlainText(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html || '';
+      return (tmp.textContent || tmp.innerText || '').trim();
+    }
+
+    window.copySourceText = function(inputIdOrRawText, isRaw = false, customToastMsg = 'Đã sao chép nguồn ảnh (Image Source)!') {
       const textToCopy = isRaw ? inputIdOrRawText : (document.getElementById(inputIdOrRawText)?.value || '');
       if (!textToCopy) {
-        showToast('Chưa có nguồn ảnh để sao chép!', 'error');
+        showToast('Chưa có nội dung để sao chép!', 'error');
         return;
       }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          showToast(customToastMsg, 'success');
+        }).catch(() => {
+          fallbackCopy(textToCopy, customToastMsg);
+        });
+      } else {
+        fallbackCopy(textToCopy, customToastMsg);
+      }
+    };
+
+    function fallbackCopy(textToCopy, customToastMsg) {
       const tempInput = document.createElement('textarea');
       tempInput.value = textToCopy;
       document.body.appendChild(tempInput);
       tempInput.select();
       document.execCommand('copy');
       document.body.removeChild(tempInput);
-      showToast('Đã sao chép nguồn ảnh (Image Source)!', 'success');
-    };
+      showToast(customToastMsg, 'success');
+    }
 
     // -------------------- 4. UI UTILITIES & NAVIGATION --------------------
     window.showToast = function(msg, type = 'info') {
@@ -1864,7 +1587,7 @@
       }
     };
 
-    window.navigateTo = function(pageKey) {
+    window.navigateTo = function(pageKey, skipScrollTop = false) {
       if (isAdminInConsoleMode && pageKey !== 'admin-console') {
         exitAdminConsoleToGuest(pageKey);
         return;
@@ -1892,7 +1615,9 @@
         renderRandomNewsEmotionQuote();
       }
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!skipScrollTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     };
 
     // -------------------- 5. ADMIN CONSOLE MODE SWITCHING --------------------
@@ -1900,7 +1625,6 @@
       if (currentUser?.role !== 'admin') return;
       isAdminInConsoleMode = true;
 
-      // Force hide Guest Nav (overriding lg:flex) & Right Controls so header only displays Admin console mode badge
       const deskNav = document.getElementById('desktop-guest-nav');
       const mobNav = document.getElementById('mobile-bottom-nav');
       const rightCtrls = document.getElementById('header-right-controls');
@@ -1919,7 +1643,7 @@
 
     window.exitAdminConsoleToGuest = function(targetPage = 'home') {
       isAdminInConsoleMode = false;
-      isDiaryUnlocked = false; // Lock Secret Diary so Admin experiences exact Guest restrictions
+      isDiaryUnlocked = false;
 
       const deskNav = document.getElementById('desktop-guest-nav');
       const mobNav = document.getElementById('mobile-bottom-nav');
@@ -2134,7 +1858,6 @@
       }
     };
 
-    // Guest Profile Editor
     window.openGuestProfileModal = function() {
       if (currentUser?.role !== 'guest') return;
       document.getElementById('gp-fullname').value = currentUser.fullName || '';
@@ -2229,7 +1952,6 @@
       setVal('edit-home-note', siteConfig.homeNote);
       setVal('edit-home-image', siteConfig.homeImage);
 
-      // About Me UI
       setTxt('about-display-name', siteConfig.aboutName || 'Phelan Amity');
       setTxt('about-role-text', siteConfig.aboutRole);
       setTxt('about-headline', siteConfig.aboutHeadline);
@@ -2277,7 +1999,6 @@
         `).join('');
       }
 
-      // Sync Admin Console Inputs
       setVal('edit-about-avatar', avatarSrc);
       setVal('edit-about-name', siteConfig.aboutName);
       setVal('edit-about-role', siteConfig.aboutRole);
@@ -2530,7 +2251,7 @@
       }
     }
 
-    // -------------------- 9. NEWS FEED, RICH TEXT, LIKES, COMMENTS & SHARE --------------------
+    // -------------------- 9. NEWS FEED, RICH TEXT, LIKES, COMMENTS & DEEP SHARE --------------------
     window.formatNewsRichText = function(cmd, val = null) {
       document.getElementById('console-news-content')?.focus();
       document.execCommand(cmd, false, val);
@@ -2681,7 +2402,7 @@
             : `<p class="text-xs text-stone-400 italic">Chưa có bình luận nào. Hãy là người đầu tiên chia sẻ cảm nghĩ!</p>`;
 
           return `
-            <article id="news-${post.id}" class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 overflow-hidden shadow-sm">
+            <article id="news-${post.id}" class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 overflow-hidden shadow-sm transition-all">
               ${mediaHtml}
               <div class="p-6 sm:p-8 space-y-4">
                 <div class="flex items-center justify-between text-xs">
@@ -2708,14 +2429,22 @@
                       <i class="fa-solid fa-share-nodes text-sky-600 dark:text-sky-400"></i>
                       <span>Chia sẻ</span>
                     </button>
-                    <div id="share-menu-${post.id}" class="hidden absolute right-0 bottom-full mb-2 w-48 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 shadow-2xl p-1.5 z-30 space-y-1 text-xs font-bold">
+                    <div id="share-menu-${post.id}" class="hidden absolute right-0 bottom-full mb-2 w-56 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 shadow-2xl p-1.5 z-30 space-y-1 text-xs font-bold">
+                      <button onclick="shareNewsPost('${post.id}', 'copy')" class="w-full px-3 py-2 rounded-xl hover:bg-stone-100 dark:hover:bg-neutral-800 text-left flex items-center gap-2.5 text-stone-800 dark:text-stone-100">
+                        <i class="fa-regular fa-copy w-4 text-rose-500"></i>
+                        <span>Chép nội dung &amp; Link</span>
+                      </button>
+                      <button onclick="shareNewsPost('${post.id}', 'native')" class="w-full px-3 py-2 rounded-xl hover:bg-stone-100 dark:hover:bg-neutral-800 text-left flex items-center gap-2.5 text-violet-600 dark:text-violet-400">
+                        <i class="fa-solid fa-arrow-up-from-bracket w-4"></i>
+                        <span>Chia sẻ qua ứng dụng...</span>
+                      </button>
                       <button onclick="shareNewsPost('${post.id}', 'facebook')" class="w-full px-3 py-2 rounded-xl hover:bg-stone-100 dark:hover:bg-neutral-800 text-left flex items-center gap-2.5 text-blue-600">
                         <i class="fa-brands fa-facebook w-4"></i>
-                        <span>Facebook</span>
+                        <span>Facebook (kèm trích dẫn)</span>
                       </button>
                       <button onclick="shareNewsPost('${post.id}', 'instagram')" class="w-full px-3 py-2 rounded-xl hover:bg-stone-100 dark:hover:bg-neutral-800 text-left flex items-center gap-2.5 text-pink-600">
                         <i class="fa-brands fa-instagram w-4"></i>
-                        <span>Instagram</span>
+                        <span>Instagram (chép caption)</span>
                       </button>
                       <button onclick="shareNewsPost('${post.id}', 'download')" class="w-full px-3 py-2 rounded-xl hover:bg-stone-100 dark:hover:bg-neutral-800 text-left flex items-center gap-2.5 text-emerald-600 border-t border-stone-100 dark:border-neutral-800 pt-2">
                         <i class="fa-solid fa-download w-4"></i>
@@ -2759,16 +2488,51 @@
       if (menu) menu.classList.toggle('hidden');
     };
 
-    window.shareNewsPost = function(postId, platform) {
+    function buildPostDeepLink(postId) {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}?news=${encodeURIComponent(postId)}#news-${encodeURIComponent(postId)}`;
+    }
+
+    function updateOpenGraphForPost(post) {
+      if (!post) return;
+      const plain = stripHtmlToPlainText(post.content);
+      document.title = `${post.title} • Phelan Amity`;
+      document.getElementById('og-title')?.setAttribute('content', `${post.title} • Phelan Amity`);
+      document.getElementById('og-description')?.setAttribute('content', plain.slice(0, 180));
+      if (post.images && post.images[0] && post.images[0].startsWith('http')) {
+        document.getElementById('og-image')?.setAttribute('content', post.images[0]);
+      }
+    }
+
+    window.shareNewsPost = async function(postId, platform) {
       const post = newsPosts.find(p => p.id === postId);
       document.getElementById(`share-menu-${postId}`)?.classList.add('hidden');
       if (!post) return;
 
-      const shareUrl = `${window.location.origin}${window.location.pathname}#news-${postId}`;
-      if (platform === 'facebook') {
-        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      const shareUrl = buildPostDeepLink(postId);
+      const plainBody = stripHtmlToPlainText(post.content);
+      const formattedShareText = `【${post.tag || 'News'}】 ${post.title}\n\n${plainBody}\n\n— Phelan Amity • Personal space\nXem bài viết: ${shareUrl}`;
+
+      if (platform === 'copy') {
+        copySourceText(formattedShareText, true, 'Đã sao chép toàn bộ nội dung bài viết & đường dẫn!');
+      } else if (platform === 'native') {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: `${post.title} • Phelan Amity`,
+              text: `${post.title}\n\n${plainBody}`,
+              url: shareUrl
+            });
+          } catch (e) {}
+        } else {
+          copySourceText(formattedShareText, true, 'Đã sao chép nội dung & link để bạn dán vào ứng dụng!');
+        }
+      } else if (platform === 'facebook') {
+        copySourceText(formattedShareText, true, 'Đã chép nội dung bài viết vào bộ nhớ tạm để bạn dán lên Facebook!');
+        const quoteParam = encodeURIComponent(`${post.title} — ${plainBody}`);
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${quoteParam}`, '_blank', 'noopener,noreferrer');
       } else if (platform === 'instagram') {
-        copySourceText(`${post.title} — ${shareUrl}`, true);
+        copySourceText(formattedShareText, true, 'Đã chép toàn bộ nội dung & link bài viết để dán vào Instagram!');
         window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
       } else if (platform === 'download') {
         const imgs = post.images || [];
@@ -2788,6 +2552,30 @@
         showToast(`Đang tải ${imgs.length} ảnh đính kèm...`, 'success');
       }
     };
+
+    function focusSharedNewsPostFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const queryNewsId = params.get('news');
+      const hashNewsId = window.location.hash.startsWith('#news-') ? window.location.hash.replace('#news-', '') : '';
+      const targetId = queryNewsId || hashNewsId;
+      if (!targetId) return false;
+
+      const post = newsPosts.find(p => p.id === targetId);
+      if (post) updateOpenGraphForPost(post);
+
+      navigateTo('news', true);
+      setTimeout(() => {
+        const el = document.getElementById(`news-${targetId}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('ring-2', 'ring-rose-500', 'ring-offset-2', 'dark:ring-offset-neutral-950');
+          setTimeout(() => {
+            el.classList.remove('ring-2', 'ring-rose-500', 'ring-offset-2', 'dark:ring-offset-neutral-950');
+          }, 4000);
+        }
+      }, 300);
+      return true;
+    }
 
     window.toggleLikeNewsPost = async function(postId) {
       if (!currentUser && !anonSessionGuest) {
@@ -3611,6 +3399,7 @@
               newsPosts = snap.docs.map(d => d.data()).filter(i => !deletedIdsSet.has(i.id));
               renderNews();
               persistLocalState();
+              focusSharedNewsPostFromUrl();
             }
           }, (err) => console.warn('Sync news err:', err)));
 
@@ -3701,6 +3490,7 @@
     updateAuthUI();
     updateVietnamHolidayBanner();
     setInterval(updateVietnamHolidayBanner, 1000);
+    focusSharedNewsPostFromUrl();
     triggerSplashLoader('Đang mở không gian cá nhân...');
     initFirebase();
   </script>
