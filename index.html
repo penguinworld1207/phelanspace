@@ -149,7 +149,6 @@
   <!-- ==================== 1B. FULLSCREEN REALTIME SYNC SCREEN ==================== -->
   <div id="fullscreen-sync-overlay" class="hidden opacity-0 pointer-events-none fixed inset-0 z-[95] flex items-center justify-center p-4 sm:p-6 bg-[#faf9f6]/95 dark:bg-[#0c0c0e]/95 backdrop-blur-2xl transition-all duration-500 ease-out">
     <div id="fullscreen-sync-card" class="w-full max-w-sm sm:max-w-md rounded-[2rem] sm:rounded-[2.5rem] bg-white/95 dark:bg-neutral-900/95 border border-stone-200/80 dark:border-neutral-800 shadow-2xl p-6 sm:p-10 text-center space-y-5 sm:space-y-6 transform scale-95 transition-transform duration-500 ease-out">
-      <!-- Dual Concentric Smooth Spinner -->
       <div class="relative w-16 h-16 sm:w-20 sm:h-20 mx-auto flex items-center justify-center">
         <div class="absolute inset-0 rounded-full border-[3px] border-stone-200/70 dark:border-neutral-800"></div>
         <div class="absolute inset-0 rounded-full border-[3px] border-transparent border-t-rose-600 border-r-amber-500 animate-spin"></div>
@@ -157,8 +156,7 @@
         <i class="fa-solid fa-cloud-arrow-down text-lg sm:text-xl text-rose-600 dark:text-rose-400 animate-pulse"></i>
       </div>
 
-      <!-- Main Sync Message -->
-      <div class="space-y-2">
+      <div class="space-y-2.5">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 border border-rose-200/70 dark:border-rose-800/40 text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-rose-600 dark:text-rose-400">
           <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
           <span>Cloud Realtime Sync</span>
@@ -166,12 +164,8 @@
         <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-white leading-snug">
           Đang đồng bộ... Vui lòng chờ trong vài phút.
         </h2>
-        <p id="fullscreen-sync-subtext" class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed">
-          Hệ thống đang nạp dữ liệu mới nhất từ máy chủ đám mây về thiết bị của bạn.
-        </p>
       </div>
 
-      <!-- Smooth Indeterminate Progress Sweep -->
       <div class="w-full h-2 rounded-full bg-stone-100 dark:bg-neutral-800 overflow-hidden p-0.5">
         <div class="h-full w-2/5 rounded-full bg-gradient-to-r from-rose-600 via-amber-500 to-violet-600 sync-sweep-bar"></div>
       </div>
@@ -185,9 +179,7 @@
       <!-- Left: Theme-aware Original P Logo + Brand -->
       <button onclick="handleBrandLogoClick()" class="flex items-center gap-2 sm:gap-3 text-left group min-w-0 focus:outline-none">
         <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-1 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform overflow-hidden shrink-0">
-          <!-- Light Mode: P (Black No Transparent).jpg / .png -->
           <img id="header-logo-light" src="./P%20(Black%20No%20Transparent).jpg" alt="P Logo Light" onload="document.getElementById('header-logo-fallback').classList.add('hidden');" onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='./P%20(Black%20No%20Transparent).png';}else{this.style.display='none';document.getElementById('header-logo-fallback').classList.remove('hidden');}" class="block dark:hidden w-full h-full object-contain" />
-          <!-- Dark Mode: P (Red No Transparent).png / .jpg -->
           <img id="header-logo-dark" src="./P%20(Red%20No%20Transparent).png" alt="P Logo Dark" onload="document.getElementById('header-logo-fallback').classList.add('hidden');" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='./P%20(Red%20No%20Transparent).jpg';}else{this.style.display='none';document.getElementById('header-logo-fallback').classList.remove('hidden');}" class="hidden dark:block w-full h-full object-contain" />
           <span id="header-logo-fallback" class="font-serif font-extrabold text-lg sm:text-xl text-stone-900 dark:text-rose-500">P</span>
         </div>
@@ -197,7 +189,7 @@
         </div>
       </button>
 
-      <!-- Center: Desktop & Large Tablet Navigation -->
+      <!-- Center: Desktop Navigation (Strictly hidden on mobile/tablet so it never overflows) -->
       <nav id="desktop-guest-nav" class="hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-stone-100/90 dark:bg-neutral-900 border border-stone-200/70 dark:border-neutral-800">
         <button data-nav="home" onclick="navigateTo('home')" class="nav-pill px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-neutral-800 text-stone-900 dark:text-white shadow-sm transition-all">Trang chủ</button>
         <button data-nav="news" onclick="navigateTo('news')" class="nav-pill px-4 py-2 rounded-full text-xs font-semibold text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-all">News</button>
@@ -228,35 +220,38 @@
         </div>
       </div>
 
-      <!-- Right Controls: Notifications (Admin), Theme Toggle, Mobile/Tablet Login -->
+      <!-- Right Controls: Notifications (Admin & Guest), Theme Toggle, Mobile Login -->
       <div id="header-right-controls" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Admin Notification Bell -->
-        <div id="admin-notif-wrapper" class="hidden relative">
-          <button id="admin-bell-btn" onclick="toggleNotifPopover()" class="w-10 h-10 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200/70 dark:border-rose-800/50 text-rose-600 dark:text-rose-400 flex items-center justify-center relative hover:scale-105 active:scale-95 transition-transform" title="Thông báo tương tác">
-            <i class="fa-regular fa-bell"></i>
+        <!-- Universal Notification Bell (Role-scoped for both Admin and each Guest) -->
+        <div id="admin-notif-wrapper" class="relative">
+          <button id="admin-bell-btn" onclick="toggleNotifPopover()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200/70 dark:border-rose-800/50 text-rose-600 dark:text-rose-400 flex items-center justify-center relative hover:scale-105 active:scale-95 transition-transform" title="Thông báo">
+            <i class="fa-regular fa-bell text-sm"></i>
             <span id="admin-notif-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
           </button>
 
           <!-- Notification Dropdown -->
           <div id="admin-notif-popover" class="hidden fixed sm:absolute right-3 sm:right-0 left-3 sm:left-auto mt-2 sm:w-96 rounded-3xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 shadow-2xl p-4 z-50 space-y-3">
-            <div class="flex items-center justify-between border-b border-stone-100 dark:border-neutral-800 pb-2.5">
-              <span class="text-xs font-bold text-stone-700 dark:text-stone-200">Tương tác mới gửi Admin</span>
-              <button onclick="markAllNotificationsRead()" class="text-[11px] font-semibold text-rose-600 hover:underline">Đánh dấu đã đọc</button>
+            <div class="flex items-center justify-between gap-2 border-b border-stone-100 dark:border-neutral-800 pb-2.5">
+              <span id="notif-popover-title" class="text-xs font-bold text-stone-700 dark:text-stone-200">Thông báo của bạn</span>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <button onclick="markAllNotificationsRead()" class="text-[11px] font-semibold text-stone-500 hover:text-rose-600">Đã đọc</button>
+                <button onclick="clearAllNotifications()" class="px-2 py-0.5 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-[11px] font-bold text-rose-600 hover:bg-rose-100">Clear</button>
+              </div>
             </div>
             <div id="admin-notif-list" class="max-h-72 overflow-y-auto space-y-2 text-xs">
-              <p class="text-center text-stone-400 py-4 text-xs">Chưa có thông báo tương tác nào.</p>
+              <p class="text-center text-stone-400 py-4 text-xs">Chưa có thông báo nào.</p>
             </div>
           </div>
         </div>
 
         <!-- Dark / Light Mode Toggle -->
-        <button onclick="toggleThemeMode()" class="w-10 h-10 rounded-2xl bg-stone-100 dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 text-stone-700 dark:text-amber-400 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform" title="Chuyển chế độ Sáng / Tối">
+        <button onclick="toggleThemeMode()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-stone-100 dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 text-stone-700 dark:text-amber-400 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform" title="Chuyển chế độ Sáng / Tối">
           <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
         </button>
 
         <!-- Mobile / Tablet Login Button -->
         <div id="mobile-header-auth-slot" class="lg:hidden">
-          <button onclick="openAuthModal('guest')" class="h-10 px-3.5 rounded-2xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-transform">
+          <button onclick="openAuthModal('guest')" class="h-9 sm:h-10 px-3 sm:px-3.5 rounded-2xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-transform">
             <i class="fa-regular fa-user"></i>
             <span>Login</span>
           </button>
@@ -269,13 +264,12 @@
   <main class="flex-1 w-full pb-28 lg:pb-14">
 
     <!-- ==================== PAGE 1: TRANG CHỦ ==================== -->
-    <section id="page-home" class="page-section max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-8 lg:pt-10 space-y-6 sm:space-y-8 fade-in-up">
+    <section id="page-home" class="page-section max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-8 lg:pt-10 space-y-5 sm:space-y-8 fade-in-up">
       <!-- Real-Time Vietnam Calendar Events -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4">
-        <!-- Primary Highlighted Banner -->
-        <div id="vn-holiday-banner" class="md:col-span-7 lg:col-span-12 relative overflow-hidden rounded-[1.75rem] sm:rounded-[2rem] p-4 sm:p-6 bg-gradient-to-r from-rose-600 via-red-600 to-amber-500 text-white shadow-lg shadow-rose-600/20 border border-rose-400/40 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4">
+        <div id="vn-holiday-banner" class="md:col-span-7 lg:col-span-12 relative overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-6 bg-gradient-to-r from-rose-600 via-red-600 to-amber-500 text-white shadow-lg shadow-rose-600/20 border border-rose-400/40 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
           <div class="flex items-start sm:items-center gap-3 sm:gap-4">
-            <div id="vn-holiday-icon" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/20 backdrop-blur-md border border-white/25 flex items-center justify-center text-xl sm:text-2xl shrink-0 shadow-inner">🎖️</div>
+            <div id="vn-holiday-icon" class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white/20 backdrop-blur-md border border-white/25 flex items-center justify-center text-lg sm:text-2xl shrink-0 shadow-inner">🎖️</div>
             <div class="space-y-1 min-w-0">
               <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span class="px-2.5 py-0.5 rounded-full bg-white text-rose-600 text-[10px] font-extrabold tracking-wider uppercase shadow-sm">Lịch Việt Nam</span>
@@ -288,10 +282,9 @@
           <div id="vn-holiday-countdown" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-white/20 backdrop-blur-md border border-white/25 text-xs font-extrabold text-white text-center shrink-0 shadow-sm"></div>
         </div>
 
-        <!-- Secondary Banner: Following Upcoming Event -->
         <div id="vn-holiday-next-banner" class="md:col-span-5 lg:col-span-12 rounded-[1.5rem] sm:rounded-[1.75rem] px-4 sm:px-5 py-3.5 sm:py-4 bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div class="flex items-start sm:items-center gap-3 min-w-0">
-            <div id="vn-next-icon" class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/50 flex items-center justify-center text-lg shrink-0">🎄</div>
+            <div id="vn-next-icon" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-50 dark:bg-rose-950/50 flex items-center justify-center text-base sm:text-lg shrink-0">🎄</div>
             <div class="space-y-0.5 min-w-0">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-[10px] font-bold tracking-wider text-rose-600 dark:text-rose-400">Lịch Việt Nam • Kế tiếp</span>
@@ -316,17 +309,17 @@
       </div>
 
       <!-- Hero Section -->
-      <div class="relative rounded-[2rem] sm:rounded-[2.5rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-8 lg:p-12 shadow-sm overflow-hidden">
+      <div class="relative rounded-[1.75rem] sm:rounded-[2.5rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-4 sm:p-8 lg:p-12 shadow-sm overflow-hidden">
         <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-rose-500/10 blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
 
-        <div class="relative grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
-          <div class="md:col-span-7 space-y-4 sm:space-y-5 order-2 md:order-1">
+        <div class="relative grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-center">
+          <div class="md:col-span-7 space-y-3.5 sm:space-y-5 order-2 md:order-1">
             <h1 id="home-hero-title" class="font-serif text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.18] text-stone-900 dark:text-white">Phelan's Personal Space</h1>
 
             <p id="home-hero-subtitle" class="text-xs sm:text-sm lg:text-base text-stone-600 dark:text-stone-300 leading-relaxed max-w-2xl">Chào mừng bạn ghé thăm góc nhỏ của Phelan Amity - Nơi chia sẻ những "sít rịt" qua những cảm xúc lạ thường và những project riêng từ cá nhân lẫn bạn bè xung quanh.</p>
 
-            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3 pt-1">
               <button onclick="navigateTo('news')" class="col-span-2 sm:col-span-1 px-5 sm:px-6 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-md shadow-rose-600/20 transition-all flex items-center justify-center gap-2">
                 <span>Khám phá News</span>
                 <i class="fa-solid fa-arrow-right"></i>
@@ -356,21 +349,21 @@
 
     <!-- ==================== PAGE 2: NEWS ==================== -->
     <section id="page-news" class="page-section hidden max-w-4xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-10 space-y-5 sm:space-y-6 fade-in-up">
-      <div class="border-b border-stone-200/80 dark:border-neutral-800 pb-5 space-y-2">
+      <div class="border-b border-stone-200/80 dark:border-neutral-800 pb-4 sm:pb-5 space-y-1.5">
         <span class="text-xs font-bold tracking-wider text-rose-600 dark:text-rose-400">Personal feed</span>
-        <h1 class="font-serif text-3xl sm:text-4xl font-bold">Bảng tin</h1>
+        <h1 class="font-serif text-2xl sm:text-4xl font-bold">Bảng tin</h1>
         <p id="news-emotion-quote" class="font-serif italic text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed"></p>
       </div>
 
-      <div id="news-feed-container" class="space-y-6"></div>
+      <div id="news-feed-container" class="space-y-5 sm:space-y-6"></div>
     </section>
 
     <!-- ==================== PAGE 3: PORTFOLIO ==================== -->
-    <section id="page-portfolio" class="page-section hidden max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 space-y-6 fade-in-up">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200/80 dark:border-neutral-800 pb-5">
+    <section id="page-portfolio" class="page-section hidden max-w-6xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-10 space-y-5 sm:space-y-6 fade-in-up">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200/80 dark:border-neutral-800 pb-4 sm:pb-5">
         <div>
           <span class="text-xs font-bold tracking-wider text-amber-600 dark:text-amber-400">Selected works</span>
-          <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Portfolio cá nhân</h1>
+          <h1 class="font-serif text-2xl sm:text-4xl font-bold mt-1">Portfolio cá nhân</h1>
           <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
             Các dự án nhiếp ảnh, thiết kế và sáng tạo được gắn thẻ linh hoạt bởi Admin.
           </p>
@@ -379,13 +372,13 @@
         <div id="portfolio-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1.5 rounded-2xl bg-stone-100 dark:bg-neutral-900 border border-stone-200/70 dark:border-neutral-800"></div>
       </div>
 
-      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
     </section>
 
     <!-- ==================== PAGE 4: SECRET DIARY ==================== -->
-    <section id="page-diary" class="page-section hidden max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 space-y-6 fade-in-up">
-      <div id="diary-locked-view" class="max-w-md mx-auto rounded-[2.25rem] bg-white dark:bg-neutral-900 border border-amber-200/80 dark:border-amber-800/40 p-7 sm:p-9 text-center shadow-xl space-y-5">
-        <div class="w-16 h-16 mx-auto rounded-3xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl shadow-inner">
+    <section id="page-diary" class="page-section hidden max-w-4xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-10 space-y-5 sm:space-y-6 fade-in-up">
+      <div id="diary-locked-view" class="max-w-md mx-auto rounded-[2rem] bg-white dark:bg-neutral-900 border border-amber-200/80 dark:border-amber-800/40 p-6 sm:p-9 text-center shadow-xl space-y-5">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-3xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl shadow-inner">
           <i class="fa-solid fa-key"></i>
         </div>
         <div class="space-y-1.5">
@@ -404,13 +397,13 @@
         </div>
       </div>
 
-      <div id="diary-unlocked-view" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 dark:border-neutral-800 pb-5">
+      <div id="diary-unlocked-view" class="hidden space-y-5 sm:space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 dark:border-neutral-800 pb-4 sm:pb-5">
           <div>
             <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-amber-600 dark:text-amber-400">
               <i class="fa-solid fa-book-open"></i> Unlocked • Secret Diary
             </span>
-            <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Những trang nhật ký kín</h1>
+            <h1 class="font-serif text-2xl sm:text-4xl font-bold mt-1">Những trang nhật ký kín</h1>
             <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Mỗi trang nhật ký là cả quá trình mà Admin trải qua hoặc những điều bí ẩn mà chưa thể giải quyết được.</p>
           </div>
           <button onclick="lockDiaryAgain()" class="self-start sm:self-auto px-4 py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 dark:bg-neutral-800 text-xs font-bold flex items-center gap-1.5">
@@ -419,13 +412,13 @@
           </button>
         </div>
 
-        <div id="diary-entries-container" class="space-y-6"></div>
+        <div id="diary-entries-container" class="space-y-5 sm:space-y-6"></div>
       </div>
     </section>
 
     <!-- ==================== PAGE 5: ABOUT ME ==================== -->
     <section id="page-about" class="page-section hidden max-w-5xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-10 space-y-6 sm:space-y-8 fade-in-up">
-      <div class="rounded-[2rem] sm:rounded-[2.5rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-8 lg:p-10 shadow-sm">
+      <div class="rounded-[1.75rem] sm:rounded-[2.5rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-8 lg:p-10 shadow-sm">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
           <div class="md:col-span-4 flex flex-col items-center text-center space-y-3 sm:space-y-4">
             <div class="relative w-32 h-32 sm:w-44 sm:h-44 lg:w-48 lg:h-48 rounded-[2rem] sm:rounded-[2.25rem] border-2 border-dashed border-stone-300 dark:border-neutral-700 bg-stone-50 dark:bg-neutral-800/60 flex items-center justify-center shadow-inner overflow-hidden">
@@ -545,7 +538,7 @@
 
           <!-- CONSOLE TAB 1: HOME HERO SYNC EDITOR & CUSTOM EVENTS -->
           <div id="ctab-home-editor" class="console-panel space-y-6 fade-in-up">
-            <div id="cloud-config-card" class="rounded-[2rem] bg-gradient-to-br from-sky-50/90 via-white to-violet-50/80 dark:from-sky-950/25 dark:via-neutral-900 dark:to-violet-950/25 border border-sky-200/80 dark:border-sky-800/50 p-6 shadow-sm space-y-4">
+            <div id="cloud-config-card" class="rounded-[2rem] bg-gradient-to-br from-sky-50/90 via-white to-violet-50/80 dark:from-sky-950/25 dark:via-neutral-900 dark:to-violet-950/25 border border-sky-200/80 dark:border-sky-800/50 p-5 sm:p-6 shadow-sm space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-[10px] font-extrabold">Realtime Cloud Sync</span>
@@ -566,12 +559,11 @@
               </div>
             </div>
 
-            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
+            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span class="text-[11px] font-bold tracking-wider text-violet-600 dark:text-violet-400">Real-time live sync</span>
-                  <h3 class="font-serif text-2xl font-bold">Chỉnh sửa nội dung Trang chủ (đồng bộ tức thì)</h3>
-                  <p class="text-xs text-stone-500 mt-0.5">Mọi thao tác gõ hoặc tải ảnh của Admin tại đây sẽ tự động cập nhật ngay lập tức sang Trang chủ và Cloud.</p>
+                  <h3 class="font-serif text-xl sm:text-2xl font-bold">Chỉnh sửa nội dung Trang chủ (đồng bộ tức thì)</h3>
                 </div>
                 <span id="live-sync-indicator" class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">● Tự động đồng bộ</span>
               </div>
@@ -607,10 +599,10 @@
               </div>
             </div>
 
-            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
+            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-4">
               <div>
                 <h3 class="font-serif text-xl font-bold text-amber-600 dark:text-amber-400">Đặt sự kiện riêng lên Trang chủ (kèm đếm ngược &amp; ảnh đính kèm)</h3>
-                <p class="text-xs text-stone-500 mt-0.5">Ngoài lịch sự kiện Việt Nam tự động theo thời gian thực, Admin có thể đăng thêm các sự kiện cá nhân/kỷ niệm kèm đồng hồ đếm ngược và nhiều ảnh đính kèm không giới hạn.</p>
+                <p class="text-xs text-stone-500 mt-0.5">Ngoài lịch sự kiện Việt Nam tự động theo thời gian thực, Admin có thể đăng thêm các sự kiện cá nhân/kỷ niệm kèm đồng hồ đếm ngược và nhiều ảnh đính kèm.</p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <input id="event-title-input" type="text" placeholder="Tên sự kiện (VD: Kỷ niệm triển lãm ảnh)..." class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
@@ -630,10 +622,9 @@
 
           <!-- CONSOLE TAB 2: NEWS MANAGER -->
           <div id="ctab-news-mgr" class="console-panel hidden space-y-6 fade-in-up">
-            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-3">
+            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-3">
               <div>
                 <h3 class="font-serif text-xl font-bold text-rose-600 dark:text-rose-400">Quản lý thẻ chủ đề (Tags) Bảng tin</h3>
-                <p class="text-xs text-stone-500 mt-0.5">Admin có thể thêm mới hoặc xóa bớt các thẻ chủ đề của Bảng tin theo ý muốn.</p>
               </div>
               <div class="flex flex-col sm:flex-row gap-2">
                 <input id="new-news-tag-input" type="text" onkeyup="if(event.key==='Enter') addNewsTag()" placeholder="Nhập tên thẻ chủ đề mới (VD: Tâm sự, Nhiếp ảnh, Âm nhạc...)" class="flex-1 px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
@@ -644,8 +635,8 @@
               <div id="console-news-tags-list" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
-              <h3 class="font-serif text-2xl font-bold text-rose-600 dark:text-rose-400">Đăng bài viết News mới</h3>
+            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-4">
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-rose-600 dark:text-rose-400">Đăng bài viết News mới</h3>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <input id="console-news-title" type="text" placeholder="Tiêu đề bài viết..." class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
                 <select id="console-news-tag-select" class="px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm font-semibold"></select>
@@ -686,7 +677,7 @@
               <div id="news-attachments-preview" class="space-y-2"></div>
             </div>
 
-            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
+            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-4">
               <h3 class="font-serif text-xl font-bold">Kiểm duyệt bài viết &amp; chi tiết bình luận</h3>
               <div id="console-news-inspector-list" class="space-y-4"></div>
             </div>
@@ -694,10 +685,10 @@
 
           <!-- CONSOLE TAB 3: SECRET DIARY -->
           <div id="ctab-diary-mgr" class="console-panel hidden space-y-6 fade-in-up">
-            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
+            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-4">
               <div>
-                <h3 class="font-serif text-2xl font-bold text-amber-600 dark:text-amber-400">Quản lý mã Key Secret Diary</h3>
-                <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Mặc định có sẵn key <code class="font-mono font-bold text-amber-600">simbubel</code> (không phân biệt hoa/thường). Admin có thể tạo vô số key mới cho Guest đọc.</p>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-amber-600 dark:text-amber-400">Quản lý mã Key Secret Diary</h3>
+                <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Mặc định có sẵn key <code class="font-mono font-bold text-amber-600">simbubel</code> (không phân biệt hoa/thường).</p>
               </div>
               <div class="flex flex-col sm:flex-row gap-2">
                 <input id="new-diary-key-input" type="text" placeholder="Nhập mã key mới (VD: friends2026, vipguest...)" class="flex-1 px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
@@ -709,8 +700,8 @@
               <div id="console-diary-keys-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2"></div>
             </div>
 
-            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
-              <h3 class="font-serif text-xl font-bold">Viết trang Secret Diary mới (hỗ trợ tải ảnh trực tiếp)</h3>
+            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-4">
+              <h3 class="font-serif text-xl font-bold">Viết trang Secret Diary mới</h3>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <input id="console-diary-title" type="text" placeholder="Tiêu đề trang nhật ký..." class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
                 <select id="console-diary-mood" class="px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm">
@@ -739,10 +730,9 @@
 
           <!-- CONSOLE TAB 4: REGISTERED GUEST ACCOUNTS MANAGER -->
           <div id="ctab-guest-accounts" class="console-panel hidden space-y-6 fade-in-up">
-            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
+            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-4">
               <div>
-                <h3 class="font-serif text-2xl font-bold text-emerald-600 dark:text-emerald-400">Quản lý tài khoản Guest</h3>
-                <p class="text-xs text-stone-500 mt-0.5">Toàn bộ thông tin tài khoản do khách đăng ký (Họ tên, Nickname, Username, Email) được nạp tự động về đây để Admin điều khiển, thêm mới hoặc xóa.</p>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">Quản lý tài khoản Guest</h3>
               </div>
 
               <div class="p-4 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 border border-stone-200 dark:border-neutral-700 space-y-3">
@@ -765,23 +755,24 @@
 
           <!-- CONSOLE TAB 5: MERGED NEWS NOTIFICATIONS & ANONYMOUS GUEST LOGS -->
           <div id="ctab-anon-logs" class="console-panel hidden space-y-6 fade-in-up">
-            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
+            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[10px] font-bold">Real-time News feed</span>
-                  <h3 class="font-serif text-2xl font-bold mt-1">Thông báo tương tác News &amp; phản hồi nhanh</h3>
-                  <p class="text-xs text-stone-500 mt-0.5">Tự động nhận thông báo khi có Guest thả tim hoặc bình luận trên tab News.</p>
+                  <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[10px] font-bold">Real-time Activity feed</span>
+                  <h3 class="font-serif text-xl sm:text-2xl font-bold mt-1">Thông báo tương tác toàn trang</h3>
                 </div>
-                <button onclick="markAllNotificationsRead()" class="px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold hover:opacity-80">Đánh dấu đã đọc tất cả</button>
+                <div class="flex items-center gap-2">
+                  <button onclick="markAllNotificationsRead()" class="px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold hover:opacity-80">Đánh dấu đã đọc</button>
+                  <button onclick="clearAllNotifications()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Clear tất cả</button>
+                </div>
               </div>
               <div id="console-news-notifications-list" class="space-y-3"></div>
             </div>
 
-            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
+            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-4">
               <div>
                 <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-[10px] font-bold">Immutable audit trail</span>
                 <h3 class="font-serif text-xl font-bold mt-1">Hồ sơ khai báo pháp lý của Guest ẩn danh</h3>
-                <p class="text-xs text-stone-500 mt-0.5">Lưu trữ toàn bộ thông tin định danh của khách chưa có tài khoản khi bình luận.</p>
               </div>
               <div id="console-anon-logs-list" class="space-y-3"></div>
             </div>
@@ -789,10 +780,9 @@
 
           <!-- CONSOLE TAB 6: PORTFOLIO & ABOUT ME SYNC EDITOR -->
           <div id="ctab-port-mgr" class="console-panel hidden space-y-6 fade-in-up">
-            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-4">
+            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-4">
               <div>
-                <h3 class="font-serif text-2xl font-bold text-amber-600 dark:text-amber-400">Quản lý thẻ (Tags) &amp; tác phẩm Portfolio</h3>
-                <p class="text-xs text-stone-500 mt-0.5">Admin có thể tạo thêm hoặc xóa bớt các thẻ phân loại theo ý muốn, sau đó đăng tác phẩm kèm mô tả và đính kèm ảnh không giới hạn.</p>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-amber-600 dark:text-amber-400">Quản lý thẻ (Tags) &amp; tác phẩm Portfolio</h3>
               </div>
 
               <div class="flex flex-col sm:flex-row gap-2">
@@ -825,7 +815,7 @@
             </div>
 
             <!-- About Me Two-Way Sync Editor -->
-            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-5">
+            <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-5">
               <div>
                 <span class="text-[11px] font-bold tracking-wider text-rose-600 dark:text-rose-400">About Me sync</span>
                 <h3 class="font-serif text-xl font-bold">Chỉnh sửa thông tin trang About Me</h3>
@@ -1025,7 +1015,7 @@
       </div>
 
       <p class="text-xs text-stone-500 dark:text-stone-400">
-        Bạn chưa đăng nhập tài khoản nhưng vẫn có thể thả tim và bình luận dưới dạng ẩn danh sau khi khai báo đầy đủ thông tin bên dưới (hoặc <button onclick="closeAnonLegalModal(); openAuthModal('guest');" class="text-rose-600 font-bold underline">Đăng nhập / Đăng ký tài khoản</button>).
+        Bạn chưa đăng nhập tài khoản nhưng vẫn có thể thả tim, thả cảm xúc và bình luận dưới dạng ẩn danh sau khi khai báo đầy đủ thông tin bên dưới (hoặc <button onclick="closeAnonLegalModal(); openAuthModal('guest');" class="text-rose-600 font-bold underline">Đăng nhập / Đăng ký tài khoản</button>).
       </p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1059,7 +1049,7 @@
       </label>
 
       <button onclick="confirmAnonLegalVerification()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold shadow">
-        Xác nhận &amp; gửi bình luận ẩn danh
+        Xác nhận &amp; tiếp tục tương tác
       </button>
     </div>
   </div>
@@ -1120,12 +1110,10 @@
   <!-- ==================== MODAL D: UNIVERSAL PREVIEW / LIGHTBOX ==================== -->
   <div id="lightbox-modal" onclick="if(event.target === this) closeLightbox()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md fade-in-up">
     <div class="relative w-full max-w-3xl rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 overflow-hidden shadow-2xl">
-      <!-- Always-visible Close X Button -->
       <button onclick="closeLightbox()" aria-label="Đóng xem trước" class="absolute top-3.5 right-3.5 z-20 w-10 h-10 rounded-2xl bg-stone-900/80 hover:bg-rose-600 text-white border border-white/15 shadow-lg flex items-center justify-center transition-colors">
         <i class="fa-solid fa-xmark text-base"></i>
       </button>
 
-      <!-- Media Container (Hidden automatically if item has no images) -->
       <div id="lb-media-wrap" class="relative max-h-[65vh] overflow-hidden bg-black flex items-center justify-center">
         <img id="lb-image" src="" alt="Preview" class="max-h-[65vh] w-auto object-contain" />
         <button id="lb-prev-btn" onclick="stepLightboxImage(-1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-2xl bg-black/60 hover:bg-black/85 text-white flex items-center justify-center">
@@ -1346,13 +1334,11 @@
     let fullscreenSyncTimer = null;
     let isInitialCloudSyncDone = !firebaseConfig;
 
-    window.showFullscreenSyncOverlay = function(subtext = 'Hệ thống đang nạp dữ liệu mới nhất từ máy chủ đám mây về thiết bị của bạn.') {
+    window.showFullscreenSyncOverlay = function() {
       const syncOverlay = document.getElementById('fullscreen-sync-overlay');
       const syncCard = document.getElementById('fullscreen-sync-card');
-      const subEl = document.getElementById('fullscreen-sync-subtext');
       if (!syncOverlay) return;
 
-      if (subEl) subEl.textContent = subtext;
       document.body.style.overflow = 'hidden';
       syncOverlay.classList.remove('hidden');
       requestAnimationFrame(() => {
@@ -1362,13 +1348,12 @@
       });
 
       if (fullscreenSyncTimer) clearTimeout(fullscreenSyncTimer);
-      const minDisplayMs = isInitialCloudSyncDone ? 1100 : 1800;
+      const minDisplayMs = isInitialCloudSyncDone ? 950 : 1600;
       fullscreenSyncTimer = setTimeout(() => {
         if (isInitialCloudSyncDone) {
           hideFullscreenSyncOverlay();
         } else {
-          // Safety fallback so UI never locks indefinitely on slow network
-          fullscreenSyncTimer = setTimeout(() => hideFullscreenSyncOverlay(), 2200);
+          fullscreenSyncTimer = setTimeout(() => hideFullscreenSyncOverlay(), 2000);
         }
       }, minDisplayMs);
     };
@@ -1443,19 +1428,67 @@
       splashTimer = setTimeout(stepProgress, 80);
     };
 
-    // -------------------- 3. STATE & SEED DATA --------------------
+    // -------------------- 3. STATE, DEVICE ID & SEED DATA --------------------
     const ADMIN_USER = 'phelanamity';
     const ADMIN_PASS = '25012008phelanamity!@@!';
+    const REACTION_EMOJIS = ['❤️', '👍', '😂', '😮', '😢'];
+
+    const DEVICE_VISITOR_KEY = 'simbu_device_visitor_id_v1';
+    let deviceVisitorId = localStorage.getItem(DEVICE_VISITOR_KEY);
+    if (!deviceVisitorId) {
+      deviceVisitorId = 'visitor-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+      localStorage.setItem(DEVICE_VISITOR_KEY, deviceVisitorId);
+    }
+
+    const CLEARED_NOTIFS_KEY = 'simbu_cleared_notifs_v1';
+    let clearedNotifIdsSet = new Set(JSON.parse(localStorage.getItem(CLEARED_NOTIFS_KEY) || '[]'));
+
+    function markNotifClearedForMe(notifId) {
+      clearedNotifIdsSet.add(notifId);
+      localStorage.setItem(CLEARED_NOTIFS_KEY, JSON.stringify([...clearedNotifIdsSet]));
+    }
 
     let currentUser = null;
     let anonSessionGuest = null;
-    let pendingAnonCommentPostId = null;
-    let pendingAnonLikePostId = null;
+    let pendingAnonAction = null; // { type: 'comment' | 'like' | 'post_react' | 'reply' | 'cmt_react', postId, commentId?, emoji? }
     let isDiaryUnlocked = false;
     let isAdminInConsoleMode = false;
     let activePortfolioTag = 'Tất cả';
     let prevUnreadNotifCount = 0;
     window.draftAttachments = { event: [], news: [], diary: [], portfolio: [] };
+
+    function getCurrentActorIdentity() {
+      if (currentUser?.role === 'admin') {
+        return {
+          id: 'admin-phelan',
+          name: 'Phelan Amity',
+          isAdmin: true,
+          isVerified: true
+        };
+      }
+      if (currentUser?.role === 'guest') {
+        return {
+          id: currentUser.id,
+          name: currentUser.nickname || currentUser.username,
+          isAdmin: false,
+          isVerified: true
+        };
+      }
+      if (anonSessionGuest) {
+        return {
+          id: `anon-${anonSessionGuest.email.toLowerCase()}`,
+          name: `${anonSessionGuest.nickname} (Ẩn danh)`,
+          isAdmin: false,
+          isVerified: true
+        };
+      }
+      return {
+        id: deviceVisitorId,
+        name: 'Khách',
+        isAdmin: false,
+        isVerified: false
+      };
+    }
 
     const EMOTION_FAMOUS_QUOTES = [
       { text: '“Cảm xúc là thứ ngôn ngữ không cần phiên dịch, chỉ cần một trái tim biết lắng nghe.”', author: 'Trịnh Công Sơn' },
@@ -1504,6 +1537,7 @@
         content: 'Có những buổi chiều chỉ cần cầm chiếc máy ảnh đi bộ dọc theo những con hẻm cũ ở Sài Gòn cũng đủ thấy lòng nhẹ bẫng. Ánh nắng cuối ngày luôn mang một gam màu rất điện ảnh.',
         images: ['https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80'],
         likes: [],
+        reactions: {},
         comments: [],
         createdAt: Date.now() - 86400000 * 2
       },
@@ -1514,6 +1548,7 @@
         content: 'Chính thức hoàn thiện góc lưu trữ cá nhân phi thương mại. Cảm ơn tất cả bạn bè đã luôn ủng hộ và đồng hành cùng những ý tưởng nhỏ của Simbu!',
         images: [],
         likes: [],
+        reactions: {},
         comments: [],
         createdAt: Date.now() - 86400000 * 5
       }
@@ -1827,6 +1862,7 @@
       if (adminBar) { adminBar.classList.add('hidden'); adminBar.classList.remove('flex'); }
 
       updateAuthUI();
+      renderAdminNotifications();
       renderDiaryViewState();
       navigateTo(targetPage);
       showToast('Đã chuyển sang giao diện xem của Guest (Secret Diary đã khóa).', 'info');
@@ -1918,7 +1954,8 @@
       currentUser = { ...newAcc, role: 'guest' };
       persistLocalState();
 
-      await pushAdminNotification({
+      await pushNotificationEvent({
+        audience: 'admin_only',
         type: 'register',
         actor: `${fullName} (@${username})`,
         detail: `Đăng ký tài khoản Guest mới • Nickname: ${nickname} • Email: ${email}`
@@ -1930,6 +1967,8 @@
 
       closeAuthModal();
       updateAuthUI();
+      renderAdminNotifications();
+      renderNews();
       renderConsoleGuestAccounts();
       triggerSplashLoader(`Chào mừng ${nickname} gia nhập!`);
       showToast('Đăng ký tài khoản thành công và đã đồng bộ lên hệ thống!', 'success');
@@ -1950,6 +1989,8 @@
       currentUser = { ...found, role: 'guest' };
       closeAuthModal();
       updateAuthUI();
+      renderAdminNotifications();
+      renderNews();
       triggerSplashLoader(`Xin chào ${found.nickname || found.username}!`);
       showToast(`Đăng nhập thành công (${found.username})!`, 'success');
     };
@@ -1961,6 +2002,8 @@
         currentUser = { id: 'admin-phelan', username: ADMIN_USER, nickname: 'Phelan Amity', role: 'admin' };
         closeAuthModal();
         updateAuthUI();
+        renderAdminNotifications();
+        renderNews();
         enterAdminConsole();
         triggerSplashLoader('Đang mở Admin Console...');
         showToast('Xác thực Admin thành công!', 'success');
@@ -1985,6 +2028,8 @@
       if (adminBar) { adminBar.classList.add('hidden'); adminBar.classList.remove('flex'); }
 
       updateAuthUI();
+      renderAdminNotifications();
+      renderNews();
       renderDiaryViewState();
       navigateTo('home');
       showToast('Đã đăng xuất tài khoản!', 'info');
@@ -1995,7 +2040,7 @@
       const mobileSlot = document.getElementById('mobile-header-auth-slot');
       const adminShortcut = document.getElementById('header-admin-console-btn');
       const mobileAdminTab = document.getElementById('mobile-admin-console-tab');
-      const notifWrap = document.getElementById('admin-notif-wrapper');
+      const notifTitle = document.getElementById('notif-popover-title');
 
       const isAdmin = currentUser?.role === 'admin';
       const isGuest = currentUser?.role === 'guest';
@@ -2008,7 +2053,9 @@
         mobileAdminTab.classList.toggle('hidden', !isAdmin);
         if (isAdmin) mobileAdminTab.classList.add('flex');
       }
-      if (notifWrap) notifWrap.classList.toggle('hidden', !isAdmin);
+      if (notifTitle) {
+        notifTitle.textContent = isAdmin ? 'Tương tác toàn trang gửi Admin' : 'Thông báo mới & hoạt động của bạn';
+      }
 
       if (isAdmin) {
         const html = `<button onclick="logoutUser()" class="px-3.5 py-2 rounded-full bg-rose-600 text-white text-xs font-bold hover:opacity-90 flex items-center gap-1.5"><i class="fa-solid fa-shield-halved"></i><span>Admin</span></button>`;
@@ -2024,7 +2071,7 @@
           desktopSlot.innerHTML = `<button onclick="openAuthModal('guest')" class="px-4 py-2 rounded-full bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold hover:opacity-90 transition-all flex items-center gap-1.5"><i class="fa-regular fa-user"></i><span>Login</span></button>`;
         }
         if (mobileSlot) {
-          mobileSlot.innerHTML = `<button onclick="openAuthModal('guest')" class="h-10 px-3.5 rounded-2xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-transform"><i class="fa-regular fa-user"></i><span>Login</span></button>`;
+          mobileSlot.innerHTML = `<button onclick="openAuthModal('guest')" class="h-9 sm:h-10 px-3 sm:px-3.5 rounded-2xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-transform"><i class="fa-regular fa-user"></i><span>Login</span></button>`;
         }
       }
     };
@@ -2419,7 +2466,7 @@
       }
     }
 
-    // -------------------- 9. NEWS FEED, RICH TEXT, LIKES, COMMENTS & DEEP SHARE --------------------
+    // -------------------- 9. NEWS FEED, POST REACTIONS, THREADED COMMENTS & REACTIONS --------------------
     window.formatNewsRichText = function(cmd, val = null) {
       document.getElementById('console-news-content')?.focus();
       document.execCommand(cmd, false, val);
@@ -2486,6 +2533,7 @@
         content: rawHtml,
         images,
         likes: [],
+        reactions: {},
         comments: [],
         createdAt: Date.now()
       };
@@ -2498,6 +2546,13 @@
       renderDraftAttachmentsPreview('news');
       renderNews();
       persistLocalState();
+
+      await pushNotificationEvent({
+        audience: 'broadcast_guest',
+        type: 'admin_post',
+        actor: 'Phelan Amity (Admin)',
+        detail: `Admin vừa đăng bài viết mới [${tag}]: "${title}"`
+      });
 
       if (db && firebaseUser) {
         await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_news', post.id), post);
@@ -2521,6 +2576,165 @@
       return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
     }
 
+    function summarizeReactions(reactionsMap = {}) {
+      const counts = {};
+      Object.values(reactionsMap || {}).forEach(em => {
+        if (em) counts[em] = (counts[em] || 0) + 1;
+      });
+      return counts;
+    }
+
+    window.togglePostReactionPicker = function(postId) {
+      const picker = document.getElementById(`post-react-picker-${postId}`);
+      if (!picker) return;
+      document.querySelectorAll('[id^="post-react-picker-"], [id^="cmt-react-picker-"]').forEach(el => {
+        if (el.id !== picker.id) el.classList.add('hidden');
+      });
+      picker.classList.toggle('hidden');
+    };
+
+    window.toggleCommentReactionPicker = function(postId, commentId) {
+      const picker = document.getElementById(`cmt-react-picker-${postId}-${commentId}`);
+      if (!picker) return;
+      document.querySelectorAll('[id^="post-react-picker-"], [id^="cmt-react-picker-"]').forEach(el => {
+        if (el.id !== picker.id) el.classList.add('hidden');
+      });
+      picker.classList.toggle('hidden');
+    };
+
+    window.toggleReplyBoxForComment = function(postId, commentId) {
+      const box = document.getElementById(`reply-box-${postId}-${commentId}`);
+      if (!box) return;
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        document.getElementById(`reply-input-${postId}-${commentId}`)?.focus();
+      }
+    };
+
+    window.reactToNewsPost = async function(postId, emoji) {
+      document.getElementById(`post-react-picker-${postId}`)?.classList.add('hidden');
+      const actor = getCurrentActorIdentity();
+      if (!actor.isVerified) {
+        pendingAnonAction = { type: 'post_react', postId, emoji };
+        document.getElementById('anon-legal-modal')?.classList.remove('hidden');
+        return;
+      }
+
+      const post = newsPosts.find(p => p.id === postId);
+      if (!post) return;
+      if (!post.reactions || typeof post.reactions !== 'object') post.reactions = {};
+
+      if (post.reactions[actor.id] === emoji) {
+        delete post.reactions[actor.id];
+      } else {
+        post.reactions[actor.id] = emoji;
+        if (!actor.isAdmin) {
+          await pushNotificationEvent({
+            audience: 'admin_only',
+            type: 'post_react',
+            actor: actor.name,
+            detail: `Đã thả cảm xúc ${emoji} vào bài viết "${post.title}"`
+          });
+        }
+      }
+
+      renderNews();
+      persistLocalState();
+      if (db && firebaseUser) {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_news', post.id), post);
+      }
+    };
+
+    window.reactToComment = async function(postId, commentId, emoji) {
+      document.getElementById(`cmt-react-picker-${postId}-${commentId}`)?.classList.add('hidden');
+      const actor = getCurrentActorIdentity();
+      if (!actor.isVerified) {
+        pendingAnonAction = { type: 'cmt_react', postId, commentId, emoji };
+        document.getElementById('anon-legal-modal')?.classList.remove('hidden');
+        return;
+      }
+
+      const post = newsPosts.find(p => p.id === postId);
+      const comment = post?.comments?.find(c => c.id === commentId);
+      if (!post || !comment) return;
+      if (!comment.reactions || typeof comment.reactions !== 'object') comment.reactions = {};
+
+      if (comment.reactions[actor.id] === emoji) {
+        delete comment.reactions[actor.id];
+      } else {
+        comment.reactions[actor.id] = emoji;
+        if (!actor.isAdmin) {
+          await pushNotificationEvent({
+            audience: 'admin_only',
+            type: 'cmt_react',
+            actor: actor.name,
+            detail: `Đã thả cảm xúc ${emoji} vào bình luận của ${comment.authorName} tại "${post.title}"`
+          });
+        }
+      }
+
+      renderNews();
+      persistLocalState();
+      if (db && firebaseUser) {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_news', post.id), post);
+      }
+    };
+
+    window.submitReplyToComment = async function(postId, commentId) {
+      const input = document.getElementById(`reply-input-${postId}-${commentId}`);
+      const text = input?.value.trim();
+      if (!text) return;
+
+      const actor = getCurrentActorIdentity();
+      if (!actor.isVerified) {
+        pendingAnonAction = { type: 'reply', postId, commentId };
+        document.getElementById('anon-legal-modal')?.classList.remove('hidden');
+        return;
+      }
+
+      const post = newsPosts.find(p => p.id === postId);
+      const parentComment = post?.comments?.find(c => c.id === commentId);
+      if (!post || !parentComment) return;
+      if (!Array.isArray(parentComment.replies)) parentComment.replies = [];
+
+      parentComment.replies.push({
+        id: 'rep-' + Date.now(),
+        authorId: actor.id,
+        authorName: actor.name,
+        isAdmin: actor.isAdmin,
+        text,
+        createdAt: Date.now()
+      });
+      input.value = '';
+
+      if (actor.isAdmin) {
+        if (parentComment.authorId && parentComment.authorId !== 'admin-phelan') {
+          await pushNotificationEvent({
+            audience: 'guest_self',
+            targetActorId: parentComment.authorId,
+            type: 'admin_reply',
+            actor: 'Phelan Amity (Admin)',
+            detail: `Admin đã trả lời bình luận của bạn tại "${post.title}": "${text}"`
+          });
+        }
+      } else {
+        await pushNotificationEvent({
+          audience: 'admin_and_guest_self',
+          targetActorId: actor.id,
+          type: 'reply',
+          actor: actor.name,
+          detail: `Đã trả lời bình luận của ${parentComment.authorName} tại "${post.title}": "${text}"`
+        });
+      }
+
+      renderNews();
+      persistLocalState();
+      if (db && firebaseUser) {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_news', post.id), post);
+      }
+      showToast('Đã gửi phản hồi bình luận!', 'success');
+    };
+
     window.renderNews = function() {
       const feed = document.getElementById('news-feed-container');
       const inspector = document.getElementById('console-news-inspector-list');
@@ -2528,6 +2742,7 @@
       if (statEl) statEl.textContent = newsPosts.length;
 
       const sorted = [...newsPosts].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const actor = getCurrentActorIdentity();
 
       if (feed) {
         feed.innerHTML = sorted.map(post => {
@@ -2552,48 +2767,125 @@
           }
 
           const likes = post.likes || [];
-          const actorKey = currentUser ? currentUser.id : (anonSessionGuest ? anonSessionGuest.email : '');
-          const isLiked = actorKey && likes.includes(actorKey);
+          const isLiked = actor.isVerified && likes.includes(actor.id);
+          const postReacts = post.reactions || {};
+          const myPostReact = actor.isVerified ? postReacts[actor.id] : '';
+          const postReactCounts = summarizeReactions(postReacts);
+          const postReactBadgesHtml = Object.entries(postReactCounts).map(([em, cnt]) => `
+            <button onclick="reactToNewsPost('${post.id}', '${em}')" class="px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 transition-all ${myPostReact === em ? 'bg-amber-100 dark:bg-amber-950/70 border border-amber-400 text-amber-800 dark:text-amber-200' : 'bg-stone-100 dark:bg-neutral-800 text-stone-600 dark:text-stone-300'}">
+              <span>${em}</span>
+              <span>${cnt}</span>
+            </button>
+          `).join('');
+
           const comments = post.comments || [];
 
           const commentsHtml = comments.length
-            ? comments.map(c => `
-                <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 space-y-1">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-bold text-stone-800 dark:text-stone-100">${escapeHtml(c.authorName)} ${c.isAdmin ? '<span class="ml-1 px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-600 text-[10px]">Admin</span>' : ''}</span>
-                    <span class="text-[11px] text-stone-400">${formatVNDateTime(c.createdAt)}</span>
+            ? comments.map(c => {
+                const cmtReacts = c.reactions || {};
+                const myCmtReact = actor.isVerified ? cmtReacts[actor.id] : '';
+                const cmtReactCounts = summarizeReactions(cmtReacts);
+                const cmtReactBadges = Object.entries(cmtReactCounts).map(([em, cnt]) => `
+                  <button onclick="reactToComment('${post.id}', '${c.id}', '${em}')" class="px-2 py-0.5 rounded-full text-[11px] font-bold flex items-center gap-1 ${myCmtReact === em ? 'bg-rose-100 dark:bg-rose-950/70 border border-rose-400 text-rose-700 dark:text-rose-200' : 'bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-stone-600 dark:text-stone-300'}">
+                    <span>${em}</span><span>${cnt}</span>
+                  </button>
+                `).join('');
+
+                const replies = c.replies || [];
+                const repliesHtml = replies.length
+                  ? `<div class="mt-2.5 pl-3 sm:pl-4 border-l-2 border-stone-200 dark:border-neutral-700 space-y-2">
+                      ${replies.map(r => `
+                        <div class="p-2.5 rounded-xl bg-white dark:bg-neutral-900/90 border border-stone-200/60 dark:border-neutral-700/60 space-y-1">
+                          <div class="flex items-center justify-between gap-2 text-[11px]">
+                            <span class="font-bold text-stone-800 dark:text-stone-100">${escapeHtml(r.authorName)} ${r.isAdmin ? '<span class="ml-1 px-1.5 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-600 text-[10px]">Admin</span>' : ''}</span>
+                            <span class="text-[10px] text-stone-400">${formatVNDateTime(r.createdAt)}</span>
+                          </div>
+                          <p class="text-xs text-stone-600 dark:text-stone-300 break-words">${escapeHtml(r.text)}</p>
+                        </div>
+                      `).join('')}
+                    </div>`
+                  : '';
+
+                return `
+                  <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 space-y-2">
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <span class="font-bold text-stone-800 dark:text-stone-100">${escapeHtml(c.authorName)} ${c.isAdmin ? '<span class="ml-1 px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-600 text-[10px]">Admin</span>' : ''}</span>
+                      <span class="text-[11px] text-stone-400 shrink-0">${formatVNDateTime(c.createdAt)}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 break-words">${escapeHtml(c.text)}</p>
+                    ${c.adminReply ? `<div class="mt-1 pl-3 border-l-2 border-violet-500 text-xs text-violet-700 dark:text-violet-300"><span class="font-bold">Admin phản hồi:</span> ${escapeHtml(c.adminReply)}</div>` : ''}
+
+                    <!-- Per-comment Reaction & Reply Controls -->
+                    <div class="flex flex-wrap items-center gap-2 pt-1 relative">
+                      <button onclick="toggleCommentReactionPicker('${post.id}', '${c.id}')" class="px-2.5 py-1 rounded-full bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-700 text-[11px] font-bold text-stone-500 hover:text-amber-600 flex items-center gap-1">
+                        <span>${myCmtReact || '😊'}</span>
+                        <span>Cảm xúc</span>
+                      </button>
+                      <button onclick="toggleReplyBoxForComment('${post.id}', '${c.id}')" class="px-2.5 py-1 rounded-full bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-700 text-[11px] font-bold text-stone-500 hover:text-rose-600 flex items-center gap-1">
+                        <i class="fa-solid fa-reply text-[10px]"></i>
+                        <span>Trả lời${replies.length ? ` (${replies.length})` : ''}</span>
+                      </button>
+                      ${cmtReactBadges}
+
+                      <!-- Floating Reaction Picker for Comment -->
+                      <div id="cmt-react-picker-${post.id}-${c.id}" class="hidden absolute left-0 bottom-full mb-1.5 px-2 py-1.5 rounded-full bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 shadow-xl flex items-center gap-1 z-20">
+                        ${REACTION_EMOJIS.map(em => `<button onclick="reactToComment('${post.id}', '${c.id}', '${em}')" class="w-8 h-8 rounded-full hover:bg-stone-100 dark:hover:bg-neutral-800 text-base flex items-center justify-center transition-transform hover:scale-125">${em}</button>`).join('')}
+                      </div>
+                    </div>
+
+                    ${repliesHtml}
+
+                    <!-- Inline Reply Input -->
+                    <div id="reply-box-${post.id}-${c.id}" class="hidden pt-1.5 flex items-center gap-2">
+                      <input id="reply-input-${post.id}-${c.id}" type="text" onkeyup="if(event.key==='Enter') submitReplyToComment('${post.id}', '${c.id}')" placeholder="Trả lời ${escapeHtml(c.authorName)}..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs focus:outline-none focus:border-rose-500" />
+                      <button onclick="submitReplyToComment('${post.id}', '${c.id}')" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shrink-0">Gửi</button>
+                    </div>
                   </div>
-                  <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300">${escapeHtml(c.text)}</p>
-                  ${c.adminReply ? `<div class="mt-2 pl-3 border-l-2 border-violet-500 text-xs text-violet-700 dark:text-violet-300"><span class="font-bold">Admin phản hồi:</span> ${escapeHtml(c.adminReply)}</div>` : ''}
-                </div>
-              `).join('')
+                `;
+              }).join('')
             : `<p class="text-xs text-stone-400 italic">Chưa có bình luận nào. Hãy là người đầu tiên chia sẻ cảm nghĩ!</p>`;
 
           return `
-            <article id="news-${post.id}" class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 overflow-hidden shadow-sm transition-all">
+            <article id="news-${post.id}" class="rounded-[1.75rem] sm:rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 overflow-hidden shadow-sm transition-all">
               ${mediaHtml}
-              <div class="p-6 sm:p-8 space-y-4">
-                <div class="flex items-center justify-between text-xs">
+              <div class="p-4 sm:p-8 space-y-4">
+                <div class="flex items-center justify-between gap-2 text-xs">
                   <span class="px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 font-bold">${escapeHtml(post.tag || 'Góc nhìn')}</span>
-                  <span class="text-stone-400">${formatVNDateTime(post.createdAt)}</span>
+                  <span class="text-[11px] sm:text-xs text-stone-400">${formatVNDateTime(post.createdAt)}</span>
                 </div>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold">${escapeHtml(post.title)}</h2>
+                <h2 class="font-serif text-xl sm:text-3xl font-bold leading-snug">${escapeHtml(post.title)}</h2>
                 <div class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed break-words">${post.content}</div>
 
-                <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-stone-100 dark:border-neutral-800">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="toggleLikeNewsPost('${post.id}')" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${isLiked ? 'bg-rose-600 text-white shadow-sm' : 'bg-stone-100 hover:bg-rose-50 dark:bg-neutral-800 text-stone-700 dark:text-stone-200'}">
+                <!-- Post Reaction Summary Pills (if any) -->
+                ${postReactBadgesHtml ? `<div class="flex flex-wrap items-center gap-1.5 pt-1">${postReactBadgesHtml}</div>` : ''}
+
+                <!-- Action Bar: Like, Post React, Comment, Share -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-100 dark:border-neutral-800">
+                  <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <button onclick="toggleLikeNewsPost('${post.id}')" class="px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all ${isLiked ? 'bg-rose-600 text-white shadow-sm' : 'bg-stone-100 hover:bg-rose-50 dark:bg-neutral-800 text-stone-700 dark:text-stone-200'}">
                       <i class="${isLiked ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
                       <span>${likes.length} Yêu thích</span>
                     </button>
-                    <button onclick="document.getElementById('comment-input-${post.id}')?.focus()" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-stone-100 hover:bg-stone-200 dark:bg-neutral-800 text-stone-700 dark:text-stone-200 flex items-center gap-2">
+
+                    <!-- Post Reaction Trigger -->
+                    <div class="relative">
+                      <button onclick="togglePostReactionPicker('${post.id}')" class="px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all ${myPostReact ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-300/70' : 'bg-stone-100 hover:bg-amber-50 dark:bg-neutral-800 text-stone-700 dark:text-stone-200'}">
+                        <span>${myPostReact || '😊'}</span>
+                        <span>React</span>
+                      </button>
+                      <div id="post-react-picker-${post.id}" class="hidden absolute left-0 bottom-full mb-2 px-2.5 py-1.5 rounded-full bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 shadow-2xl flex items-center gap-1 z-30">
+                        ${REACTION_EMOJIS.map(em => `<button onclick="reactToNewsPost('${post.id}', '${em}')" class="w-9 h-9 rounded-full hover:bg-stone-100 dark:hover:bg-neutral-800 text-lg flex items-center justify-center transition-transform hover:scale-125">${em}</button>`).join('')}
+                      </div>
+                    </div>
+
+                    <button onclick="document.getElementById('comment-input-${post.id}')?.focus()" class="px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-stone-100 hover:bg-stone-200 dark:bg-neutral-800 text-stone-700 dark:text-stone-200 flex items-center gap-1.5">
                       <i class="fa-regular fa-comment-dots text-amber-600 dark:text-amber-400"></i>
                       <span>${comments.length} Bình luận</span>
                     </button>
                   </div>
 
                   <div class="relative">
-                    <button onclick="toggleShareMenu('${post.id}')" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-stone-100 hover:bg-stone-200 dark:bg-neutral-800 text-stone-700 dark:text-stone-200 flex items-center gap-2 transition-all">
+                    <button onclick="toggleShareMenu('${post.id}')" class="px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-stone-100 hover:bg-stone-200 dark:bg-neutral-800 text-stone-700 dark:text-stone-200 flex items-center gap-1.5 transition-all">
                       <i class="fa-solid fa-share-nodes text-sky-600 dark:text-sky-400"></i>
                       <span>Chia sẻ</span>
                     </button>
@@ -2625,8 +2917,8 @@
                 <div class="space-y-3 pt-2">
                   ${commentsHtml}
                   <div class="flex items-center gap-2 pt-1">
-                    <input id="comment-input-${post.id}" type="text" placeholder="Nhập bình luận..." onkeyup="handleCommentInputKey(event, '${post.id}')" class="flex-1 px-4 py-3 rounded-2xl bg-stone-100 dark:bg-neutral-800 border border-stone-200/70 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500" />
-                    <button onclick="submitCommentPost('${post.id}')" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold shadow-sm transition-all shrink-0">Gửi</button>
+                    <input id="comment-input-${post.id}" type="text" placeholder="Nhập bình luận..." onkeyup="handleCommentInputKey(event, '${post.id}')" class="flex-1 min-w-0 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl bg-stone-100 dark:bg-neutral-800 border border-stone-200/70 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500" />
+                    <button onclick="submitCommentPost('${post.id}')" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold shadow-sm transition-all shrink-0">Gửi</button>
                   </div>
                 </div>
               </div>
@@ -2641,7 +2933,7 @@
             <div class="flex items-center justify-between gap-2">
               <div>
                 <span class="text-sm font-bold">${escapeHtml(post.title)}</span>
-                <span class="ml-2 text-xs text-stone-400">(${(post.likes || []).length} tim • ${(post.comments || []).length} bình luận)</span>
+                <span class="ml-2 text-xs text-stone-400">(${(post.likes || []).length} tim • ${Object.keys(post.reactions || {}).length} react • ${(post.comments || []).length} bình luận)</span>
               </div>
               <button onclick="deleteNewsPost('${post.id}')" class="px-3 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-600 text-xs font-bold shrink-0">Xóa bài hẳn</button>
             </div>
@@ -2676,6 +2968,16 @@
       const post = newsPosts.find(p => p.id === postId);
       document.getElementById(`share-menu-${postId}`)?.classList.add('hidden');
       if (!post) return;
+
+      const actor = getCurrentActorIdentity();
+      if (!actor.isAdmin) {
+        await pushNotificationEvent({
+          audience: 'admin_only',
+          type: 'share',
+          actor: actor.isVerified ? actor.name : 'Một khách ghé thăm',
+          detail: `Đã chia sẻ bài viết "${post.title}" (${platform})`
+        });
+      }
 
       const shareUrl = buildPostDeepLink(postId);
       const plainBody = stripHtmlToPlainText(post.content);
@@ -2746,8 +3048,9 @@
     }
 
     window.toggleLikeNewsPost = async function(postId) {
-      if (!currentUser && !anonSessionGuest) {
-        pendingAnonLikePostId = postId;
+      const actor = getCurrentActorIdentity();
+      if (!actor.isVerified) {
+        pendingAnonAction = { type: 'like', postId };
         document.getElementById('anon-legal-modal')?.classList.remove('hidden');
         return;
       }
@@ -2756,18 +3059,17 @@
       if (!post) return;
       if (!Array.isArray(post.likes)) post.likes = [];
 
-      const actorId = currentUser ? currentUser.id : anonSessionGuest.email;
-      const actorName = currentUser ? (currentUser.nickname || currentUser.username) : `${anonSessionGuest.nickname} (Ẩn danh)`;
-      const idx = post.likes.indexOf(actorId);
-
+      const idx = post.likes.indexOf(actor.id);
       if (idx === -1) {
-        post.likes.push(actorId);
-        await pushAdminNotification({
-          type: 'like',
-          postId,
-          actor: actorName,
-          detail: `Đã thả tim bài viết "${post.title}"`
-        });
+        post.likes.push(actor.id);
+        if (!actor.isAdmin) {
+          await pushNotificationEvent({
+            audience: 'admin_only',
+            type: 'like',
+            actor: actor.name,
+            detail: `Đã thả tim bài viết "${post.title}"`
+          });
+        }
       } else {
         post.likes.splice(idx, 1);
       }
@@ -2788,8 +3090,9 @@
       const text = input?.value.trim();
       if (!text) return;
 
-      if (!currentUser && !anonSessionGuest) {
-        pendingAnonCommentPostId = postId;
+      const actor = getCurrentActorIdentity();
+      if (!actor.isVerified) {
+        pendingAnonAction = { type: 'comment', postId };
         document.getElementById('anon-legal-modal')?.classList.remove('hidden');
         return;
       }
@@ -2798,27 +3101,25 @@
       if (!post) return;
       if (!Array.isArray(post.comments)) post.comments = [];
 
-      const isAdmin = currentUser?.role === 'admin';
-      const authorName = isAdmin
-        ? 'Phelan Amity'
-        : (currentUser ? (currentUser.nickname || currentUser.username) : `${anonSessionGuest.nickname} (Ẩn danh)`);
-
       const commentObj = {
         id: 'cmt-' + Date.now(),
-        authorName,
-        isAdmin,
+        authorId: actor.id,
+        authorName: actor.name,
+        isAdmin: actor.isAdmin,
         text,
+        reactions: {},
+        replies: [],
         createdAt: Date.now()
       };
       post.comments.push(commentObj);
       input.value = '';
 
-      if (!isAdmin) {
-        await pushAdminNotification({
+      if (!actor.isAdmin) {
+        await pushNotificationEvent({
+          audience: 'admin_and_guest_self',
+          targetActorId: actor.id,
           type: 'comment',
-          postId,
-          commentId: commentObj.id,
-          actor: authorName,
+          actor: actor.name,
           detail: `Bình luận tại "${post.title}": "${text}"`
         });
       }
@@ -2861,6 +3162,7 @@
       anonCommentLogs.unshift(logItem);
       persistLocalState();
       renderConsoleAnonLogs();
+      renderAdminNotifications();
 
       if (db && firebaseUser) {
         await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_anon_logs', logItem.id), logItem);
@@ -2868,14 +3170,14 @@
 
       closeAnonLegalModal();
 
-      if (pendingAnonCommentPostId) {
-        const pid = pendingAnonCommentPostId;
-        pendingAnonCommentPostId = null;
-        await submitCommentPost(pid);
-      } else if (pendingAnonLikePostId) {
-        const pid = pendingAnonLikePostId;
-        pendingAnonLikePostId = null;
-        await toggleLikeNewsPost(pid);
+      if (pendingAnonAction) {
+        const act = pendingAnonAction;
+        pendingAnonAction = null;
+        if (act.type === 'comment') await submitCommentPost(act.postId);
+        else if (act.type === 'like') await toggleLikeNewsPost(act.postId);
+        else if (act.type === 'post_react') await reactToNewsPost(act.postId, act.emoji);
+        else if (act.type === 'reply') await submitReplyToComment(act.postId, act.commentId);
+        else if (act.type === 'cmt_react') await reactToComment(act.postId, act.commentId, act.emoji);
       }
     };
 
@@ -2963,6 +3265,13 @@
       renderPortfolio();
       persistLocalState();
 
+      await pushNotificationEvent({
+        audience: 'broadcast_guest',
+        type: 'admin_portfolio',
+        actor: 'Phelan Amity (Admin)',
+        detail: `Admin vừa thêm tác phẩm Portfolio mới [${tag}]: "${title}"`
+      });
+
       if (db && firebaseUser) {
         await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_portfolio', item.id), item);
       }
@@ -2997,7 +3306,7 @@
               </div>`
             : '';
           return `
-            <div onclick="openPortfolioLightbox('${item.id}')" class="cursor-pointer group rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
+            <div onclick="openPortfolioLightbox('${item.id}')" class="cursor-pointer group rounded-[1.75rem] sm:rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
               ${imageBlock}
               <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-3">
                 <div class="space-y-1.5">
@@ -3248,6 +3557,13 @@
       renderDiaryEntries();
       persistLocalState();
 
+      await pushNotificationEvent({
+        audience: 'broadcast_guest',
+        type: 'admin_diary',
+        actor: 'Phelan Amity (Admin)',
+        detail: `Admin vừa thêm một trang Secret Diary mới (${mood})`
+      });
+
       if (db && firebaseUser) {
         await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_diary', entry.id), entry);
       }
@@ -3289,12 +3605,12 @@
         container.innerHTML = diaryEntries.map(d => {
           const validImgs = (d.images || []).filter(Boolean);
           return `
-          <article class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 sm:p-8 shadow-sm space-y-4">
+          <article class="rounded-[1.75rem] sm:rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-8 shadow-sm space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 text-xs font-bold">${escapeHtml(d.mood)}</span>
               <span class="text-xs text-stone-400">${formatVNDateTime(d.createdAt)}</span>
             </div>
-            <h3 class="font-serif text-2xl font-bold">${escapeHtml(d.title)}</h3>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold">${escapeHtml(d.title)}</h3>
             ${validImgs.length ? `<div class="grid grid-cols-1 gap-3">${validImgs.map((src, idx) => `<img onclick="openMediaLightbox('${d.id}', 'diary', ${idx})" src="${escapeHtml(src)}" onerror="this.style.display='none'" class="cursor-pointer w-full max-h-96 object-cover rounded-2xl border border-stone-200/60 dark:border-neutral-800" />`).join('')}</div>` : ''}
             <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed whitespace-pre-line">${escapeHtml(d.content)}</p>
           </article>
@@ -3319,7 +3635,7 @@
       }
     }
 
-    // -------------------- 12. CUSTOM HOME EVENTS, ACCOUNTS & NOTIFICATIONS --------------------
+    // -------------------- 12. CUSTOM HOME EVENTS, ACCOUNTS & ROLE-SCOPED NOTIFICATIONS --------------------
     window.addCustomHomeEvent = async function() {
       const title = document.getElementById('event-title-input')?.value.trim();
       const dateStr = document.getElementById('event-date-input')?.value;
@@ -3344,6 +3660,13 @@
       renderDraftAttachmentsPreview('event');
       renderCustomHomeEvents();
       persistLocalState();
+
+      await pushNotificationEvent({
+        audience: 'broadcast_guest',
+        type: 'admin_event',
+        actor: 'Phelan Amity (Admin)',
+        detail: `Admin vừa đăng sự kiện mới trên Trang chủ: "${title}"`
+      });
 
       if (db && firebaseUser) {
         await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_events', ev.id), ev);
@@ -3464,10 +3787,28 @@
       `).join('');
     }
 
-    async function pushAdminNotification(payload) {
+    // Role-scoped notification filtering:
+    // - Admin sees all notifications not cleared by Admin
+    // - Guest (verified or unverified) ONLY sees Admin broadcasts + their own comments/replies
+    function getVisibleNotificationsForCurrentRole() {
+      const isAdmin = currentUser?.role === 'admin';
+      const actor = getCurrentActorIdentity();
+
+      return adminNotifications.filter(n => {
+        if (clearedNotifIdsSet.has(n.id)) return false;
+        if (isAdmin) {
+          return n.audience !== 'broadcast_guest';
+        }
+        if (n.audience === 'broadcast_guest') return true;
+        if (actor.isVerified && n.targetActorId && n.targetActorId === actor.id) return true;
+        return false;
+      });
+    }
+
+    async function pushNotificationEvent(payload) {
       const item = {
-        id: 'notif-' + Date.now(),
-        read: false,
+        id: 'notif-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+        readBy: [],
         createdAt: Date.now(),
         ...payload
       };
@@ -3483,19 +3824,57 @@
       document.getElementById('admin-notif-popover')?.classList.toggle('hidden');
     };
 
+    window.deleteSingleNotification = async function(notifId) {
+      markNotifClearedForMe(notifId);
+      if (currentUser?.role === 'admin') {
+        adminNotifications = adminNotifications.filter(n => n.id !== notifId);
+        persistLocalState();
+        if (db && firebaseUser) {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_notifications', notifId));
+        }
+      }
+      renderAdminNotifications();
+    };
+
+    window.clearAllNotifications = async function() {
+      const visible = getVisibleNotificationsForCurrentRole();
+      visible.forEach(n => markNotifClearedForMe(n.id));
+
+      if (currentUser?.role === 'admin') {
+        const toDeleteIds = visible.map(n => n.id);
+        adminNotifications = adminNotifications.filter(n => !toDeleteIds.includes(n.id));
+        persistLocalState();
+        if (db && firebaseUser) {
+          for (const id of toDeleteIds) {
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_notifications', id));
+          }
+        }
+      }
+      renderAdminNotifications();
+      showToast('Đã dọn sạch toàn bộ thông báo!', 'info');
+    };
+
     window.markAllNotificationsRead = async function() {
-      adminNotifications.forEach(n => n.read = true);
+      const actor = getCurrentActorIdentity();
+      const visible = getVisibleNotificationsForCurrentRole();
+      visible.forEach(n => {
+        if (!Array.isArray(n.readBy)) n.readBy = [];
+        if (!n.readBy.includes(actor.id)) n.readBy.push(actor.id);
+      });
       renderAdminNotifications();
       persistLocalState();
       if (db && firebaseUser) {
-        for (const n of adminNotifications) {
+        for (const n of visible) {
           await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_notifications', n.id), n);
         }
       }
     };
 
     function renderAdminNotifications() {
-      const unread = adminNotifications.filter(n => !n.read).length;
+      const actor = getCurrentActorIdentity();
+      const visibleList = getVisibleNotificationsForCurrentRole();
+      const unread = visibleList.filter(n => !(n.readBy || []).includes(actor.id)).length;
+
       const badge = document.getElementById('admin-notif-badge');
       const popList = document.getElementById('admin-notif-list');
       const consoleList = document.getElementById('console-news-notifications-list');
@@ -3512,20 +3891,31 @@
       }
       prevUnreadNotifCount = unread;
 
-      const html = adminNotifications.length
-        ? adminNotifications.map(n => `
-            <div class="p-3 rounded-2xl ${n.read ? 'bg-stone-50 dark:bg-neutral-800/60' : 'bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-800/40'} space-y-1">
-              <div class="flex justify-between font-bold text-[11px]">
-                <span class="text-rose-600">${escapeHtml(n.actor)}</span>
-                <span class="text-stone-400">${formatVNDateTime(n.createdAt)}</span>
+      const buildItemsHtml = (items) => items.length
+        ? items.map(n => {
+            const isRead = (n.readBy || []).includes(actor.id);
+            return `
+              <div class="p-3 rounded-2xl ${isRead ? 'bg-stone-50 dark:bg-neutral-800/60' : 'bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-800/40'} flex items-start justify-between gap-2">
+                <div class="space-y-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 font-bold text-[11px]">
+                    <span class="text-rose-600">${escapeHtml(n.actor)}</span>
+                    <span class="text-stone-400">• ${formatVNDateTime(n.createdAt)}</span>
+                  </div>
+                  <p class="text-xs text-stone-600 dark:text-stone-300 break-words">${escapeHtml(n.detail)}</p>
+                </div>
+                <button onclick="deleteSingleNotification('${n.id}')" title="Xóa thông báo này" class="w-6 h-6 rounded-lg hover:bg-rose-100 dark:hover:bg-neutral-700 text-stone-400 hover:text-rose-600 flex items-center justify-center shrink-0 transition-colors">
+                  <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
               </div>
-              <p class="text-xs text-stone-600 dark:text-stone-300">${escapeHtml(n.detail)}</p>
-            </div>
-          `).join('')
-        : `<p class="text-center text-stone-400 py-4 text-xs">Chưa có thông báo tương tác nào.</p>`;
+            `;
+          }).join('')
+        : `<p class="text-center text-stone-400 py-4 text-xs">Chưa có thông báo nào.</p>`;
 
-      if (popList) popList.innerHTML = html;
-      if (consoleList) consoleList.innerHTML = html;
+      if (popList) popList.innerHTML = buildItemsHtml(visibleList);
+      if (consoleList) {
+        const allForAdmin = adminNotifications.filter(n => !clearedNotifIdsSet.has(n.id) && n.audience !== 'broadcast_guest');
+        consoleList.innerHTML = buildItemsHtml(allForAdmin);
+      }
     }
 
     // -------------------- 13. GLOBAL CLICK RIPPLE EFFECT --------------------
