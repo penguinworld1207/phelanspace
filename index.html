@@ -1163,6 +1163,24 @@
     let auth = null, db = null, firebaseUser = null;
     let cloudUnsubscribers = [];
     let configSyncDebounceTimer = null;
+    let lastLocalConfigWriteTs = 0;
+    const instantChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('simbu_instant_sync_v1') : null;
+
+    if (instantChannel) {
+      instantChannel.onmessage = (ev) => {
+        if (ev.data?.type === 'SYNC_NOW' && restoreLocalState()) {
+          applySiteConfigToUI();
+          renderNews();
+          renderPortfolio();
+          renderDiaryKeys();
+          renderDiaryEntries();
+          renderCustomHomeEvents();
+          renderConsoleGuestAccounts();
+          renderConsoleAnonLogs();
+          renderAdminNotifications();
+        }
+      };
+    }
 
     // -------------------- 1. REAL-TIME VIETNAM CALENDAR & HOLIDAYS --------------------
     const VN_EVENTS = [
@@ -1465,32 +1483,41 @@
           anonCommentLogs
         };
         localStorage.setItem(LOCAL_DB_STORAGE_KEY, JSON.stringify(snapshot));
+        instantChannel?.postMessage({ type: 'SYNC_NOW', ts: Date.now() });
       } catch (e) {
         console.warn('Local sync storage limit reached:', e);
       }
     }
 
-    function scheduleAutoSyncSiteConfig() {
+    async function flushSiteConfigToCloudNow() {
+      const ind = document.getElementById('live-sync-indicator');
+      if (db && firebaseUser) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_config', 'main'), siteConfig);
+          if (ind) {
+            ind.textContent = '● Đã đồng bộ Realtime (0ms)';
+            ind.className = 'px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold';
+          }
+        } catch (e) {
+          console.warn('Auto sync config failed:', e);
+        }
+      }
+    }
+
+    function scheduleAutoSyncSiteConfig(immediate = false) {
+      lastLocalConfigWriteTs = Date.now();
       persistLocalState();
       const ind = document.getElementById('live-sync-indicator');
       if (ind) {
-        ind.textContent = '↻ Đang đồng bộ tức thì...';
+        ind.textContent = '⚡ Đang đồng bộ tức thì...';
         ind.className = 'px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 text-[11px] font-bold';
       }
       if (configSyncDebounceTimer) clearTimeout(configSyncDebounceTimer);
-      configSyncDebounceTimer = setTimeout(async () => {
-        if (db && firebaseUser) {
-          try {
-            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_config', 'main'), siteConfig);
-            if (ind) {
-              ind.textContent = '● Đã đồng bộ Realtime';
-              ind.className = 'px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold';
-            }
-          } catch (e) {
-            console.warn('Auto sync config failed:', e);
-          }
-        }
-      }, 300);
+      if (immediate) {
+        flushSiteConfigToCloudNow();
+      } else {
+        configSyncDebounceTimer = setTimeout(flushSiteConfigToCloudNow, 80);
+      }
     }
 
     window.addEventListener('storage', (e) => {
@@ -2123,7 +2150,7 @@
       document.getElementById('new-about-card-label').value = '';
       document.getElementById('new-about-card-value').value = '';
       applySiteConfigToUI();
-      scheduleAutoSyncSiteConfig();
+      scheduleAutoSyncSiteConfig(true);
       showToast('Đã thêm thẻ thông tin About Me!', 'success');
     };
 
@@ -2145,7 +2172,7 @@
     window.removeAboutInfoCard = function(idx) {
       siteConfig.aboutCards.splice(idx, 1);
       applySiteConfigToUI();
-      scheduleAutoSyncSiteConfig();
+      scheduleAutoSyncSiteConfig(true);
     };
 
     function renderConsoleAboutCardsList() {
@@ -2175,7 +2202,7 @@
       document.getElementById('new-about-link-label').value = '';
       document.getElementById('new-about-link-url').value = '';
       applySiteConfigToUI();
-      scheduleAutoSyncSiteConfig();
+      scheduleAutoSyncSiteConfig(true);
       showToast('Đã thêm đường dẫn liên kết mới!', 'success');
     };
 
@@ -2197,7 +2224,7 @@
     window.removeAboutSocialLink = function(idx) {
       siteConfig.aboutLinks.splice(idx, 1);
       applySiteConfigToUI();
-      scheduleAutoSyncSiteConfig();
+      scheduleAutoSyncSiteConfig(true);
     };
 
     function renderConsoleAboutLinksList() {
@@ -2331,10 +2358,16 @@
       if (!siteConfig.newsTags.includes(tag)) {
         siteConfig.newsTags.push(tag);
         renderNewsTagsManager();
-        scheduleAutoSyncSiteConfig();
+        scheduleAutoSyncSiteConfig(true);
         showToast(`Đã thêm thẻ #${tag}!`, 'success');
       }
       input.value = '';
+    };
+
+    window.removeNewsTag = function(tag) {
+      siteConfig.newsTags = (siteConfig.newsTags || []).filter(t => t !== tag);
+      renderNewsTagsManager();
+      scheduleAutoSyncSiteConfig(true);
     };
 
     window.removeNewsTag = function(tag) {
@@ -2799,9 +2832,15 @@
       if (!siteConfig.portfolioTags.includes(tag)) {
         siteConfig.portfolioTags.push(tag);
         renderPortfolioTagsManager();
-        scheduleAutoSyncSiteConfig();
+        scheduleAutoSyncSiteConfig(true);
       }
       input.value = '';
+    };
+
+    window.removePortfolioTag = function(tag) {
+      siteConfig.portfolioTags = (siteConfig.portfolioTags || []).filter(t => t !== tag);
+      renderPortfolioTagsManager();
+      scheduleAutoSyncSiteConfig(true);
     };
 
     window.removePortfolioTag = function(tag) {
@@ -3548,7 +3587,7 @@
           const addSub = (unsub) => cloudUnsubscribers.push(unsub);
 
           addSub(onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_config', 'main'), (snap) => {
-            if (snap.exists()) {
+            if (snap.exists() && Date.now() - lastLocalConfigWriteTs > 600) {
               siteConfig = { ...siteConfig, ...snap.data() };
               applySiteConfigToUI();
               persistLocalState();
