@@ -81,6 +81,14 @@
     }
     .bell-ring { animation: bellRing 0.7s ease-in-out; }
 
+    @keyframes syncSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
+    }
+    .sync-sweep-bar {
+      animation: syncSweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
     @keyframes clickRipple {
       0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.65; }
       100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
@@ -134,6 +142,38 @@
       <div class="pt-4 border-t border-stone-100 dark:border-neutral-800 space-y-2">
         <p id="splash-quote-text" class="font-serif italic text-xs sm:text-base text-stone-700 dark:text-stone-200 leading-relaxed">“Sự giản đơn là đỉnh cao của sự tinh tế.”</p>
         <p id="splash-quote-author" class="text-[11px] sm:text-xs font-bold text-rose-600 dark:text-rose-400">— Trích từ câu nói của Leonardo da Vinci</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1B. FULLSCREEN REALTIME SYNC SCREEN ==================== -->
+  <div id="fullscreen-sync-overlay" class="hidden opacity-0 pointer-events-none fixed inset-0 z-[95] flex items-center justify-center p-4 sm:p-6 bg-[#faf9f6]/95 dark:bg-[#0c0c0e]/95 backdrop-blur-2xl transition-all duration-500 ease-out">
+    <div id="fullscreen-sync-card" class="w-full max-w-sm sm:max-w-md rounded-[2rem] sm:rounded-[2.5rem] bg-white/95 dark:bg-neutral-900/95 border border-stone-200/80 dark:border-neutral-800 shadow-2xl p-6 sm:p-10 text-center space-y-5 sm:space-y-6 transform scale-95 transition-transform duration-500 ease-out">
+      <!-- Dual Concentric Smooth Spinner -->
+      <div class="relative w-16 h-16 sm:w-20 sm:h-20 mx-auto flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border-[3px] border-stone-200/70 dark:border-neutral-800"></div>
+        <div class="absolute inset-0 rounded-full border-[3px] border-transparent border-t-rose-600 border-r-amber-500 animate-spin"></div>
+        <div class="absolute inset-2.5 rounded-full border-[2.5px] border-transparent border-b-violet-600 animate-spin" style="animation-direction: reverse; animation-duration: 1.2s;"></div>
+        <i class="fa-solid fa-cloud-arrow-down text-lg sm:text-xl text-rose-600 dark:text-rose-400 animate-pulse"></i>
+      </div>
+
+      <!-- Main Sync Message -->
+      <div class="space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 border border-rose-200/70 dark:border-rose-800/40 text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-rose-600 dark:text-rose-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
+          <span>Cloud Realtime Sync</span>
+        </span>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-white leading-snug">
+          Đang đồng bộ... Vui lòng chờ trong vài phút.
+        </h2>
+        <p id="fullscreen-sync-subtext" class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed">
+          Hệ thống đang nạp dữ liệu mới nhất từ máy chủ đám mây về thiết bị của bạn.
+        </p>
+      </div>
+
+      <!-- Smooth Indeterminate Progress Sweep -->
+      <div class="w-full h-2 rounded-full bg-stone-100 dark:bg-neutral-800 overflow-hidden p-0.5">
+        <div class="h-full w-2/5 rounded-full bg-gradient-to-r from-rose-600 via-amber-500 to-violet-600 sync-sweep-bar"></div>
       </div>
     </div>
   </div>
@@ -1285,7 +1325,7 @@
       });
     };
 
-    // -------------------- 2. SPLASH SCREEN & QUOTES --------------------
+    // -------------------- 2. SPLASH SCREEN & FULLSCREEN SYNC OVERLAY --------------------
     const INSPIRING_QUOTES = [
       { quote: "“Không có việc gì khó, chỉ sợ lòng không bền, đào núi và lấp biển, quyết chí ắt làm nên.”", author: "Trích từ câu nói của Chủ tịch Hồ Chí Minh" },
       { quote: "“Công cha như núi Thái Sơn, nghĩa mẹ như nước trong nguồn chảy ra.”", author: "Trích từ Ca dao Việt Nam" },
@@ -1303,7 +1343,51 @@
     ];
 
     let splashTimer = null;
-    window.triggerSplashLoader = function(contextLabel = 'Đang tải trang...') {
+    let fullscreenSyncTimer = null;
+    let isInitialCloudSyncDone = !firebaseConfig;
+
+    window.showFullscreenSyncOverlay = function(subtext = 'Hệ thống đang nạp dữ liệu mới nhất từ máy chủ đám mây về thiết bị của bạn.') {
+      const syncOverlay = document.getElementById('fullscreen-sync-overlay');
+      const syncCard = document.getElementById('fullscreen-sync-card');
+      const subEl = document.getElementById('fullscreen-sync-subtext');
+      if (!syncOverlay) return;
+
+      if (subEl) subEl.textContent = subtext;
+      document.body.style.overflow = 'hidden';
+      syncOverlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        syncOverlay.classList.remove('opacity-0', 'pointer-events-none');
+        syncCard?.classList.remove('scale-95');
+        syncCard?.classList.add('scale-100');
+      });
+
+      if (fullscreenSyncTimer) clearTimeout(fullscreenSyncTimer);
+      const minDisplayMs = isInitialCloudSyncDone ? 1100 : 1800;
+      fullscreenSyncTimer = setTimeout(() => {
+        if (isInitialCloudSyncDone) {
+          hideFullscreenSyncOverlay();
+        } else {
+          // Safety fallback so UI never locks indefinitely on slow network
+          fullscreenSyncTimer = setTimeout(() => hideFullscreenSyncOverlay(), 2200);
+        }
+      }, minDisplayMs);
+    };
+
+    window.hideFullscreenSyncOverlay = function() {
+      const syncOverlay = document.getElementById('fullscreen-sync-overlay');
+      const syncCard = document.getElementById('fullscreen-sync-card');
+      if (!syncOverlay || syncOverlay.classList.contains('hidden')) return;
+
+      syncOverlay.classList.add('opacity-0', 'pointer-events-none');
+      syncCard?.classList.remove('scale-100');
+      syncCard?.classList.add('scale-95');
+      setTimeout(() => {
+        syncOverlay.classList.add('hidden');
+        document.body.style.removeProperty('overflow');
+      }, 450);
+    };
+
+    window.triggerSplashLoader = function(contextLabel = 'Đang tải trang...', showSyncAfter = false) {
       const overlay = document.getElementById('splash-overlay');
       const bar = document.getElementById('splash-progress-bar');
       const percentEl = document.getElementById('splash-percent');
@@ -1320,6 +1404,7 @@
       if (quoteAuthorEl) quoteAuthorEl.textContent = `— ${picked.author}`;
       if (contextEl) contextEl.textContent = contextLabel;
 
+      document.body.style.overflow = 'hidden';
       overlay.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
       bar.style.width = '0%';
       percentEl.textContent = '0%';
@@ -1342,8 +1427,16 @@
           splashTimer = setTimeout(stepProgress, 65 + Math.random() * 55);
         } else {
           splashTimer = setTimeout(() => {
+            if (showSyncAfter) {
+              showFullscreenSyncOverlay();
+            }
             overlay.classList.add('opacity-0', 'pointer-events-none');
-            setTimeout(() => overlay.classList.add('hidden'), 350);
+            setTimeout(() => {
+              overlay.classList.add('hidden');
+              if (!showSyncAfter) {
+                document.body.style.removeProperty('overflow');
+              }
+            }, 350);
           }, 220);
         }
       }
@@ -2370,12 +2463,6 @@
       scheduleAutoSyncSiteConfig(true);
     };
 
-    window.removeNewsTag = function(tag) {
-      siteConfig.newsTags = (siteConfig.newsTags || []).filter(t => t !== tag);
-      renderNewsTagsManager();
-      scheduleAutoSyncSiteConfig();
-    };
-
     window.submitConsoleNewsPost = async function() {
       const title = document.getElementById('console-news-title')?.value.trim();
       const tag = document.getElementById('console-news-tag-select')?.value || 'Góc nhìn';
@@ -2841,12 +2928,6 @@
       siteConfig.portfolioTags = (siteConfig.portfolioTags || []).filter(t => t !== tag);
       renderPortfolioTagsManager();
       scheduleAutoSyncSiteConfig(true);
-    };
-
-    window.removePortfolioTag = function(tag) {
-      siteConfig.portfolioTags = (siteConfig.portfolioTags || []).filter(t => t !== tag);
-      renderPortfolioTagsManager();
-      scheduleAutoSyncSiteConfig();
     };
 
     window.addPortfolioItem = async function() {
@@ -3551,6 +3632,7 @@
 
     async function initFirebase(isManualTrigger = false) {
       if (!firebaseConfig) {
+        isInitialCloudSyncDone = true;
         updateCloudStatusBadge(false, 'Chế độ lưu cục bộ');
         return;
       }
@@ -3587,14 +3669,16 @@
           const addSub = (unsub) => cloudUnsubscribers.push(unsub);
 
           addSub(onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_config', 'main'), (snap) => {
+            isInitialCloudSyncDone = true;
             if (snap.exists() && Date.now() - lastLocalConfigWriteTs > 600) {
               siteConfig = { ...siteConfig, ...snap.data() };
               applySiteConfigToUI();
               persistLocalState();
             }
-          }, (err) => console.warn('Sync config err:', err)));
+          }, (err) => { isInitialCloudSyncDone = true; console.warn('Sync config err:', err); }));
 
           addSub(onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'simbu_news'), (snap) => {
+            isInitialCloudSyncDone = true;
             if (!snap.empty) {
               newsPosts = snap.docs.map(d => d.data()).filter(i => !deletedIdsSet.has(i.id));
               renderNews();
@@ -3660,6 +3744,7 @@
           }, (err) => console.warn('Sync notif err:', err)));
         });
       } catch (e) {
+        isInitialCloudSyncDone = true;
         console.warn('Running in local persistence mode:', e);
         updateCloudStatusBadge(false, 'Lỗi kết nối Cloud');
         if (isManualTrigger) showToast('Không thể kết nối Cloud, vui lòng kiểm tra lại cấu hình!', 'error');
@@ -3693,7 +3778,7 @@
     if (!focusSharedNewsPostFromUrl()) {
       navigateTo('home', true);
     }
-    triggerSplashLoader('Đang mở không gian cá nhân...');
+    triggerSplashLoader('Đang mở không gian cá nhân...', true);
     initFirebase();
   </script>
 </body>
