@@ -168,15 +168,15 @@
         <i class="fa-solid fa-cloud-arrow-up fa-bounce"></i>
       </div>
       <div class="space-y-1">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Đang khóa thao tác để bảo toàn tệp</span>
-        <h3 class="font-serif text-xl font-bold">Đang tải tệp lên hệ thống...</h3>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Đang tải lên</span>
+        <h3 class="font-serif text-xl font-bold">Đang gửi tệp lên máy chủ...</h3>
         <p id="upload-freeze-detail" class="text-xs text-stone-500 dark:text-stone-400">
-          Vui lòng không đóng hoặc chuyển trang cho đến khi hoàn tất.
+          Bạn vui lòng giữ nguyên màn hình một lát để tệp tải lên trọn vẹn nhé.
         </p>
       </div>
       <div class="space-y-2">
         <div class="flex justify-between text-xs font-bold">
-          <span id="upload-freeze-route" class="text-stone-500">Đang phân luồng lưu trữ...</span>
+          <span id="upload-freeze-route" class="text-stone-500">Đang chuẩn bị...</span>
           <span id="upload-freeze-percent" class="text-rose-600 dark:text-rose-400">0%</span>
         </div>
         <div class="w-full h-2.5 rounded-full bg-stone-200 dark:bg-neutral-800 overflow-hidden">
@@ -305,7 +305,23 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
 
     <!-- ==================== VIEW 1: HOME ==================== -->
-    <section id="view-home" class="page-view space-y-10 sm:space-y-14 fade-in-up">
+    <section id="view-home" class="page-view space-y-8 sm:space-y-12 fade-in-up">
+      <!-- General Announcement Quick Bar on Home -->
+      <div id="home-general-announcement-bar" class="hidden">
+        <button onclick="openAnnouncementModal(true)" class="w-full sm:w-auto inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-white dark:bg-neutral-900 border border-rose-500/30 hover:border-rose-500 shadow-sm hover:shadow-md transition-all text-left group">
+          <span class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-bullhorn text-sm"></i>
+          </span>
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">General announcement</div>
+            <div id="home-announcement-preview-title" class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-100 truncate">
+              Xem thông báo mới từ Phelan Amity
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs text-stone-400 ml-2"></i>
+        </button>
+      </div>
+
       <!-- Top Event Countdown Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         <div class="rounded-[2rem] p-5 sm:p-6 bg-gradient-to-br from-rose-600 via-rose-500 to-amber-500 text-white shadow-xl space-y-4">
@@ -442,14 +458,14 @@
           <span class="text-[11px] font-bold tracking-widest uppercase text-amber-600 dark:text-amber-400">Góc lưu giữ riêng tư</span>
           <h2 class="font-serif text-3xl font-bold">Secret Diary</h2>
           <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed">
-            Những trang viết tại mục "Secret Diary" được bảo vệ bằng mã khóa riêng. Vui lòng nhập mã khóa được cấp để mở xem nội dung.
+            Những trang viết ở đây được khóa riêng. Bạn nhập mã khóa được cấp để mở xem nhé.
           </p>
         </div>
 
         <div class="space-y-3 pt-1">
-          <input id="diary-key-input" type="password" onkeyup="if(event.key==='Enter') unlockSecretDiary()" placeholder="Nhập mã khóa mở &quot;Secret Diary&quot;..." class="w-full px-4 py-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-center text-sm font-semibold focus:outline-none focus:border-amber-500" />
+          <input id="diary-key-input" type="password" onkeyup="if(event.key==='Enter') unlockSecretDiary()" placeholder="Nhập mã khóa Secret Diary..." class="w-full px-4 py-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-center text-sm font-semibold focus:outline-none focus:border-amber-500" />
           <button onclick="unlockSecretDiary()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-rose-600 text-white text-sm font-bold shadow-lg hover:opacity-95 active:scale-95 transition-all">
-            Mở khóa "Secret Diary"
+            Mở khóa Secret Diary
           </button>
         </div>
       </div>
@@ -457,369 +473,449 @@
       <div id="diary-unlocked-content" class="hidden space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-bold tracking-widest uppercase text-emerald-600 dark:text-emerald-400">Đã xác thực mã khóa</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold">Nhật ký riêng tư</h2>
+            <span class="text-xs font-bold tracking-widest uppercase text-amber-600 dark:text-amber-400">Đã mở khóa</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-0.5">Nhật ký riêng tư</h2>
           </div>
-          <button onclick="lockSecretDiaryAgain()" class="px-4 py-2 rounded-2xl bg-stone-200/80 dark:bg-neutral-800 text-xs font-bold hover:opacity-85 flex items-center gap-1.5">
-            <i class="fa-solid fa-lock"></i>
-            <span>Khóa nhật ký</span>
+          <button onclick="lockSecretDiaryAgain()" class="px-4 py-2.5 rounded-2xl bg-stone-200/80 dark:bg-neutral-800 text-xs font-bold hover:opacity-85">
+            <i class="fa-solid fa-lock mr-1.5"></i>Khóa lại nhật ký
           </button>
         </div>
-
         <div id="diary-entries-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </div>
     </section>
 
     <!-- ==================== VIEW 5: ABOUT ME ==================== -->
-    <section id="view-about" class="page-view hidden space-y-8 fade-in-up">
-      <div class="rounded-[2.25rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 sm:p-10 shadow-sm space-y-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-4">
-            <div class="aspect-square rounded-[2rem] overflow-hidden bg-stone-200 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 shadow-lg">
+    <section id="view-about" class="page-view hidden fade-in-up">
+      <div class="max-w-4xl mx-auto rounded-[2.25rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 sm:p-10 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-5">
+            <div class="aspect-square rounded-[2rem] overflow-hidden bg-stone-100 dark:bg-neutral-800 border border-stone-200/70 dark:border-neutral-700/70 shadow-md">
               <img
                 id="about-avatar-img"
                 src="https://i.ibb.co/v46jH99F/236262-1228287496853602-8877770521265001164-n.jpg"
                 onerror="this.onerror=null;this.src='https://placehold.co/500x500/1c1917/ffffff?text=Phelan+Amity'"
-                alt="About Phelan Amity"
+                alt="Phelan Amity"
                 class="w-full h-full object-cover"
               />
             </div>
           </div>
-
-          <div class="lg:col-span-8 space-y-4">
+          <div class="md:col-span-7 space-y-4">
             <span class="text-xs font-bold tracking-widest uppercase text-rose-600 dark:text-rose-400">Giới thiệu bản thân</span>
-            <h2 id="about-heading" class="font-serif text-3xl sm:text-5xl font-bold">Về Phelan Amity</h2>
-            <p id="about-bio-text" class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed whitespace-pre-line">
-              Xin chào! Mình là Phelan Amity — một người yêu thích lưu giữ những khoảnh khắc đời thường, âm nhạc, nhiếp ảnh và những dự án sáng tạo nhỏ bé.
-
-              Trang web này là không gian cá nhân để mình ghi lại hành trình trưởng thành, chia sẻ những câu chuyện chưa kể trên "Bảng tin" và lưu trữ các kỷ niệm quý giá cùng bạn bè.
-            </p>
-            <div id="about-socials-bar" class="flex flex-wrap items-center gap-2.5 pt-2"></div>
+            <h2 id="about-heading" class="font-serif text-3xl sm:text-4xl font-bold">Về Phelan Amity</h2>
+            <p id="about-bio-text" class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed whitespace-pre-line"></p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 6: ADMIN CONSOLE ==================== -->
-    <section id="view-admin-console" class="page-view hidden space-y-6 fade-in-up">
-      <div class="rounded-[2.25rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-8 shadow-sm space-y-6">
-        <!-- Admin Console Header -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200/80 dark:border-neutral-800">
-          <div>
-            <span class="text-[11px] font-bold tracking-widest uppercase text-rose-600 dark:text-rose-400">Trung tâm điều khiển</span>
-            <h2 class="font-serif text-2xl sm:text-4xl font-bold mt-0.5">Admin Console — Phelan Amity</h2>
-            <p class="text-xs text-stone-500 mt-1">Lưu ý: Sau khi chỉnh sửa thông tin ở bất kỳ mục nào, vui lòng nhấn nút "Lưu thay đổi" để áp dụng và đồng bộ lên toàn bộ trang web.</p>
+    <!-- ==================== VIEW 6: ADMIN CONSOLE (MODERN WORKSPACE) ==================== -->
+    <section id="view-admin-console" class="page-view hidden fade-in-up">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Modern Sidebar -->
+        <aside class="lg:col-span-3 rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 shadow-sm space-y-5 lg:sticky lg:top-24">
+          <div class="flex items-center gap-3 pb-4 border-b border-stone-200/70 dark:border-neutral-800">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-600 to-amber-500 text-white flex items-center justify-center font-serif font-bold text-lg shadow-md">
+              PA
+            </div>
+            <div class="min-w-0">
+              <div class="font-serif font-bold text-base truncate">Admin Console</div>
+              <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Đang hoạt động</span>
+              </div>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="switchView('view-home')" class="px-4 py-2.5 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold hover:opacity-85">
+
+          <!-- Quick Overview Counters -->
+          <div class="grid grid-cols-3 lg:grid-cols-1 gap-2">
+            <div class="px-3.5 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 flex items-center justify-between text-xs">
+              <span class="text-stone-500">Bài viết</span>
+              <span id="stat-news-count" class="font-extrabold">0</span>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 flex items-center justify-between text-xs">
+              <span class="text-stone-500">Portfolio</span>
+              <span id="stat-portfolio-count" class="font-extrabold">0</span>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 flex items-center justify-between text-xs">
+              <span class="text-stone-500">Nhật ký kín</span>
+              <span id="stat-diary-count" class="font-extrabold">0</span>
+            </div>
+          </div>
+
+          <!-- Navigation Menu -->
+          <nav class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+            <button data-admin-tab="tab-home-settings" onclick="switchAdminTab('tab-home-settings')" class="admin-tab-btn shrink-0 w-auto lg:w-full px-4 py-3 rounded-2xl bg-rose-600 text-white text-xs font-bold flex items-center gap-2.5 text-left transition-all">
+              <i class="fa-solid fa-house w-4 text-center"></i>
+              <span>Trang chủ &amp; Chân trang</span>
+            </button>
+            <button data-admin-tab="tab-announcement-manager" onclick="switchAdminTab('tab-announcement-manager')" class="admin-tab-btn shrink-0 w-auto lg:w-full px-4 py-3 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold flex items-center gap-2.5 text-left transition-all">
+              <i class="fa-solid fa-bullhorn w-4 text-center"></i>
+              <span>Announcement (Thông báo)</span>
+            </button>
+            <button data-admin-tab="tab-news-manager" onclick="switchAdminTab('tab-news-manager')" class="admin-tab-btn shrink-0 w-auto lg:w-full px-4 py-3 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold flex items-center gap-2.5 text-left transition-all">
+              <i class="fa-regular fa-newspaper w-4 text-center"></i>
+              <span>Quản lý Bảng tin</span>
+            </button>
+            <button data-admin-tab="tab-portfolio-about" onclick="switchAdminTab('tab-portfolio-about')" class="admin-tab-btn shrink-0 w-auto lg:w-full px-4 py-3 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold flex items-center gap-2.5 text-left transition-all">
+              <i class="fa-solid fa-briefcase w-4 text-center"></i>
+              <span>Portfolio &amp; About Me</span>
+            </button>
+            <button data-admin-tab="tab-diary-keys" onclick="switchAdminTab('tab-diary-keys')" class="admin-tab-btn shrink-0 w-auto lg:w-full px-4 py-3 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold flex items-center gap-2.5 text-left transition-all">
+              <i class="fa-solid fa-book-bookmark w-4 text-center"></i>
+              <span>Secret Diary &amp; Mã khóa</span>
+            </button>
+            <button data-admin-tab="tab-security-logs" onclick="switchAdminTab('tab-security-logs')" class="admin-tab-btn shrink-0 w-auto lg:w-full px-4 py-3 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold flex items-center gap-2.5 text-left transition-all">
+              <i class="fa-solid fa-shield-halved w-4 text-center"></i>
+              <span>Bảo mật &amp; Lịch sử logs</span>
+            </button>
+          </nav>
+
+          <!-- Bottom Quick Actions -->
+          <div class="pt-3 border-t border-stone-200/70 dark:border-neutral-800 flex flex-col gap-2">
+            <button onclick="switchView('view-home')" class="w-full py-2.5 px-4 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold hover:opacity-85">
               Xem giao diện Guest
             </button>
-            <button onclick="requestLogoutWithConfirm()" class="px-4 py-2.5 rounded-2xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">
-              Đăng xuất
+            <button onclick="requestLogoutWithConfirm()" class="w-full py-2.5 px-4 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-500/20">
+              Đăng xuất tài khoản
             </button>
           </div>
-        </div>
+        </aside>
 
-        <!-- Admin Tabs -->
-        <div class="flex items-center gap-2 overflow-x-auto pb-1">
-          <button data-admin-tab="tab-home-settings" onclick="switchAdminTab('tab-home-settings')" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-2xl bg-rose-600 text-white text-xs font-bold">
-            Trang chủ &amp; Chân trang
-          </button>
-          <button data-admin-tab="tab-news-manager" onclick="switchAdminTab('tab-news-manager')" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold">
-            Quản lý "Bảng tin"
-          </button>
-          <button data-admin-tab="tab-portfolio-about" onclick="switchAdminTab('tab-portfolio-about')" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold">
-            Portfolio &amp; "About Me"
-          </button>
-          <button data-admin-tab="tab-diary-keys" onclick="switchAdminTab('tab-diary-keys')" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold">
-            "Secret Diary" &amp; Mã khóa
-          </button>
-          <button data-admin-tab="tab-security-logs" onclick="switchAdminTab('tab-security-logs')" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold">
-            Bảo mật Admin &amp; Logs
-          </button>
-        </div>
-
-        <!-- TAB 1: HOME, EVENTS, FOOTER & CLOUD -->
-        <div id="tab-home-settings" class="admin-tab-panel space-y-6">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Hero & Navigation Labels -->
-            <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/60 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
-              <h3 class="font-serif text-lg font-bold">Nội dung "Trang chủ" &amp; Chân trang (Footer)</h3>
-
-              <div class="space-y-1">
-                <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Tiêu đề chính Trang chủ</label>
-                <input id="admin-hero-title" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
-              </div>
-
-              <div class="space-y-1">
-                <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Đoạn mô tả giới thiệu</label>
-                <textarea id="admin-hero-subtitle" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm"></textarea>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <div class="space-y-1">
-                  <label class="text-[11px] font-bold text-stone-500">Tên nút 1</label>
-                  <input id="admin-btn-news-label" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                </div>
-                <div class="space-y-1">
-                  <label class="text-[11px] font-bold text-stone-500">Tên nút 2</label>
-                  <input id="admin-btn-portfolio-label" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                </div>
-                <div class="space-y-1">
-                  <label class="text-[11px] font-bold text-stone-500">Tên nút 3</label>
-                  <input id="admin-btn-about-label" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                </div>
-              </div>
-
-              <div class="space-y-1">
-                <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Ảnh đại diện Trang chủ (URL hoặc tải tệp lên)</label>
-                <div class="flex gap-2">
-                  <input id="admin-hero-img" type="text" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                  <label class="px-3.5 py-2.5 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-bold cursor-pointer shrink-0">
-                    Tải ảnh
-                    <input type="file" accept="image/*" class="hidden" onchange="handleDirectMediaUpload(event, 'admin-hero-img')" />
-                  </label>
-                </div>
-              </div>
-
-              <div class="space-y-1">
-                <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Ghi chú nhỏ dưới nút điều hướng</label>
-                <input id="admin-hero-note" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-              </div>
-
-              <div class="space-y-1">
-                <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Nội dung bản quyền chân trang (Footer Copyright)</label>
-                <input id="admin-footer-text" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-              </div>
+        <!-- Right Main Workspace -->
+        <div class="lg:col-span-9 rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-8 shadow-sm space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-stone-200/70 dark:border-neutral-800">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold">Bảng điều khiển quản trị</h2>
+              <p class="text-xs text-stone-500 mt-1">Chỉnh sửa xong bạn nhớ bấm Lưu thay đổi để cập nhật lên toàn bộ trang web nhé.</p>
             </div>
-
-            <!-- Event & Dual-Cloud Configuration -->
-            <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/60 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
-              <h3 class="font-serif text-lg font-bold">Sự kiện đếm ngược &amp; Kết nối lưu trữ</h3>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div class="space-y-1">
-                  <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Tên sự kiện chính</label>
-                  <input id="admin-ev1-title" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                </div>
-                <div class="space-y-1">
-                  <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Ngày giờ sự kiện chính</label>
-                  <input id="admin-ev1-date" type="datetime-local" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                </div>
-              </div>
-              <div class="space-y-1">
-                <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Mô tả sự kiện chính</label>
-                <input id="admin-ev1-desc" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <div class="space-y-1">
-                  <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Tên sự kiện kế tiếp</label>
-                  <input id="admin-ev2-title" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                </div>
-                <div class="space-y-1">
-                  <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Ngày giờ sự kiện kế tiếp</label>
-                  <input id="admin-ev2-date" type="datetime-local" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                </div>
-              </div>
-              <div class="space-y-1">
-                <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Mô tả sự kiện kế tiếp</label>
-                <input id="admin-ev2-desc" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-              </div>
-
-              <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/25 space-y-2.5">
-                <div class="text-xs font-bold text-sky-700 dark:text-sky-300">Cấu hình Cloudinary (Tự động lưu tệp &gt; 6MB)</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <input id="admin-cloudinary-name" type="text" placeholder="Cloud Name (VD: akhdwsal)" class="px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                  <input id="admin-cloudinary-preset" type="text" placeholder="Unsigned Preset (VD: phelan_unsigned)" class="px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-end gap-3">
-            <button onclick="forcePushAllToSupabase()" class="px-5 py-3 rounded-2xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">
-              Đồng bộ toàn bộ dữ liệu lên Supabase ngay
-            </button>
-            <button onclick="saveHomeAndFooterSettings()" class="px-6 py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold shadow-lg hover:bg-rose-700">
-              Lưu thay đổi
+            <button onclick="forcePushAllToSupabase()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 shrink-0">
+              Đồng bộ Supabase ngay
             </button>
           </div>
-        </div>
 
-        <!-- TAB 2: NEWS MANAGER -->
-        <div id="tab-news-manager" class="admin-tab-panel hidden space-y-6">
-          <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/60 border border-stone-200/70 dark:border-neutral-700/70 p-5 sm:p-6 space-y-4">
-            <h3 class="font-serif text-xl font-bold">Đăng bài viết mới lên "Bảng tin"</h3>
+          <!-- TAB 1: HOME, EVENTS, FOOTER & CLOUD -->
+          <div id="tab-home-settings" class="admin-tab-panel space-y-6">
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+              <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
+                <h3 class="font-serif text-lg font-bold">Nội dung Trang chủ &amp; Chân trang</h3>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="space-y-1">
-                <label class="text-xs font-bold">Tiêu đề bài viết</label>
-                <input id="news-new-title" type="text" placeholder="Nhập tiêu đề bài viết..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
+                <div class="space-y-1">
+                  <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Tiêu đề chính Trang chủ</label>
+                  <input id="admin-hero-title" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
+                </div>
+
+                <div class="space-y-1">
+                  <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Đoạn mô tả giới thiệu</label>
+                  <textarea id="admin-hero-subtitle" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div class="space-y-1">
+                    <label class="text-[11px] font-bold text-stone-500">Tên nút 1</label>
+                    <input id="admin-btn-news-label" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  </div>
+                  <div class="space-y-1">
+                    <label class="text-[11px] font-bold text-stone-500">Tên nút 2</label>
+                    <input id="admin-btn-portfolio-label" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  </div>
+                  <div class="space-y-1">
+                    <label class="text-[11px] font-bold text-stone-500">Tên nút 3</label>
+                    <input id="admin-btn-about-label" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  </div>
+                </div>
+
+                <div class="space-y-1">
+                  <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Ảnh đại diện Trang chủ</label>
+                  <div class="flex gap-2">
+                    <input id="admin-hero-img" type="text" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                    <label class="px-3.5 py-2.5 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-bold cursor-pointer shrink-0">
+                      Tải ảnh
+                      <input type="file" accept="image/*" class="hidden" onchange="handleDirectMediaUpload(event, 'admin-hero-img')" />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="space-y-1">
+                  <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Ghi chú nhỏ dưới nút điều hướng</label>
+                  <input id="admin-hero-note" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                </div>
+
+                <div class="space-y-1">
+                  <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Nội dung bản quyền chân trang (Footer)</label>
+                  <input id="admin-footer-text" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                </div>
               </div>
-              <div class="space-y-1">
-                <label class="text-xs font-bold">Chủ đề / Thẻ gắn (cách nhau bằng dấu phẩy)</label>
-                <input id="news-new-tags" type="text" placeholder="Ví dụ: Nhật ký, Âm nhạc, Đời sống" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
-              </div>
-            </div>
 
-            <div class="space-y-1.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <label class="text-xs font-bold">Nội dung bài viết (Tự động nhận diện và khoanh vùng đường dẫn URL)</label>
-                <button type="button" onclick="autoHighlightUrlsInTextarea('news-new-content')" class="px-3 py-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[11px] font-bold hover:bg-rose-500/20">
-                  <i class="fa-solid fa-link mr-1"></i>Nhận diện URL ngay
-                </button>
-              </div>
-              <textarea id="news-new-content" rows="4" onblur="autoHighlightUrlsInTextarea('news-new-content')" placeholder="Viết tâm sự hoặc dán liên kết tại đây..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm"></textarea>
-            </div>
+              <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
+                <h3 class="font-serif text-lg font-bold">Sự kiện đếm ngược &amp; Lưu trữ đám mây</h3>
 
-            <div class="space-y-1.5">
-              <label class="text-xs font-bold">Đính kèm tệp đa phương tiện (Ảnh, Video MP4, Âm thanh MP3 — hỗ trợ cả tệp nhẹ lẫn tệp nặng)</label>
-              <div class="flex flex-col sm:flex-row gap-2.5">
-                <input id="news-new-media-url" type="text" placeholder="Dán URL Ảnh / MP4 / MP3 hoặc chọn tệp từ thiết bị..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                <label class="px-4 py-2.5 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-bold cursor-pointer text-center shrink-0">
-                  <i class="fa-solid fa-upload mr-1.5"></i>Chọn tệp tải lên
-                  <input type="file" accept="image/*,video/*,audio/*" class="hidden" onchange="handleDirectMediaUpload(event, 'news-new-media-url')" />
-                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="space-y-1">
+                    <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Tên sự kiện chính</label>
+                    <input id="admin-ev1-title" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  </div>
+                  <div class="space-y-1">
+                    <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Ngày giờ sự kiện chính</label>
+                    <input id="admin-ev1-date" type="datetime-local" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Mô tả sự kiện chính</label>
+                  <input id="admin-ev1-desc" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div class="space-y-1">
+                    <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Tên sự kiện kế tiếp</label>
+                    <input id="admin-ev2-title" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  </div>
+                  <div class="space-y-1">
+                    <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Ngày giờ sự kiện kế tiếp</label>
+                    <input id="admin-ev2-date" type="datetime-local" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="text-xs font-bold text-stone-600 dark:text-stone-300">Mô tả sự kiện kế tiếp</label>
+                  <input id="admin-ev2-desc" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/25 space-y-2.5">
+                  <div class="text-xs font-bold text-sky-700 dark:text-sky-300">Cấu hình Cloudinary (Tự động lưu tệp &gt; 6MB)</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input id="admin-cloudinary-name" type="text" placeholder="Cloud Name (VD: akhdwsal)" class="px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                    <input id="admin-cloudinary-preset" type="text" placeholder="Unsigned Preset (VD: phelan_unsigned)" class="px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  </div>
+                </div>
               </div>
             </div>
 
             <div class="flex justify-end">
-              <button onclick="adminCreateNewsPost()" class="px-6 py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold shadow-lg hover:bg-rose-700">
-                Lưu thay đổi &amp; Đăng lên "Bảng tin"
+              <button onclick="saveHomeAndFooterSettings()" class="px-6 py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold shadow-lg hover:bg-rose-700">
+                Lưu thay đổi
               </button>
             </div>
           </div>
 
-          <div class="rounded-3xl bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="font-serif text-xl font-bold">Quản lý bài viết trên "Bảng tin"</h3>
-                <p class="text-xs text-stone-500 mt-0.5">Bạn có thể xóa bỏ bài viết mặc định hoặc bất kỳ bài viết nào bằng nút "Xóa bài", sau đó đăng tải nội dung mới theo ý muốn.</p>
-              </div>
-              <button type="button" onclick="clearAllNewsPostsForFreshStart()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 text-xs font-bold shrink-0">
-                Xóa toàn bộ bài viết
-              </button>
-            </div>
-            <div id="console-news-inspector-list" class="space-y-4"></div>
-          </div>
-        </div>
-
-        <!-- TAB 3: PORTFOLIO & ABOUT -->
-        <div id="tab-portfolio-about" class="admin-tab-panel hidden space-y-6">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Add Portfolio Item -->
-            <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/60 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
-              <h3 class="font-serif text-lg font-bold">Thêm dự án mới vào "Portfolio"</h3>
-              <input id="pf-new-title" type="text" placeholder="Tên dự án / tác phẩm..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-              <input id="pf-new-tag" type="text" placeholder="Danh mục (Ví dụ: Thiết kế, Nhiếp ảnh, Âm nhạc)" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-              <textarea id="pf-new-desc" rows="3" placeholder="Mô tả ngắn gọn về dự án..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs"></textarea>
-              <div class="flex gap-2">
-                <input id="pf-new-media" type="text" placeholder="URL Ảnh / Video MP4 hoặc tải tệp..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                <label class="px-3.5 py-2.5 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-bold cursor-pointer shrink-0">
-                  Tải tệp
-                  <input type="file" accept="image/*,video/*,audio/*" class="hidden" onchange="handleDirectMediaUpload(event, 'pf-new-media')" />
+          <!-- TAB NEW: ANNOUNCEMENT (THÔNG BÁO TOÀN TRANG) -->
+          <div id="tab-announcement-manager" class="admin-tab-panel hidden space-y-6">
+            <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-serif text-xl font-bold">Announcement (Thông báo gửi tới mọi người)</h3>
+                  <p class="text-xs text-stone-500 mt-0.5">Thông báo này sẽ tự động bật lên sau khi khách truy cập tải xong trang, đồng thời hiển thị ở nút General announcement ngay trên Trang chủ.</p>
+                </div>
+                <label class="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 cursor-pointer">
+                  <input id="admin-ann-enabled" type="checkbox" class="w-4 h-4 accent-rose-600" />
+                  <span class="text-xs font-bold">Bật hiển thị tự động</span>
                 </label>
               </div>
-              <input id="pf-new-link" type="text" placeholder="Liên kết xem chi tiết (tùy chọn)..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-              <button onclick="adminAddPortfolioItem()" class="w-full py-3 rounded-2xl bg-amber-600 text-white text-xs font-extrabold hover:bg-amber-700">
-                Lưu thay đổi &amp; Thêm vào "Portfolio"
-              </button>
-              <div id="console-portfolio-list" class="space-y-2 pt-2"></div>
-            </div>
 
-            <!-- Edit About Me -->
-            <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/60 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
-              <h3 class="font-serif text-lg font-bold">Chỉnh sửa mục "About Me"</h3>
-              <input id="admin-about-heading" type="text" placeholder="Tiêu đề trang About Me..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-              <div class="flex gap-2">
-                <input id="admin-about-avatar" type="text" placeholder="URL ảnh chân dung About Me..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                <label class="px-3.5 py-2.5 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-bold cursor-pointer shrink-0">
-                  Tải ảnh
-                  <input type="file" accept="image/*" class="hidden" onchange="handleDirectMediaUpload(event, 'admin-about-avatar')" />
-                </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1">
+                  <label class="text-xs font-bold">Tiêu đề thông báo (Title)</label>
+                  <input id="admin-ann-title" type="text" placeholder="Nhập tiêu đề thông báo..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
+                </div>
+
+                <div class="space-y-1">
+                  <label class="text-xs font-bold">Hình thức thông báo (Tùy chọn biểu tượng)</label>
+                  <select id="admin-ann-icon-type" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+                    <option value="none">Không hiển thị biểu tượng</option>
+                    <option value="info">Thông tin chung (Chữ i)</option>
+                    <option value="reminder">Nhắc nhở (Chuông nhỏ)</option>
+                    <option value="warning">Cảnh báo quan trọng (Tam giác chấm than)</option>
+                    <option value="sparkle">Tin vui / Sự kiện mới (Ngôi sao)</option>
+                  </select>
+                </div>
               </div>
-              <textarea id="admin-about-bio" rows="6" placeholder="Viết lời giới thiệu về bản thân..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs"></textarea>
-              <button onclick="saveAboutMeSettings()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700">
-                Lưu thay đổi mục "About Me"
-              </button>
-            </div>
-          </div>
-        </div>
 
-        <!-- TAB 4: SECRET DIARY & KEYS -->
-        <div id="tab-diary-keys" class="admin-tab-panel hidden space-y-6">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/60 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
-              <h3 class="font-serif text-lg font-bold">Viết trang nhật ký mới cho "Secret Diary"</h3>
-              <input id="diary-new-title" type="text" placeholder="Tiêu đề trang nhật ký..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-              <textarea id="diary-new-content" rows="4" placeholder="Nội dung tâm sự riêng tư..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs"></textarea>
-              <div class="flex gap-2">
-                <input id="diary-new-media" type="text" placeholder="URL Ảnh / Video / Âm thanh đính kèm..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                <label class="px-3.5 py-2.5 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-bold cursor-pointer shrink-0">
-                  Tải tệp
-                  <input type="file" accept="image/*,video/*,audio/*" class="hidden" onchange="handleDirectMediaUpload(event, 'diary-new-media')" />
-                </label>
+              <div class="space-y-1">
+                <label class="text-xs font-bold">Nội dung chi tiết (Content)</label>
+                <textarea id="admin-ann-content" rows="4" placeholder="Nhập nội dung thông báo bạn muốn gửi tới toàn bộ khách ghé thăm..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm"></textarea>
               </div>
-              <button onclick="adminAddDiaryEntry()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700">
-                Lưu thay đổi &amp; Thêm nhật ký
-              </button>
-              <div id="console-diary-list" class="space-y-2 pt-2"></div>
-            </div>
 
-            <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/60 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
-              <h3 class="font-serif text-lg font-bold">Quản lý mã khóa mở "Secret Diary"</h3>
-              <div class="flex gap-2">
-                <input id="diary-new-key-code" type="text" placeholder="Tạo mã khóa mới (VD: PHELAN2026)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                <button onclick="adminAddDiaryKey()" class="px-4 py-2.5 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700">
-                  Thêm mã
+              <div class="flex flex-wrap items-center justify-end gap-3 pt-1">
+                <button type="button" onclick="openAnnouncementModal(true)" class="px-4 py-2.5 rounded-2xl bg-stone-200/80 dark:bg-neutral-800 text-xs font-bold hover:opacity-85">
+                  Xem trước giao diện thông báo
+                </button>
+                <button type="button" onclick="saveAnnouncementSettings()" class="px-6 py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold shadow-lg hover:bg-rose-700">
+                  Lưu thay đổi
                 </button>
               </div>
-              <div id="console-diary-keys-list" class="space-y-2"></div>
             </div>
           </div>
-        </div>
 
-        <!-- TAB 5: ADMIN SECURITY, RECOVERY KEY & LOGS -->
-        <div id="tab-security-logs" class="admin-tab-panel hidden space-y-6">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/60 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
-              <h3 class="font-serif text-lg font-bold">Tài khoản Admin &amp; Mã khôi phục (Recovery Key)</h3>
+          <!-- TAB 2: NEWS MANAGER -->
+          <div id="tab-news-manager" class="admin-tab-panel hidden space-y-6">
+            <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 sm:p-6 space-y-4">
+              <h3 class="font-serif text-xl font-bold">Đăng bài viết mới lên Bảng tin</h3>
 
-              <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2">
-                <div class="text-xs font-bold text-amber-700 dark:text-amber-300">Mã Recovery Key hiện tại của bạn:</div>
-                <div class="flex items-center justify-between gap-2">
-                  <code id="admin-console-recovery-display" class="px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-amber-500/30 font-mono text-xs font-extrabold text-rose-600 dark:text-rose-400 select-all">
-                    PHELAN-RCV-2008-AMITY
-                  </code>
-                  <button onclick="copyRecoveryKeyFromConsole()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700 shrink-0">
-                    Sao chép mã
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <label class="text-xs font-bold">Tiêu đề bài viết</label>
+                  <input id="news-new-title" type="text" placeholder="Nhập tiêu đề bài viết..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
+                </div>
+                <div class="space-y-1">
+                  <label class="text-xs font-bold">Chủ đề / Thẻ gắn (cách nhau bằng dấu phẩy)</label>
+                  <input id="news-new-tags" type="text" placeholder="Ví dụ: Nhật ký, Âm nhạc, Đời sống" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="text-xs font-bold">Nội dung bài viết (Tự động nhận diện và khoanh vùng đường dẫn URL)</label>
+                  <button type="button" onclick="autoHighlightUrlsInTextarea('news-new-content')" class="px-3 py-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[11px] font-bold hover:bg-rose-500/20">
+                    <i class="fa-solid fa-link mr-1"></i>Nhận diện URL ngay
                   </button>
                 </div>
-                <p class="text-[11px] text-stone-500 dark:text-stone-400">
-                  Lưu ý: Khi bạn đổi mật khẩu Admin mới, mã Recovery Key cũ sẽ tự động bị hủy và hệ thống sẽ cấp một mã Recovery Key hoàn toàn mới.
-                </p>
+                <textarea id="news-new-content" rows="4" onblur="autoHighlightUrlsInTextarea('news-new-content')" placeholder="Viết tâm sự hoặc dán liên kết tại đây..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm"></textarea>
               </div>
 
-              <div class="space-y-2.5">
-                <label class="text-xs font-bold">Tên đăng nhập Admin</label>
-                <input id="admin-sec-username" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                <label class="text-xs font-bold">Mật khẩu mới (để trống nếu giữ nguyên)</label>
-                <input id="admin-sec-newpass" type="password" placeholder="Nhập mật khẩu Admin mới..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                <label class="text-xs font-bold">Xác nhận mật khẩu mới</label>
-                <input id="admin-sec-confirmpass" type="password" placeholder="Nhập lại mật khẩu Admin mới..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
-                <button onclick="adminUpdateCredentials()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700">
-                  Lưu thay đổi &amp; Cấp Recovery Key mới
+              <div class="space-y-1.5">
+                <label class="text-xs font-bold">Đính kèm tệp đa phương tiện (Ảnh, Video MP4, Âm thanh MP3)</label>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                  <input id="news-new-media-url" type="text" placeholder="Dán URL Ảnh / MP4 / MP3 hoặc chọn tệp từ thiết bị..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  <label class="px-4 py-2.5 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-bold cursor-pointer text-center shrink-0">
+                    <i class="fa-solid fa-upload mr-1.5"></i>Chọn tệp tải lên
+                    <input type="file" accept="image/*,video/*,audio/*" class="hidden" onchange="handleDirectMediaUpload(event, 'news-new-media-url')" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex justify-end">
+                <button onclick="adminCreateNewsPost()" class="px-6 py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold shadow-lg hover:bg-rose-700">
+                  Lưu thay đổi &amp; Đăng bài
                 </button>
               </div>
             </div>
 
-            <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/60 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="font-serif text-lg font-bold">Nhật ký hoạt động toàn hệ thống</h3>
-                <span class="text-[11px] font-bold text-stone-400">Guest &amp; Admin</span>
+            <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-serif text-xl font-bold">Danh sách bài viết trên Bảng tin</h3>
+                  <p class="text-xs text-stone-500 mt-0.5">Bạn có thể xóa bài viết mặc định hoặc bất kỳ bài nào để tự đăng mới theo ý mình.</p>
+                </div>
+                <button type="button" onclick="clearAllNewsPostsForFreshStart()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 text-xs font-bold shrink-0">
+                  Xóa toàn bộ bài viết
+                </button>
               </div>
-              <div id="console-activity-logs-list" class="max-h-96 overflow-y-auto space-y-2 pr-1"></div>
+              <div id="console-news-inspector-list" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: PORTFOLIO & ABOUT -->
+          <div id="tab-portfolio-about" class="admin-tab-panel hidden space-y-6">
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+              <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
+                <h3 class="font-serif text-lg font-bold">Thêm dự án vào Portfolio</h3>
+                <input id="pf-new-title" type="text" placeholder="Tên dự án / tác phẩm..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                <input id="pf-new-tag" type="text" placeholder="Danh mục (Ví dụ: Thiết kế, Nhiếp ảnh, Âm nhạc)" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                <textarea id="pf-new-desc" rows="3" placeholder="Mô tả ngắn gọn về dự án..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs"></textarea>
+                <div class="flex gap-2">
+                  <input id="pf-new-media" type="text" placeholder="URL Ảnh / Video MP4 hoặc tải tệp..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  <label class="px-3.5 py-2.5 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-bold cursor-pointer shrink-0">
+                    Tải tệp
+                    <input type="file" accept="image/*,video/*,audio/*" class="hidden" onchange="handleDirectMediaUpload(event, 'pf-new-media')" />
+                  </label>
+                </div>
+                <input id="pf-new-link" type="text" placeholder="Liên kết xem chi tiết (tùy chọn)..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                <button onclick="adminAddPortfolioItem()" class="w-full py-3 rounded-2xl bg-amber-600 text-white text-xs font-extrabold hover:bg-amber-700">
+                  Lưu thay đổi
+                </button>
+                <div id="console-portfolio-list" class="space-y-2 pt-2"></div>
+              </div>
+
+              <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
+                <h3 class="font-serif text-lg font-bold">Chỉnh sửa trang About Me</h3>
+                <input id="admin-about-heading" type="text" placeholder="Tiêu đề trang About Me..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                <div class="flex gap-2">
+                  <input id="admin-about-avatar" type="text" placeholder="URL ảnh chân dung About Me..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  <label class="px-3.5 py-2.5 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-bold cursor-pointer shrink-0">
+                    Tải ảnh
+                    <input type="file" accept="image/*" class="hidden" onchange="handleDirectMediaUpload(event, 'admin-about-avatar')" />
+                  </label>
+                </div>
+                <textarea id="admin-about-bio" rows="6" placeholder="Viết lời giới thiệu về bản thân..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs"></textarea>
+                <button onclick="saveAboutMeSettings()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700">
+                  Lưu thay đổi
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: SECRET DIARY & KEYS -->
+          <div id="tab-diary-keys" class="admin-tab-panel hidden space-y-6">
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+              <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
+                <h3 class="font-serif text-lg font-bold">Viết trang nhật ký mới cho Secret Diary</h3>
+                <input id="diary-new-title" type="text" placeholder="Tiêu đề trang nhật ký..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                <textarea id="diary-new-content" rows="4" placeholder="Nội dung tâm sự riêng tư..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs"></textarea>
+                <div class="flex gap-2">
+                  <input id="diary-new-media" type="text" placeholder="URL Ảnh / Video / Âm thanh đính kèm..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  <label class="px-3.5 py-2.5 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-bold cursor-pointer shrink-0">
+                    Tải tệp
+                    <input type="file" accept="image/*,video/*,audio/*" class="hidden" onchange="handleDirectMediaUpload(event, 'diary-new-media')" />
+                  </label>
+                </div>
+                <button onclick="adminAddDiaryEntry()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700">
+                  Lưu thay đổi
+                </button>
+                <div id="console-diary-list" class="space-y-2 pt-2"></div>
+              </div>
+
+              <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
+                <h3 class="font-serif text-lg font-bold">Quản lý mã khóa Secret Diary</h3>
+                <div class="flex gap-2">
+                  <input id="diary-new-key-code" type="text" placeholder="Tạo mã khóa mới (VD: PHELAN2026)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  <button onclick="adminAddDiaryKey()" class="px-4 py-2.5 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700">
+                    Thêm mã
+                  </button>
+                </div>
+                <div id="console-diary-keys-list" class="space-y-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: ADMIN SECURITY, RECOVERY KEY & LOGS -->
+          <div id="tab-security-logs" class="admin-tab-panel hidden space-y-6">
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+              <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
+                <h3 class="font-serif text-lg font-bold">Tài khoản Admin &amp; Mã khôi phục (Recovery Key)</h3>
+
+                <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2">
+                  <div class="text-xs font-bold text-amber-700 dark:text-amber-300">Mã Recovery Key hiện tại:</div>
+                  <div class="flex items-center justify-between gap-2">
+                    <code id="admin-console-recovery-display" class="px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-amber-500/30 font-mono text-xs font-extrabold text-rose-600 dark:text-rose-400 select-all">
+                      PHELAN-RCV-2008-AMITY
+                    </code>
+                    <button onclick="copyRecoveryKeyFromConsole()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700 shrink-0">
+                      Sao chép mã
+                    </button>
+                  </div>
+                  <p class="text-[11px] text-stone-500 dark:text-stone-400">
+                    Khi bạn đổi mật khẩu Admin mới, mã Recovery Key cũ sẽ tự động bị hủy và hệ thống sẽ cấp một mã Recovery Key mới.
+                  </p>
+                </div>
+
+                <div class="space-y-2.5">
+                  <label class="text-xs font-bold">Tên đăng nhập Admin</label>
+                  <input id="admin-sec-username" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  <label class="text-xs font-bold">Mật khẩu mới (để trống nếu giữ nguyên)</label>
+                  <input id="admin-sec-newpass" type="password" placeholder="Nhập mật khẩu Admin mới..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  <label class="text-xs font-bold">Xác nhận mật khẩu mới</label>
+                  <input id="admin-sec-confirmpass" type="password" placeholder="Nhập lại mật khẩu Admin mới..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  <button onclick="adminUpdateCredentials()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700">
+                    Lưu thay đổi
+                  </button>
+                </div>
+              </div>
+
+              <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-serif text-lg font-bold">Lịch sử logs</h3>
+                  <span class="text-[11px] font-bold text-stone-400">Guest &amp; Admin</span>
+                </div>
+                <div id="console-activity-logs-list" class="max-h-96 overflow-y-auto space-y-2 pr-1"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -827,15 +923,9 @@
     </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
+  <!-- ==================== FOOTER (CLEAN COPYRIGHT ONLY, NO LOGO) ==================== -->
   <footer class="border-t border-stone-200/70 dark:border-neutral-800/80 py-6 px-4 text-center">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2.5 text-xs text-stone-500 dark:text-stone-400">
-      <img
-        src="./P with logo and text (Transparent).png"
-        onerror="this.style.display='none'"
-        alt="Phelan Amity"
-        class="h-6 object-contain"
-      />
+    <div class="max-w-7xl mx-auto text-xs text-stone-500 dark:text-stone-400">
       <span id="footer-copyright-text">© 2026 Phelan Amity | Non-commercial and created by AI.</span>
     </div>
   </footer>
@@ -1003,10 +1093,10 @@
         <i class="fa-solid fa-key"></i>
       </div>
       <div class="space-y-1.5">
-        <span class="text-[11px] font-bold tracking-widest uppercase text-amber-600 dark:text-amber-400">Nhắc nhở bảo mật bắt buộc</span>
-        <h3 class="font-serif text-2xl font-bold">Lưu lại mã "Recovery Key"</h3>
+        <span class="text-[11px] font-bold tracking-widest uppercase text-amber-600 dark:text-amber-400">Lưu ý bảo mật</span>
+        <h3 class="font-serif text-2xl font-bold">Lưu lại mã Recovery Key</h3>
         <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-          Đây là mã khôi phục duy nhất giúp bạn lấy lại quyền truy cập nếu quên mật khẩu Admin. Vui lòng sao chép và cất giữ cẩn thận trước khi vào "Admin Console".
+          Bạn nhớ sao chép và cất giữ mã này cẩn thận nhé, phòng khi quên mật khẩu Admin thì dùng nó để khôi phục lại tài khoản.
         </p>
       </div>
 
@@ -1020,7 +1110,7 @@
       </div>
 
       <button onclick="confirmSavedRecoveryKeyAndEnterConsole()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-rose-600 text-white text-xs sm:text-sm font-extrabold shadow-lg hover:opacity-95">
-        Tôi đã lưu "Recovery Key" an toàn — Vào "Admin Console"
+        Tôi đã lưu mã — Vào Admin Console
       </button>
     </div>
   </div>
@@ -1033,11 +1123,40 @@
       </button>
 
       <div>
-        <span id="notif-modal-badge" class="text-[11px] font-bold tracking-widest uppercase text-rose-600 dark:text-rose-400">Cập nhật &amp; Tương tác</span>
-        <h3 id="notif-modal-title" class="font-serif text-2xl font-bold mt-0.5">Thông báo chung</h3>
+        <h3 id="notif-modal-title" class="font-serif text-2xl font-bold">Thông báo chung</h3>
       </div>
 
       <div id="notif-modal-list" class="max-h-96 overflow-y-auto space-y-2.5 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL D: FULLSCREEN ANNOUNCEMENT POPUP ==================== -->
+  <div id="announcement-popup-modal" class="hidden fixed inset-0 z-[108] bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-[2.25rem] bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 p-6 sm:p-8 shadow-2xl space-y-5 relative">
+      <button onclick="closeAnnouncementModal(false)" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-stone-100 dark:bg-neutral-800 text-stone-500 hover:text-stone-900 dark:hover:text-white flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-start gap-3.5 pr-8">
+        <div id="ann-modal-icon-box" class="hidden w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl shrink-0">
+          <i id="ann-modal-icon" class="fa-solid fa-bullhorn"></i>
+        </div>
+        <div class="space-y-1">
+          <span class="text-[11px] font-bold tracking-widest uppercase text-rose-600 dark:text-rose-400">Announcement (Thông báo)</span>
+          <h3 id="ann-modal-title" class="font-serif text-2xl font-bold leading-snug">Thông báo từ Phelan Amity</h3>
+        </div>
+      </div>
+
+      <div id="ann-modal-content" class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed whitespace-pre-line bg-stone-50 dark:bg-neutral-800/60 p-4 rounded-2xl border border-stone-200/70 dark:border-neutral-700/70"></div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+        <button id="ann-dont-show-btn" onclick="closeAnnouncementModal(true)" class="px-4 py-2.5 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold text-stone-600 dark:text-stone-300 hover:opacity-85">
+          Không hiển thị lại
+        </button>
+        <button onclick="closeAnnouncementModal(false)" class="px-5 py-2.5 rounded-2xl bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700">
+          Đã hiểu
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1097,6 +1216,13 @@
       aboutHeading: 'Về Phelan Amity',
       aboutAvatar: 'https://i.ibb.co/v46jH99F/236262-1228287496853602-8877770521265001164-n.jpg',
       aboutBio: 'Xin chào! Mình là Phelan Amity — một người yêu thích lưu giữ những khoảnh khắc đời thường, âm nhạc, nhiếp ảnh và những dự án sáng tạo nhỏ bé.\n\nTrang web này là không gian cá nhân để mình ghi lại hành trình trưởng thành, chia sẻ những câu chuyện chưa kể trên "Bảng tin" và lưu trữ các kỷ niệm quý giá cùng bạn bè.',
+      announcement: {
+        enabled: true,
+        id: 'ann_default_1',
+        title: 'Chào mừng bạn ghé thăm Phelan Amity',
+        content: 'Cảm ơn bạn đã dành thời gian ghé qua không gian nhỏ này. Mọi cập nhật mới nhất đều được đồng bộ trực tiếp tại mục "Bảng tin" nhé!',
+        iconType: 'sparkle'
+      },
       cloudName: SUPABASE_DEFAULT_CONFIG.cloudName,
       uploadPreset: SUPABASE_DEFAULT_CONFIG.uploadPreset
     };
@@ -1576,13 +1702,14 @@
     };
 
     /* ==================== ACTIVITY LOGGING & NOTIFICATIONS ==================== */
-    function recordActivityLog({ actorRole, actorName, actionText, targetOwner = '' }) {
+    function recordActivityLog({ actorRole, actorName, actionText, targetOwner = '', targetView = 'view-news' }) {
       const entry = {
         id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         actorRole,
         actorName,
         actionText,
         targetOwner,
+        targetView,
         createdAt: new Date().toISOString()
       };
       activityLogs.unshift(entry);
@@ -1590,6 +1717,134 @@
       persistLocalState();
       supabaseUpsertRecord('simbu_logs', entry.id, entry);
       updateNotificationBadge();
+    }
+
+    function updateNotificationBadge() {
+      const badge = document.getElementById('notif-unread-badge');
+      if (!badge) return;
+      const count = activityLogs.length;
+      if (count > 0) {
+        badge.textContent = count > 99 ? '99+' : String(count);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    window.navigateFromNotification = function(targetView) {
+      closeNotificationModal();
+      switchView(targetView || 'view-news');
+    };
+
+    window.openNotificationModal = function() {
+      const modal = document.getElementById('notification-modal');
+      const titleEl = document.getElementById('notif-modal-title');
+      const listEl = document.getElementById('notif-modal-list');
+
+      const isAdmin = currentUser && currentUser.role === 'admin';
+      if (isAdmin) {
+        titleEl.textContent = 'Lịch sử logs';
+        if (!activityLogs.length) {
+          listEl.innerHTML = '<p class="text-xs text-stone-500 text-center py-6">Chưa có hoạt động nào được ghi nhận.</p>';
+        } else {
+          listEl.innerHTML = activityLogs.map(log => `
+            <button type="button" onclick="navigateFromNotification('${escapeHtml(log.targetView || 'view-news')}')" class="w-full text-left p-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 hover:bg-rose-500/10 border border-stone-200/70 dark:border-neutral-700/70 space-y-1 transition-all">
+              <div class="flex items-center justify-between text-[11px] font-bold">
+                <span class="${log.actorRole === 'admin' ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400'}">
+                  [${log.actorRole === 'admin' ? 'Admin' : log.actorRole === 'guest' ? 'Guest' : 'Guest tự do'}] ${escapeHtml(log.actorName)}
+                </span>
+                <span class="text-stone-400">${formatTimeAgo(log.createdAt)}</span>
+              </div>
+              <p class="text-xs text-stone-700 dark:text-stone-200">${escapeHtml(log.actionText)}</p>
+            </button>
+          `).join('');
+        }
+      } else {
+        titleEl.textContent = 'Thông báo chung';
+        const guestIdentifier = currentUser
+          ? (currentUser.role === 'guest' ? `@${currentUser.username}` : currentUser.nickname)
+          : '';
+        const visibleLogs = activityLogs.filter(log =>
+          log.actorRole === 'admin' || (guestIdentifier && log.targetOwner === guestIdentifier)
+        );
+        if (!visibleLogs.length) {
+          listEl.innerHTML = '<p class="text-xs text-stone-500 text-center py-6">Hiện chưa có thông báo mới nào dành cho bạn.</p>';
+        } else {
+          listEl.innerHTML = visibleLogs.map(log => `
+            <button type="button" onclick="navigateFromNotification('${escapeHtml(log.targetView || 'view-news')}')" class="w-full text-left p-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 hover:bg-rose-500/10 border border-stone-200/70 dark:border-neutral-700/70 space-y-1 transition-all">
+              <div class="flex items-center justify-between text-[11px] font-bold">
+                <span class="text-rose-600 dark:text-rose-400">${escapeHtml(log.actorName)}</span>
+                <span class="text-stone-400">${formatTimeAgo(log.createdAt)}</span>
+              </div>
+              <p class="text-xs text-stone-700 dark:text-stone-200">${escapeHtml(log.actionText)}</p>
+            </button>
+          `).join('');
+        }
+      }
+
+      modal.classList.remove('hidden');
+    };
+
+    window.closeNotificationModal = function() {
+      document.getElementById('notification-modal').classList.add('hidden');
+    };
+
+    /* ==================== ANNOUNCEMENT POPUP & GENERAL ANNOUNCEMENT ==================== */
+    const ANN_DISMISSED_KEY = 'phelan_dismissed_announcement_id';
+
+    function getAnnouncementIconMeta(iconType) {
+      switch (iconType) {
+        case 'info':
+          return { iconClass: 'fa-solid fa-circle-info', boxClass: 'bg-sky-500/15 text-sky-600 dark:text-sky-400' };
+        case 'reminder':
+          return { iconClass: 'fa-solid fa-bell', boxClass: 'bg-amber-500/15 text-amber-600 dark:text-amber-400' };
+        case 'warning':
+          return { iconClass: 'fa-solid fa-triangle-exclamation', boxClass: 'bg-rose-500/15 text-rose-600 dark:text-rose-400' };
+        case 'sparkle':
+          return { iconClass: 'fa-solid fa-wand-magic-sparkles', boxClass: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' };
+        default:
+          return null;
+      }
+    }
+
+    window.openAnnouncementModal = function(isManualTrigger = false) {
+      const ann = siteSettings.announcement || {};
+      const modal = document.getElementById('announcement-popup-modal');
+      const iconBox = document.getElementById('ann-modal-icon-box');
+      const iconEl = document.getElementById('ann-modal-icon');
+      const titleEl = document.getElementById('ann-modal-title');
+      const contentEl = document.getElementById('ann-modal-content');
+      const dontShowBtn = document.getElementById('ann-dont-show-btn');
+
+      titleEl.textContent = ann.title || 'Thông báo từ Phelan Amity';
+      contentEl.textContent = ann.content || 'Hiện chưa có nội dung thông báo chi tiết.';
+
+      const meta = getAnnouncementIconMeta(ann.iconType);
+      if (meta) {
+        iconBox.className = `w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 ${meta.boxClass}`;
+        iconEl.className = meta.iconClass;
+        iconBox.classList.remove('hidden');
+      } else {
+        iconBox.classList.add('hidden');
+      }
+
+      dontShowBtn.classList.toggle('hidden', isManualTrigger);
+      modal.classList.remove('hidden');
+    };
+
+    window.closeAnnouncementModal = function(dontShowAgain = false) {
+      if (dontShowAgain && siteSettings.announcement?.id) {
+        localStorage.setItem(ANN_DISMISSED_KEY, siteSettings.announcement.id);
+      }
+      document.getElementById('announcement-popup-modal').classList.add('hidden');
+    };
+
+    function maybeShowAutoAnnouncementAfterBoot() {
+      const ann = siteSettings.announcement;
+      if (!ann || !ann.enabled || !ann.title) return;
+      const dismissedId = localStorage.getItem(ANN_DISMISSED_KEY);
+      if (dismissedId === ann.id) return;
+      openAnnouncementModal(false);
     }
 
     function updateNotificationBadge() {
@@ -2211,7 +2466,8 @@
       recordActivityLog({
         actorRole: currentUser.role,
         actorName: currentUser.displayName,
-        actionText: `Đã bình luận trong bài viết "${post.title}": "${text || '[Tệp đính kèm]'}"`
+        targetView: 'view-news',
+        actionText: `Đã bình luận trong bài viết "${post.title}": "${text || 'Tệp đính kèm'}"`
       });
       showToast('Đã đăng bình luận của bạn!', 'success');
     };
@@ -2260,6 +2516,7 @@
         actorRole: reactorRole,
         actorName: reactorName,
         targetOwner: comment.authorId,
+        targetView: 'view-news',
         actionText: `${reactorName} đã thả tim ❤️ vào bình luận của ${comment.authorName}.`
       });
     };
@@ -2362,6 +2619,24 @@
       document.getElementById('admin-console-recovery-display').textContent = adminCredentials.recoveryKey;
       document.getElementById('admin-sec-username').value = adminCredentials.username;
 
+      // Update sidebar quick stats
+      const statNews = document.getElementById('stat-news-count');
+      const statPf = document.getElementById('stat-portfolio-count');
+      const statDiary = document.getElementById('stat-diary-count');
+      if (statNews) statNews.textContent = String(newsPosts.length);
+      if (statPf) statPf.textContent = String(portfolioItems.length);
+      if (statDiary) statDiary.textContent = String(diaryEntries.length);
+
+      // Populate Announcement fields
+      const ann = siteSettings.announcement || {};
+      const annEnabledEl = document.getElementById('admin-ann-enabled');
+      if (annEnabledEl) {
+        annEnabledEl.checked = Boolean(ann.enabled);
+        document.getElementById('admin-ann-title').value = ann.title || '';
+        document.getElementById('admin-ann-content').value = ann.content || '';
+        document.getElementById('admin-ann-icon-type').value = ann.iconType || 'none';
+      }
+
       // Render News Inspector
       const newsListEl = document.getElementById('console-news-inspector-list');
       newsListEl.innerHTML = newsPosts.length ? newsPosts.map(p => `
@@ -2437,9 +2712,41 @@
       recordActivityLog({
         actorRole: 'admin',
         actorName: 'Phelan Amity (Admin)',
-        actionText: 'Admin đã cập nhật cấu hình "Trang chủ", sự kiện và chân trang.'
+        targetView: 'view-home',
+        actionText: 'Admin đã cập nhật nội dung mục "Trang chủ".'
       });
-      showToast('Đã lưu thay đổi và đồng bộ lên toàn bộ trang web!', 'success');
+      showToast('Đã lưu thay đổi mục "Trang chủ"!', 'success');
+    };
+
+    window.saveAnnouncementSettings = async function() {
+      const enabled = document.getElementById('admin-ann-enabled').checked;
+      const title = document.getElementById('admin-ann-title').value.trim();
+      const content = document.getElementById('admin-ann-content').value.trim();
+      const iconType = document.getElementById('admin-ann-icon-type').value;
+
+      if (enabled && (!title || !content)) {
+        showToast('Bạn vui lòng nhập đủ tiêu đề và nội dung thông báo nhé!', 'info');
+        return;
+      }
+
+      siteSettings.announcement = {
+        enabled,
+        id: 'ann_' + Date.now(),
+        title,
+        content,
+        iconType
+      };
+
+      persistLocalState();
+      renderAllViews();
+      await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
+      recordActivityLog({
+        actorRole: 'admin',
+        actorName: 'Phelan Amity (Admin)',
+        targetView: 'view-home',
+        actionText: `Admin đã cập nhật thông báo toàn trang "${title || 'Announcement'}".`
+      });
+      showToast('Đã lưu thay đổi mục "Announcement"!', 'success');
     };
 
     window.adminCreateNewsPost = async function() {
@@ -2478,6 +2785,7 @@
       recordActivityLog({
         actorRole: 'admin',
         actorName: 'Phelan Amity (Admin)',
+        targetView: 'view-news',
         actionText: `Admin đã đăng bài viết mới "${title}" lên mục "Bảng tin".`
       });
       showToast('Đã lưu thay đổi và đăng bài lên "Bảng tin"!', 'success');
@@ -2544,6 +2852,7 @@
       recordActivityLog({
         actorRole: 'admin',
         actorName: 'Phelan Amity (Admin)',
+        targetView: 'view-portfolio',
         actionText: `Admin đã thêm dự án "${title}" vào mục "Portfolio".`
       });
       showToast('Đã lưu thay đổi vào mục "Portfolio"!', 'success');
@@ -2568,6 +2877,7 @@
       recordActivityLog({
         actorRole: 'admin',
         actorName: 'Phelan Amity (Admin)',
+        targetView: 'view-about',
         actionText: 'Admin đã cập nhật nội dung trang "About Me".'
       });
       showToast('Đã lưu thay đổi mục "About Me"!', 'success');
@@ -2684,6 +2994,16 @@
       document.getElementById('about-avatar-img').src = siteSettings.aboutAvatar;
       document.getElementById('about-bio-text').textContent = siteSettings.aboutBio;
 
+      // Update Home General Announcement quick button
+      const annBar = document.getElementById('home-general-announcement-bar');
+      const annPreviewTitle = document.getElementById('home-announcement-preview-title');
+      if (annBar && siteSettings.announcement && siteSettings.announcement.title) {
+        annBar.classList.remove('hidden');
+        if (annPreviewTitle) annPreviewTitle.textContent = siteSettings.announcement.title;
+      } else if (annBar) {
+        annBar.classList.add('hidden');
+      }
+
       renderNews();
       renderPortfolio();
       if (isDiaryUnlocked) renderDiaryEntries();
@@ -2746,7 +3066,9 @@
       onComplete: () => {
         triggerSplashLoader('Đang mở không gian cá nhân...', true, () => {
           showFullscreenSyncOverlay();
-          initSupabase();
+          initSupabase().then(() => {
+            setTimeout(maybeShowAutoAnnouncementAfterBoot, 520);
+          });
         });
       }
     });
