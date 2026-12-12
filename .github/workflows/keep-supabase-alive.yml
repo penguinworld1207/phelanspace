@@ -1,0 +1,16 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Tự động chạy vào 08:00 sáng mỗi 3 ngày một lần
+    - cron: '0 8 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        run: |
+          curl -f -X GET "https://qkqangmvvipnegrevcca.supabase.co/rest/v1/simbu_store?select=id&limit=1" \
+            -H "apikey: sb_publishable_7nYXZED4vyddaij_FUXIuA_KG-H44Em"
