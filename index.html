@@ -52,22 +52,21 @@
       }
     }
 
-    /* Strictly isolate Desktop Nav from Mobile/Tablet so it NEVER overflows */
-    #desktop-guest-nav {
-      display: none !important;
+    @media (max-width: 1023px) {
+      #desktop-guest-nav {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
     }
     @media (min-width: 1024px) {
-      #desktop-guest-nav:not(.console-hidden) {
-        display: flex !important;
+      #desktop-guest-nav.console-hidden {
+        display: none !important;
       }
     }
 
-    .safe-top {
-      padding-top: env(safe-area-inset-top, 0px);
-    }
-    .safe-bottom {
-      padding-bottom: max(0.55rem, env(safe-area-inset-bottom, 0px));
-    }
+    .safe-top { padding-top: env(safe-area-inset-top, 0px); }
+    .safe-bottom { padding-bottom: max(0.55rem, env(safe-area-inset-bottom, 0px)); }
     .glass-nav {
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -79,9 +78,7 @@
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .fade-in-up {
-      animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .fade-in-up { animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     @keyframes bellRing {
       0%, 100% { transform: rotate(0deg); }
@@ -96,9 +93,7 @@
       0% { transform: translateX(-100%); }
       100% { transform: translateX(260%); }
     }
-    .sync-sweep-bar {
-      animation: syncSweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    }
+    .sync-sweep-bar { animation: syncSweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 
     @keyframes clickRipple {
       0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.65; }
@@ -132,13 +127,11 @@
         <span id="splash-context-label" class="text-[11px] sm:text-xs font-bold tracking-wide text-rose-600 dark:text-rose-400">Đang mở không gian cá nhân...</span>
       </div>
 
-      <!-- Pure Logo Only -->
       <div class="flex items-center justify-center min-h-[84px] sm:min-h-[112px] px-2">
         <img id="splash-logo-img" src="./P%20with%20logo%20and%20text%20(Transparent).png" alt="Phelan Amity" onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='P with logo and text (Transparent).png';}else{this.style.display='none';document.getElementById('splash-logo-fallback').classList.remove('hidden');}" class="max-h-24 sm:max-h-32 w-auto max-w-full object-contain select-none" />
         <span id="splash-logo-fallback" class="hidden font-serif text-2xl sm:text-4xl font-extrabold tracking-widest uppercase text-stone-900 dark:text-white">PHELAN AMITY</span>
       </div>
 
-      <!-- Smooth 0% -> 100% Progress Bar -->
       <div class="space-y-2 text-left">
         <div class="flex items-center justify-between text-xs font-semibold">
           <span id="splash-status-text" class="text-stone-500 dark:text-stone-400">Đang kết nối dữ liệu...</span>
@@ -149,7 +142,6 @@
         </div>
       </div>
 
-      <!-- Inspiring Quote -->
       <div class="pt-4 border-t border-stone-100 dark:border-neutral-800 space-y-2">
         <p id="splash-quote-text" class="font-serif italic text-xs sm:text-base text-stone-700 dark:text-stone-200 leading-relaxed">“Sự giản đơn là đỉnh cao của sự tinh tế.”</p>
         <p id="splash-quote-author" class="text-[11px] sm:text-xs font-bold text-rose-600 dark:text-rose-400">— Trích từ câu nói của Leonardo da Vinci</p>
@@ -162,15 +154,15 @@
     <div id="fullscreen-sync-card" class="w-full max-w-sm sm:max-w-md rounded-[2rem] sm:rounded-[2.5rem] bg-white/95 dark:bg-neutral-900/95 border border-stone-200/80 dark:border-neutral-800 shadow-2xl p-6 sm:p-10 text-center space-y-5 sm:space-y-6 transform scale-95 transition-transform duration-500 ease-out">
       <div class="relative w-16 h-16 sm:w-20 sm:h-20 mx-auto flex items-center justify-center">
         <div class="absolute inset-0 rounded-full border-[3px] border-stone-200/70 dark:border-neutral-800"></div>
-        <div class="absolute inset-0 rounded-full border-[3px] border-transparent border-t-rose-600 border-r-amber-500 animate-spin"></div>
-        <div class="absolute inset-2.5 rounded-full border-[2.5px] border-transparent border-b-violet-600 animate-spin" style="animation-direction: reverse; animation-duration: 1.2s;"></div>
-        <i class="fa-solid fa-cloud-arrow-down text-lg sm:text-xl text-rose-600 dark:text-rose-400 animate-pulse"></i>
+        <div class="absolute inset-0 rounded-full border-[3px] border-transparent border-t-emerald-500 border-r-sky-500 animate-spin"></div>
+        <div class="absolute inset-2.5 rounded-full border-[2.5px] border-transparent border-b-rose-500 animate-spin" style="animation-direction: reverse; animation-duration: 1.2s;"></div>
+        <i class="fa-solid fa-database text-lg sm:text-xl text-emerald-600 dark:text-emerald-400 animate-pulse"></i>
       </div>
 
       <div class="space-y-2.5">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 border border-rose-200/70 dark:border-rose-800/40 text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-rose-600 dark:text-rose-400">
-          <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
-          <span>Cloud Realtime Sync</span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/40 text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-emerald-600 dark:text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+          <span>Supabase Realtime Sync</span>
         </span>
         <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-white leading-snug">
           Đang đồng bộ... Vui lòng chờ trong vài phút.
@@ -178,43 +170,39 @@
       </div>
 
       <div class="w-full h-2 rounded-full bg-stone-100 dark:bg-neutral-800 overflow-hidden p-0.5">
-        <div class="h-full w-2/5 rounded-full bg-gradient-to-r from-rose-600 via-amber-500 to-violet-600 sync-sweep-bar"></div>
+        <div class="h-full w-2/5 rounded-full bg-gradient-to-r from-emerald-500 via-sky-500 to-rose-500 sync-sweep-bar"></div>
       </div>
     </div>
   </div>
 
   <!-- ==================== 2. TOP HEADER / NAVIGATION ==================== -->
-  <header id="main-header" class="sticky top-0 z-40 safe-top glass-nav bg-white/90 dark:bg-[#0c0c0e]/90 border-b border-stone-200/70 dark:border-neutral-800/80 transition-colors">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-2">
+  <header id="main-header" class="sticky top-0 z-40 safe-top glass-nav bg-white/95 dark:bg-[#0c0c0e]/95 border-b border-stone-200/70 dark:border-neutral-800/80 transition-colors">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-2">
 
-      <!-- Left: Theme-aware Original P Logo + Brand -->
-      <button onclick="handleBrandLogoClick()" class="flex items-center gap-2.5 sm:gap-3 text-left group min-w-0 focus:outline-none">
+      <button onclick="handleBrandLogoClick()" class="flex items-center gap-2 sm:gap-3 text-left group min-w-0 flex-1 lg:flex-initial focus:outline-none">
         <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-1 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform overflow-hidden shrink-0">
           <img id="header-logo-light" src="./P%20(Black%20No%20Transparent).jpg" alt="P Logo Light" onload="document.getElementById('header-logo-fallback').classList.add('hidden');" onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='./P%20(Black%20No%20Transparent).png';}else{this.style.display='none';document.getElementById('header-logo-fallback').classList.remove('hidden');}" class="block dark:hidden w-full h-full object-contain" />
           <img id="header-logo-dark" src="./P%20(Red%20No%20Transparent).png" alt="P Logo Dark" onload="document.getElementById('header-logo-fallback').classList.add('hidden');" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='./P%20(Red%20No%20Transparent).jpg';}else{this.style.display='none';document.getElementById('header-logo-fallback').classList.remove('hidden');}" class="hidden dark:block w-full h-full object-contain" />
           <span id="header-logo-fallback" class="font-serif font-extrabold text-lg sm:text-xl text-stone-900 dark:text-rose-500">P</span>
         </div>
         <div class="leading-tight min-w-0">
-          <div class="font-serif font-bold text-sm sm:text-lg tracking-wide uppercase text-stone-900 dark:text-white truncate">PHELAN AMITY</div>
-          <div class="text-[10px] sm:text-[11px] font-medium tracking-[0.08em] text-stone-400 truncate">Personal space</div>
+          <div class="font-serif font-bold text-xs sm:text-lg tracking-wide uppercase text-stone-900 dark:text-white truncate">PHELAN AMITY</div>
+          <div class="text-[10px] sm:text-[11px] font-medium tracking-[0.06em] text-stone-400 truncate">Personal space</div>
         </div>
       </button>
 
-      <!-- Center: Desktop Navigation (Strictly visible only on >=1024px) -->
-      <nav id="desktop-guest-nav" class="items-center gap-1 p-1.5 rounded-full bg-stone-100/90 dark:bg-neutral-900 border border-stone-200/70 dark:border-neutral-800">
+      <nav id="desktop-guest-nav" class="hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-stone-100/90 dark:bg-neutral-900 border border-stone-200/70 dark:border-neutral-800">
         <button data-nav="home" onclick="navigateTo('home')" class="nav-pill px-4 py-2 rounded-full text-xs font-bold bg-white dark:bg-neutral-800 text-stone-900 dark:text-white shadow-sm transition-all">Trang chủ</button>
         <button data-nav="news" onclick="navigateTo('news')" class="nav-pill px-4 py-2 rounded-full text-xs font-semibold text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-all">News</button>
         <button data-nav="portfolio" onclick="navigateTo('portfolio')" class="nav-pill px-4 py-2 rounded-full text-xs font-semibold text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-all">Portfolio</button>
         <button data-nav="diary" onclick="handleSecretDiaryNavClick()" class="nav-pill px-4 py-2 rounded-full text-xs font-semibold text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-all">Secret Diary</button>
         <button data-nav="about" onclick="navigateTo('about')" class="nav-pill px-4 py-2 rounded-full text-xs font-semibold text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-all">About Me</button>
 
-        <!-- Admin Console Shortcut (Only shown when Admin is previewing Guest view) -->
         <button id="header-admin-console-btn" onclick="enterAdminConsole()" class="hidden px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-violet-600 to-rose-600 text-white shadow-sm hover:opacity-95 transition-all items-center gap-1.5">
           <i class="fa-solid fa-sliders"></i>
           <span>Admin console</span>
         </button>
 
-        <!-- Login / User Account Pill -->
         <div id="header-auth-slot" class="pl-1">
           <button onclick="openAuthModal('guest')" class="px-4 py-2 rounded-full bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold hover:opacity-90 transition-all flex items-center gap-1.5">
             <i class="fa-regular fa-user"></i>
@@ -223,24 +211,20 @@
         </div>
       </nav>
 
-      <!-- Clean Admin Console Header Bar (Shown ONLY when inside Admin Console Mode) -->
-      <div id="admin-console-header-bar" class="hidden items-center gap-2">
-        <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-violet-100 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800/60 text-violet-700 dark:text-violet-300 text-[11px] sm:text-xs font-bold tracking-wide">
+      <div id="admin-console-header-bar" class="hidden items-center gap-2 shrink-0">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-violet-100 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800/60 text-violet-700 dark:text-violet-300 text-[11px] font-bold tracking-wide">
           <span class="w-2 h-2 rounded-full bg-violet-600 animate-pulse"></span>
-          <span>Admin console mode</span>
+          <span>Console mode</span>
         </div>
       </div>
 
-      <!-- Right Controls: Notifications (Admin & Guest), Theme Toggle, Mobile Login -->
       <div id="header-right-controls" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Universal Notification Bell (Role-scoped for both Admin and each Guest) -->
         <div id="admin-notif-wrapper" class="relative">
           <button id="admin-bell-btn" onclick="toggleNotifPopover()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200/70 dark:border-rose-800/50 text-rose-600 dark:text-rose-400 flex items-center justify-center relative hover:scale-105 active:scale-95 transition-transform" title="Thông báo">
             <i class="fa-regular fa-bell text-sm"></i>
             <span id="admin-notif-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
           </button>
 
-          <!-- Notification Dropdown -->
           <div id="admin-notif-popover" class="hidden fixed sm:absolute right-3 sm:right-0 left-3 sm:left-auto mt-2 sm:w-96 rounded-3xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 shadow-2xl p-4 z-50 space-y-3">
             <div class="flex items-center justify-between gap-2 border-b border-stone-100 dark:border-neutral-800 pb-2.5">
               <span id="notif-popover-title" class="text-xs font-bold text-stone-700 dark:text-stone-200">Thông báo của bạn</span>
@@ -255,12 +239,10 @@
           </div>
         </div>
 
-        <!-- Dark / Light Mode Toggle -->
         <button onclick="toggleThemeMode()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-stone-100 dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 text-stone-700 dark:text-amber-400 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform" title="Chuyển chế độ Sáng / Tối">
           <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
         </button>
 
-        <!-- Mobile / Tablet Login Button -->
         <div id="mobile-header-auth-slot" class="lg:hidden">
           <button onclick="openAuthModal('guest')" class="h-9 sm:h-10 px-3 sm:px-3.5 rounded-2xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-transform">
             <i class="fa-regular fa-user"></i>
@@ -276,7 +258,6 @@
 
     <!-- ==================== PAGE 1: TRANG CHỦ ==================== -->
     <section id="page-home" class="page-section max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-8 lg:pt-10 space-y-5 sm:space-y-8 fade-in-up">
-      <!-- Real-Time Vietnam Calendar Events -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4">
         <div id="vn-holiday-banner" class="md:col-span-7 lg:col-span-12 relative overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-6 bg-gradient-to-r from-rose-600 via-red-600 to-amber-500 text-white shadow-lg shadow-rose-600/20 border border-rose-400/40 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
           <div class="flex items-start sm:items-center gap-3 sm:gap-4">
@@ -308,7 +289,6 @@
         </div>
       </div>
 
-      <!-- Custom Admin Home Events Section -->
       <div id="home-custom-events-wrapper" class="hidden space-y-3 sm:space-y-4">
         <div class="flex items-center justify-between">
           <h3 class="font-serif text-lg sm:text-2xl font-bold flex items-center gap-2">
@@ -319,7 +299,6 @@
         <div id="home-custom-events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
 
-      <!-- Hero Section -->
       <div class="relative rounded-[1.75rem] sm:rounded-[2.5rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-4 sm:p-8 lg:p-12 shadow-sm overflow-hidden">
         <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-rose-500/10 blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
@@ -538,7 +517,7 @@
           <div id="cloud-sync-badge" class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 flex items-center justify-between gap-2 text-[11px]">
             <span class="font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5 min-w-0">
               <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
-              <span id="cloud-sync-status-label" class="truncate">Đang kết nối Cloud...</span>
+              <span id="cloud-sync-status-label" class="truncate">Chưa gắn Supabase</span>
             </span>
             <button type="button" onclick="switchConsoleTab('ctab-home-editor'); document.getElementById('cloud-config-card')?.scrollIntoView({behavior:'smooth'});" class="underline font-bold text-amber-800 dark:text-amber-200 shrink-0">Cấu hình</button>
           </div>
@@ -549,23 +528,32 @@
 
           <!-- CONSOLE TAB 1: HOME HERO SYNC EDITOR & CUSTOM EVENTS -->
           <div id="ctab-home-editor" class="console-panel space-y-6 fade-in-up">
-            <div id="cloud-config-card" class="rounded-[2rem] bg-gradient-to-br from-sky-50/90 via-white to-violet-50/80 dark:from-sky-950/25 dark:via-neutral-900 dark:to-violet-950/25 border border-sky-200/80 dark:border-sky-800/50 p-5 sm:p-6 shadow-sm space-y-4">
+            <div id="cloud-config-card" class="rounded-[2rem] bg-gradient-to-br from-emerald-50/90 via-white to-sky-50/80 dark:from-emerald-950/25 dark:via-neutral-900 dark:to-sky-950/25 border border-emerald-200/80 dark:border-emerald-800/50 p-5 sm:p-6 shadow-sm space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-[10px] font-extrabold">Realtime Cloud Sync</span>
-                  <h3 class="font-serif text-xl sm:text-2xl font-bold mt-1">Kết nối cơ sở dữ liệu thời gian thực (đa thiết bị)</h3>
-                  <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Hệ thống tự động đồng bộ ngay lập tức mọi thay đổi của Admin sang toàn bộ thiết bị của Guest.</p>
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold">Supabase Realtime Database</span>
+                  <h3 class="font-serif text-xl sm:text-2xl font-bold mt-1">Kết nối Supabase (PostgreSQL Realtime đa thiết bị)</h3>
+                  <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Dán <b>Project URL</b> và <b>Anon Public Key</b> từ Supabase (Project Settings → API) để đồng bộ mọi thay đổi của Admin sang toàn bộ thiết bị Guest theo thời gian thực.</p>
                 </div>
-                <button type="button" onclick="pushAllLocalDataToCloud()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow shrink-0">
-                  <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Đẩy dữ liệu lên Cloud ngay
+                <button type="button" onclick="pushAllLocalDataToCloud()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow shrink-0">
+                  <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Đẩy dữ liệu lên Supabase ngay
                 </button>
               </div>
-              <textarea id="cloud-raw-config-input" rows="3" placeholder="Dán đoạn mã cấu hình web app từ Firebase Console vào đây (hoặc dán JSON)..." class="w-full px-4 py-2.5 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-xs"></textarea>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-bold text-stone-500">Supabase Project URL</label>
+                  <input id="supabase-url-input" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-xs" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-stone-500">Supabase Anon Public Key</label>
+                  <input id="supabase-anon-key-input" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-xs" />
+                </div>
+              </div>
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span id="cloud-config-helper-msg" class="text-[11px] text-stone-500">Đã tích hợp sẵn dự án <code class="font-mono font-bold text-sky-600">phelanspace-bc72f</code>.</span>
+                <span id="cloud-config-helper-msg" class="text-[11px] text-stone-500">Sử dụng bảng <code class="font-mono font-bold text-emerald-600">simbu_store</code> trên Supabase để lưu trữ &amp; phát sóng Realtime.</span>
                 <div class="flex items-center gap-2">
                   <button type="button" onclick="clearSavedCloudConfig()" class="px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold text-stone-600 dark:text-stone-300">Ngắt kết nối</button>
-                  <button type="button" onclick="applyPastedCloudConfig()" class="px-5 py-2 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold shadow">Kích hoạt Realtime Sync</button>
+                  <button type="button" onclick="applyPastedCloudConfig()" class="px-5 py-2 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold shadow">Kết nối Supabase Realtime</button>
                 </div>
               </div>
             </div>
@@ -741,6 +729,21 @@
 
           <!-- CONSOLE TAB 4: REGISTERED GUEST ACCOUNTS MANAGER -->
           <div id="ctab-guest-accounts" class="console-panel hidden space-y-6 fade-in-up">
+            <div class="rounded-[2rem] bg-gradient-to-br from-rose-50/80 via-white to-amber-50/70 dark:from-rose-950/20 dark:via-neutral-900 dark:to-amber-950/20 border border-rose-200/80 dark:border-rose-800/40 p-5 sm:p-6 shadow-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[10px] font-extrabold">OTP Email Service</span>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold mt-1">Cấu hình gửi mã OTP khôi phục mật khẩu qua Email</h3>
+                  <p class="text-xs text-stone-500 dark:text-stone-400">Đăng ký miễn phí tại <a href="https://www.emailjs.com/" target="_blank" rel="noopener noreferrer" class="underline font-bold text-rose-600">emailjs.com</a> (tạo template chứa biến <code class="font-mono text-rose-600">{{to_email}}</code>, <code class="font-mono text-rose-600">{{to_name}}</code>, <code class="font-mono text-rose-600">{{otp_code}}</code>) và dán 3 mã bên dưới.</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input id="edit-emailjs-service" type="text" oninput="liveSyncEmailJsConfig()" placeholder="Service ID (VD: service_xxxx)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-xs" />
+                <input id="edit-emailjs-template" type="text" oninput="liveSyncEmailJsConfig()" placeholder="Template ID (VD: template_xxxx)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-xs" />
+                <input id="edit-emailjs-pubkey" type="text" oninput="liveSyncEmailJsConfig()" placeholder="Public Key (VD: user_xxxx)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-xs" />
+              </div>
+            </div>
+
             <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-4">
               <div>
                 <h3 class="font-serif text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">Quản lý tài khoản Guest</h3>
@@ -925,29 +928,29 @@
   </main>
 
   <!-- ==================== 4. MOBILE / TABLET BOTTOM NAVIGATION BAR ==================== -->
-  <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-40 safe-bottom glass-nav bg-white/95 dark:bg-[#0c0c0e]/95 border-t border-stone-200/80 dark:border-neutral-800 px-1.5 sm:px-4 pt-1.5 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_-8px_30px_rgba(0,0,0,0.45)] flex items-center justify-around gap-1">
-    <button data-nav="home" onclick="navigateTo('home')" class="m-nav-btn flex-1 min-h-[50px] flex flex-col items-center justify-center gap-0.5 px-1 py-1.5 rounded-2xl text-[10px] sm:text-xs font-extrabold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 transition-all">
-      <i class="fa-solid fa-house text-[15px]"></i>
+  <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-40 safe-bottom glass-nav bg-white/95 dark:bg-[#0c0c0e]/95 border-t border-stone-200/80 dark:border-neutral-800 px-1 sm:px-4 pt-1.5 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_-8px_30px_rgba(0,0,0,0.45)] flex items-center justify-around gap-0.5 sm:gap-1">
+    <button data-nav="home" onclick="navigateTo('home')" class="m-nav-btn flex-1 min-w-0 min-h-[50px] flex flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 rounded-2xl text-[9.5px] sm:text-xs font-extrabold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 transition-all">
+      <i class="fa-solid fa-house text-[14px]"></i>
       <span class="truncate max-w-full">Trang chủ</span>
     </button>
-    <button data-nav="news" onclick="navigateTo('news')" class="m-nav-btn flex-1 min-h-[50px] flex flex-col items-center justify-center gap-0.5 px-1 py-1.5 rounded-2xl text-[10px] sm:text-xs font-bold text-stone-500 dark:text-stone-400 transition-all">
-      <i class="fa-regular fa-newspaper text-[15px]"></i>
+    <button data-nav="news" onclick="navigateTo('news')" class="m-nav-btn flex-1 min-w-0 min-h-[50px] flex flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 rounded-2xl text-[9.5px] sm:text-xs font-bold text-stone-500 dark:text-stone-400 transition-all">
+      <i class="fa-regular fa-newspaper text-[14px]"></i>
       <span class="truncate max-w-full">News</span>
     </button>
-    <button data-nav="portfolio" onclick="navigateTo('portfolio')" class="m-nav-btn flex-1 min-h-[50px] flex flex-col items-center justify-center gap-0.5 px-1 py-1.5 rounded-2xl text-[10px] sm:text-xs font-bold text-stone-500 dark:text-stone-400 transition-all">
-      <i class="fa-solid fa-layer-group text-[15px]"></i>
+    <button data-nav="portfolio" onclick="navigateTo('portfolio')" class="m-nav-btn flex-1 min-w-0 min-h-[50px] flex flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 rounded-2xl text-[9.5px] sm:text-xs font-bold text-stone-500 dark:text-stone-400 transition-all">
+      <i class="fa-solid fa-layer-group text-[14px]"></i>
       <span class="truncate max-w-full">Portfolio</span>
     </button>
-    <button data-nav="diary" onclick="handleSecretDiaryNavClick()" class="m-nav-btn flex-1 min-h-[50px] flex flex-col items-center justify-center gap-0.5 px-1 py-1.5 rounded-2xl text-[10px] sm:text-xs font-bold text-stone-500 dark:text-stone-400 transition-all">
-      <i class="fa-solid fa-book-bookmark text-[15px]"></i>
-      <span class="truncate max-w-full">Secret Diary</span>
+    <button data-nav="diary" onclick="handleSecretDiaryNavClick()" class="m-nav-btn flex-1 min-w-0 min-h-[50px] flex flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 rounded-2xl text-[9.5px] sm:text-xs font-bold text-stone-500 dark:text-stone-400 transition-all">
+      <i class="fa-solid fa-book-bookmark text-[14px]"></i>
+      <span class="truncate max-w-full">Diary</span>
     </button>
-    <button data-nav="about" onclick="navigateTo('about')" class="m-nav-btn flex-1 min-h-[50px] flex flex-col items-center justify-center gap-0.5 px-1 py-1.5 rounded-2xl text-[10px] sm:text-xs font-bold text-stone-500 dark:text-stone-400 transition-all">
-      <i class="fa-regular fa-id-card text-[15px]"></i>
-      <span class="truncate max-w-full">About Me</span>
+    <button data-nav="about" onclick="navigateTo('about')" class="m-nav-btn flex-1 min-w-0 min-h-[50px] flex flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 rounded-2xl text-[9.5px] sm:text-xs font-bold text-stone-500 dark:text-stone-400 transition-all">
+      <i class="fa-regular fa-id-card text-[14px]"></i>
+      <span class="truncate max-w-full">About</span>
     </button>
-    <button id="mobile-admin-console-tab" onclick="enterAdminConsole()" class="hidden flex-1 min-h-[50px] flex-col items-center justify-center gap-0.5 px-1 py-1.5 rounded-2xl text-[10px] sm:text-xs font-extrabold text-violet-600 dark:text-violet-400 bg-violet-50/70 dark:bg-violet-950/40 transition-all">
-      <i class="fa-solid fa-sliders text-[15px]"></i>
+    <button id="mobile-admin-console-tab" onclick="enterAdminConsole()" class="hidden flex-1 min-w-0 min-h-[50px] flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 rounded-2xl text-[9.5px] sm:text-xs font-extrabold text-violet-600 dark:text-violet-400 bg-violet-50/70 dark:bg-violet-950/40 transition-all">
+      <i class="fa-solid fa-sliders text-[14px]"></i>
       <span class="truncate max-w-full">Console</span>
     </button>
   </nav>
@@ -959,117 +962,139 @@
 
   <!-- ==================== MODAL A: DUAL LOGIN PORTAL (GUEST / ADMIN) ==================== -->
   <div id="auth-modal" onclick="if(event.target === this) closeAuthModal()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm fade-in-up">
-    <div class="w-full max-w-md rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+    <div class="w-full max-w-md rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 p-6 sm:p-7 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-serif text-2xl font-bold">Cổng đăng nhập</h3>
-        <button onclick="closeAuthModal()" class="w-9 h-9 rounded-xl bg-stone-100 dark:bg-neutral-800 flex items-center justify-center">
+        <div>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-rose-600 dark:text-rose-400">Account access</span>
+          <h3 class="font-serif text-2xl font-bold">Cổng đăng nhập</h3>
+        </div>
+        <button onclick="closeAuthModal()" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-neutral-800 flex items-center justify-center transition-colors">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-stone-100 dark:bg-neutral-800">
-        <button id="portal-tab-guest" onclick="switchAuthPortal('guest')" class="py-2.5 rounded-xl text-xs font-extrabold bg-white dark:bg-neutral-900 text-rose-600 shadow-sm">Cổng Guest</button>
-        <button id="portal-tab-admin" onclick="switchAuthPortal('admin')" class="py-2.5 rounded-xl text-xs font-bold text-stone-500">Cổng Admin</button>
+        <button id="portal-tab-guest" onclick="switchAuthPortal('guest')" class="py-2.5 rounded-xl text-xs font-extrabold bg-white dark:bg-neutral-900 text-rose-600 shadow-sm transition-all">Cổng Guest</button>
+        <button id="portal-tab-admin" onclick="switchAuthPortal('admin')" class="py-2.5 rounded-xl text-xs font-bold text-stone-500 transition-all">Cổng Admin</button>
       </div>
 
       <div id="portal-guest-box" class="space-y-4">
-        <div class="flex gap-4 border-b border-stone-100 dark:border-neutral-800 pb-2 text-xs font-bold">
-          <button id="guest-sub-login" onclick="switchGuestAuthMode('login')" class="text-rose-600 border-b-2 border-rose-600 pb-1">Đăng nhập Guest</button>
-          <button id="guest-sub-register" onclick="switchGuestAuthMode('register')" class="text-stone-400 pb-1">Đăng ký tài khoản</button>
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-stone-50 dark:bg-neutral-800/70 border border-stone-200/70 dark:border-neutral-700/70 text-[11px] font-bold text-center">
+          <button id="guest-sub-login" onclick="switchGuestAuthMode('login')" class="py-1.5 rounded-lg bg-white dark:bg-neutral-900 text-rose-600 shadow-sm transition-all">Đăng nhập</button>
+          <button id="guest-sub-register" onclick="switchGuestAuthMode('register')" class="py-1.5 rounded-lg text-stone-500 transition-all">Đăng ký</button>
+          <button id="guest-sub-forgot" onclick="switchGuestAuthMode('forgot')" class="py-1.5 rounded-lg text-stone-500 transition-all">Quên mật khẩu</button>
         </div>
 
         <div id="guest-login-form" class="space-y-3">
-          <input id="g-login-username" type="text" placeholder="Username..." class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
-          <input id="g-login-pass" type="password" onkeyup="if(event.key==='Enter') submitGuestLogin()" placeholder="Password..." class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
-          <button onclick="submitGuestLogin()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold shadow">Đăng nhập tài khoản Guest</button>
+          <input id="g-login-username" type="text" placeholder="Username hoặc Email..." class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-rose-500" />
+          <input id="g-login-pass" type="password" onkeyup="if(event.key==='Enter') submitGuestLogin()" placeholder="Mật khẩu..." class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-rose-500" />
+          <div class="flex justify-end">
+            <button type="button" onclick="switchGuestAuthMode('forgot')" class="text-xs font-semibold text-rose-600 hover:underline">Quên mật khẩu?</button>
+          </div>
+          <button onclick="submitGuestLogin()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold shadow transition-all">Đăng nhập Guest</button>
         </div>
 
         <div id="guest-register-form" class="hidden space-y-2.5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input id="g-reg-fullname" type="text" placeholder="Họ và tên *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
-            <input id="g-reg-nickname" type="text" placeholder="Nickname *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
+            <input id="g-reg-fullname" type="text" placeholder="Họ và tên *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-emerald-500" />
+            <input id="g-reg-nickname" type="text" placeholder="Nickname hiển thị *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-emerald-500" />
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input id="g-reg-username" type="text" placeholder="Username *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
-            <input id="g-reg-email" type="email" placeholder="Email *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
+            <input id="g-reg-username" type="text" placeholder="Username *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-emerald-500" />
+            <input id="g-reg-email" type="email" placeholder="Email khôi phục *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-emerald-500" />
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input id="g-reg-pass" type="password" placeholder="Password *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
-            <input id="g-reg-confirm" type="password" onkeyup="if(event.key==='Enter') submitGuestRegister()" placeholder="Xác nhận password *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
+            <input id="g-reg-pass" type="password" placeholder="Mật khẩu *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-emerald-500" />
+            <input id="g-reg-confirm" type="password" onkeyup="if(event.key==='Enter') submitGuestRegister()" placeholder="Xác nhận mật khẩu *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-emerald-500" />
           </div>
-          <button onclick="submitGuestRegister()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow mt-1">Đăng ký tài khoản</button>
+          <button onclick="submitGuestRegister()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow transition-all">Tạo tài khoản Guest</button>
+        </div>
+
+        <div id="guest-forgot-form" class="hidden space-y-3">
+          <div id="forgot-step-email" class="space-y-3">
+            <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+              Nhập địa chỉ <b>Email</b> đã đăng ký để nhận mã xác thực <b>OTP 6 số</b> đặt lại mật khẩu.
+            </p>
+            <input id="g-forgot-email" type="email" onkeyup="if(event.key==='Enter') sendGuestPasswordResetOtp()" placeholder="Nhập Email đã đăng ký..." class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-amber-500" />
+            <button id="btn-send-otp" onclick="sendGuestPasswordResetOtp()" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold shadow flex items-center justify-center gap-2 transition-all">
+              <i class="fa-regular fa-paper-plane"></i>
+              <span>Gửi mã OTP về Email</span>
+            </button>
+          </div>
+
+          <div id="forgot-step-verify" class="hidden space-y-2.5">
+            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/50 text-xs text-emerald-700 dark:text-emerald-300">
+              Mã OTP 6 số đã gửi tới <b id="forgot-target-email-label"></b> (hiệu lực 5 phút).
+            </div>
+            <input id="g-forgot-otp" type="text" maxlength="6" placeholder="Nhập mã OTP 6 số *" class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-center font-mono text-base font-extrabold tracking-[0.35em]" />
+            <input id="g-forgot-newpass" type="password" placeholder="Mật khẩu mới *" class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
+            <input id="g-forgot-confirmpass" type="password" onkeyup="if(event.key==='Enter') confirmGuestPasswordReset()" placeholder="Xác nhận mật khẩu mới *" class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
+            <div class="flex items-center justify-between text-xs pt-0.5">
+              <button type="button" onclick="resetForgotPasswordSteps()" class="text-stone-500 hover:underline">← Đổi Email khác</button>
+              <button type="button" onclick="sendGuestPasswordResetOtp()" class="text-amber-600 font-bold hover:underline">Gửi lại OTP</button>
+            </div>
+            <button onclick="confirmGuestPasswordReset()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow">Xác nhận &amp; Đổi mật khẩu</button>
+          </div>
         </div>
       </div>
 
       <div id="portal-admin-box" class="hidden space-y-3">
-        <div class="p-3 rounded-xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200/70 dark:border-violet-800/40 text-xs text-violet-700 dark:text-violet-300">
-          Khu vực xác thực quản trị viên hệ thống. Vui lòng nhập thông tin định danh được cấp.
+        <div class="p-3 rounded-2xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200/70 dark:border-violet-800/40 text-xs text-violet-700 dark:text-violet-300 flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved shrink-0"></i>
+          <span>Khu vực quản trị nội dung dành riêng cho Phelan Amity.</span>
         </div>
-        <input id="adm-login-user" type="text" placeholder="Admin username..." class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
-        <input id="adm-login-pass" type="password" onkeyup="if(event.key==='Enter') submitAdminLogin()" placeholder="Admin password..." class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
-        <button onclick="submitAdminLogin()" class="w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-bold shadow">Truy cập Admin console</button>
+        <input id="adm-login-user" type="text" placeholder="Admin Username..." class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-violet-500" />
+        <input id="adm-login-pass" type="password" onkeyup="if(event.key==='Enter') submitAdminLogin()" placeholder="Admin Password..." class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-violet-500" />
+        <button onclick="submitAdminLogin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-violet-600 to-rose-600 hover:opacity-95 text-white text-sm font-bold shadow transition-all">Đăng nhập Admin Console</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL B: ANONYMOUS GUEST LEGAL VERIFICATION ==================== -->
-  <div id="anon-legal-modal" onclick="if(event.target === this) closeAnonLegalModal()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm fade-in-up">
-    <div class="w-full max-w-lg rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 p-6 sm:p-7 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+  <!-- ==================== MODAL B: ANONYMOUS LEGAL VERIFICATION ==================== -->
+  <div id="anon-legal-modal" onclick="if(event.target === this) closeAnonLegalModal()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm fade-in-up">
+    <div class="w-full max-w-md rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 p-6 sm:p-7 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-bold tracking-wider text-amber-600">Xác minh định danh tương tác ẩn danh</span>
-          <h3 class="font-serif text-xl sm:text-2xl font-bold">Khai báo thông tin cơ bản</h3>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-sky-600 dark:text-sky-400">Guest verification</span>
+          <h3 class="font-serif text-xl font-bold">Xác thực tương tác nhanh</h3>
         </div>
         <button onclick="closeAnonLegalModal()" class="w-9 h-9 rounded-xl bg-stone-100 dark:bg-neutral-800 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-
-      <p class="text-xs text-stone-500 dark:text-stone-400">
-        Bạn chưa đăng nhập tài khoản nhưng vẫn có thể thả biểu cảm và bình luận dưới dạng ẩn danh sau khi khai báo đầy đủ thông tin bên dưới (hoặc <button onclick="closeAnonLegalModal(); openAuthModal('guest');" class="text-rose-600 font-bold underline">Đăng nhập / Đăng ký tài khoản</button>).
+      <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+        Để đảm bảo văn minh và trách nhiệm pháp lý khi chưa đăng ký tài khoản, vui lòng khai báo thông tin định danh một lần trong phiên truy cập này.
       </p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <input id="anon-fullname" type="text" placeholder="Họ và tên *" class="px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
-        <input id="anon-nickname" type="text" placeholder="Nickname hiển thị *" class="px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
-        <div>
-          <label class="text-[10px] font-semibold text-stone-400 pl-1">Ngày sinh *</label>
-          <input id="anon-dob" type="date" class="w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
+      <div class="space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="anon-fullname" type="text" placeholder="Họ và tên thật *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
+          <input id="anon-nickname" type="text" placeholder="Tên hiển thị (Nickname) *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
         </div>
-        <div>
-          <label class="text-[10px] font-semibold text-stone-400 pl-1">Số điện thoại *</label>
-          <input id="anon-phone" type="tel" placeholder="Số điện thoại *" class="w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="anon-dob" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
+          <input id="anon-phone" type="tel" placeholder="Số điện thoại *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
         </div>
-        <input id="anon-email" type="email" placeholder="Địa chỉ Email *" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
+        <input id="anon-email" type="email" placeholder="Địa chỉ Email *" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
       </div>
-
-      <div class="p-3.5 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 space-y-2 text-[11px] leading-relaxed text-stone-700 dark:text-stone-300">
-        <p class="font-semibold text-amber-800 dark:text-amber-300">
-          <i class="fa-solid fa-scale-balanced mr-1"></i> Lưu ý tuân thủ pháp luật: Việc điền đúng và đầy đủ các thông tin trên nhằm tuân thủ quy định pháp luật về An ninh mạng cũng như trách nhiệm pháp lý tại Việt Nam.
-        </p>
-        <p>
-          “Nhằm bảo vệ thông tin về người dùng đăng tải trên mạng xã hội, Admin sẽ có quyền thu thập thông tin cá nhân riêng nhưng bảo mật nó khỏi nơi riêng tư và không sử dụng nó để khai thác trái phép theo quy định pháp luật. Trong quá trình sử dụng và điền thông tin này, nếu phát hiện mọi thông tin của mình bị rò rĩ hãy liên lạc gấp với Admin để được xử lý kịp thời. Nếu tình hình càng ngày diễn biến tệ hơn, chúng mình có thể sẽ liên hệ với cơ quan chức năng và phối hợp để làm rõ và điều tra nhanh nhất.”
-        </p>
-      </div>
-
-      <label class="flex items-start gap-2.5 cursor-pointer select-none p-2 rounded-xl hover:bg-stone-50 dark:hover:bg-neutral-800/60">
-        <input id="anon-legal-checkbox" type="checkbox" class="mt-0.5 w-4 h-4 accent-rose-600 rounded" />
-        <span class="text-xs font-semibold text-stone-700 dark:text-stone-200">
-          Tôi xác nhận đã điền đúng, đầy đủ thông tin cá nhân và đã đọc, hiểu rõ các quy định bảo mật &amp; pháp lý nêu trên.
-        </span>
+      <label class="flex items-start gap-2.5 text-xs text-stone-600 dark:text-stone-300 cursor-pointer pt-1">
+        <input id="anon-legal-checkbox" type="checkbox" class="mt-0.5 rounded accent-rose-600" />
+        <span>Tôi cam kết thông tin khai báo là chính xác và chịu trách nhiệm về nội dung tương tác theo quy định pháp luật.</span>
       </label>
-
-      <button onclick="confirmAnonLegalVerification()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold shadow">
-        Xác nhận &amp; tiếp tục tương tác
-      </button>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeAnonLegalModal()" class="px-4 py-2.5 rounded-xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold">Hủy</button>
+        <button onclick="confirmAnonLegalVerification()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow">Xác nhận &amp; Tiếp tục</button>
+      </div>
     </div>
   </div>
 
   <!-- ==================== MODAL C: REGISTERED GUEST PROFILE EDITOR ==================== -->
   <div id="guest-profile-modal" onclick="if(event.target === this) closeGuestProfileModal()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm fade-in-up">
-    <div class="w-full max-w-md rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 p-6 sm:p-7 shadow-2xl space-y-4">
+    <div class="w-full max-w-md rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 p-6 sm:p-7 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-serif text-2xl font-bold">Hồ sơ tài khoản Guest</h3>
+        <div>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-emerald-600 dark:text-emerald-400">Guest profile</span>
+          <h3 class="font-serif text-xl font-bold">Hồ sơ tài khoản của bạn</h3>
+        </div>
         <button onclick="closeGuestProfileModal()" class="w-9 h-9 rounded-xl bg-stone-100 dark:bg-neutral-800 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
@@ -1079,11 +1104,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="text-[11px] font-bold text-stone-400">Họ và tên</label>
-            <input id="gp-fullname" type="text" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
+            <input id="gp-fullname" type="text" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm font-semibold" />
           </div>
           <div>
             <label class="text-[11px] font-bold text-stone-400">Nickname</label>
-            <input id="gp-nickname" type="text" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
+            <input id="gp-nickname" type="text" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm font-semibold" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1104,15 +1129,15 @@
           <label class="text-[11px] font-bold text-stone-400">Giới thiệu ngắn (Bio)</label>
           <input id="gp-bio" type="text" placeholder="Một dòng giới thiệu về bạn..." class="mt-1 w-full px-4 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
         </div>
+      </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-100 dark:border-neutral-800">
-          <button onclick="deleteOwnGuestAccount()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 text-xs font-bold">
-            Xóa tài khoản
-          </button>
-          <div class="flex items-center gap-2">
-            <button onclick="logoutUser(); closeGuestProfileModal();" class="px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold">Đăng xuất</button>
-            <button onclick="saveGuestProfileUpdates()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow">Lưu thay đổi</button>
-          </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-100 dark:border-neutral-800">
+        <button onclick="deleteOwnGuestAccount()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 text-xs font-bold">
+          Xóa tài khoản
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="logoutUser(); closeGuestProfileModal();" class="px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold">Đăng xuất</button>
+          <button onclick="saveGuestProfileUpdates()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow">Lưu thay đổi</button>
         </div>
       </div>
     </div>
@@ -1170,37 +1195,39 @@
   <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
   <div id="toast-container" class="fixed bottom-20 lg:bottom-6 right-4 z-[90] flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC (SUPABASE REALTIME) ==================== -->
   <script type="module">
-    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-    const MANUAL_CLOUD_CONFIG = {
-      apiKey: "AIzaSyDY9EIJK-YpwIgYlKAiUPjvWiIRU76DTwM",
-      authDomain: "phelanspace-bc72f.firebaseapp.com",
-      projectId: "phelanspace-bc72f",
-      storageBucket: "phelanspace-bc72f.firebasestorage.app",
-      messagingSenderId: "633325280736",
-      appId: "1:633325280736:web:db963cd97ea58c5a57df85",
-      measurementId: "G-Q143SGD0T7"
+    // Gắn trực tiếp Supabase Project URL & Publishable Key của bạn để mọi khách truy cập tự động đồng bộ
+    const SUPABASE_DEFAULT_CONFIG = {
+      url: "https://qkqangmvvipnegrevcca.supabase.co",
+      anonKey: "sb_publishable_7nYXZED4vyddaij_FUXIuA_KG-H44Em"
     };
 
-    const CLOUD_CFG_STORAGE_KEY = 'simbu_saved_cloud_cfg_v1';
-    function resolveInitialCloudConfig() {
-      if (typeof __firebase_config !== 'undefined') return JSON.parse(__firebase_config);
-      if (MANUAL_CLOUD_CONFIG.apiKey) return MANUAL_CLOUD_CONFIG;
+    const SUPABASE_CFG_STORAGE_KEY = 'simbu_supabase_cfg_v1';
+    function resolveInitialSupabaseConfig() {
+      if (SUPABASE_DEFAULT_CONFIG.url && SUPABASE_DEFAULT_CONFIG.anonKey) {
+        return {
+          url: SUPABASE_DEFAULT_CONFIG.url.replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, ''),
+          anonKey: SUPABASE_DEFAULT_CONFIG.anonKey.trim()
+        };
+      }
       try {
-        const saved = JSON.parse(localStorage.getItem(CLOUD_CFG_STORAGE_KEY) || 'null');
-        if (saved && saved.apiKey && saved.projectId) return saved;
+        const saved = JSON.parse(localStorage.getItem(SUPABASE_CFG_STORAGE_KEY) || 'null');
+        if (saved && saved.url && saved.anonKey) {
+          return {
+            url: saved.url.replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, ''),
+            anonKey: saved.anonKey.trim()
+          };
+        }
       } catch (e) {}
       return null;
     }
 
-    let firebaseConfig = resolveInitialCloudConfig();
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'phelan-amity-simbu-space';
-    let auth = null, db = null, firebaseUser = null;
-    let cloudUnsubscribers = [];
+    let supabaseConfig = resolveInitialSupabaseConfig();
+    let supabase = null;
+    let supabaseChannel = null;
     let configSyncDebounceTimer = null;
     let lastLocalConfigWriteTs = 0;
     const instantChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('simbu_instant_sync_v1') : null;
@@ -1343,7 +1370,7 @@
 
     let splashTimer = null;
     let fullscreenSyncTimer = null;
-    let isInitialCloudSyncDone = !firebaseConfig;
+    let isInitialCloudSyncDone = !supabaseConfig;
 
     window.showFullscreenSyncOverlay = function() {
       const syncOverlay = document.getElementById('fullscreen-sync-overlay');
@@ -1461,7 +1488,7 @@
 
     let currentUser = null;
     let anonSessionGuest = null;
-    let pendingAnonAction = null; // { type: 'comment' | 'post_react' | 'reply' | 'cmt_react', postId, commentId?, emoji? }
+    let pendingAnonAction = null;
     let isDiaryUnlocked = false;
     let isAdminInConsoleMode = false;
     let activePortfolioTag = 'Tất cả';
@@ -1537,7 +1564,10 @@
         { id: 'al-1', label: '@phelanamity', url: 'https://instagram.com' }
       ],
       newsTags: ['Góc nhìn', 'Sáng tạo', 'Đời sống', 'Nhật ký'],
-      portfolioTags: ['Nhiếp ảnh', 'Thiết kế đồ họa', 'Ứng dụng Web']
+      portfolioTags: ['Nhiếp ảnh', 'Thiết kế đồ họa', 'Ứng dụng Web'],
+      emailJsServiceId: '',
+      emailJsTemplateId: '',
+      emailJsPublicKey: ''
     };
 
     const SEED_NEWS = [
@@ -1628,17 +1658,48 @@
       }
     }
 
+    // -------------------- SUPABASE UPSERT / DELETE HELPERS --------------------
+    async function supabaseUpsertRecord(collectionName, recordId, payload) {
+      if (!supabase) return;
+      try {
+        const { error } = await supabase
+          .from('simbu_store')
+          .upsert(
+            {
+              id: `${collectionName}:${recordId}`,
+              collection: collectionName,
+              item_id: String(recordId),
+              data: payload,
+              updated_at: new Date().toISOString()
+            },
+            { onConflict: 'id' }
+          );
+        if (error) console.warn(`Supabase upsert [${collectionName}] err:`, error.message);
+      } catch (err) {
+        console.warn('Supabase upsert exception:', err);
+      }
+    }
+
+    async function supabaseDeleteRecord(collectionName, recordId) {
+      if (!supabase) return;
+      try {
+        const { error } = await supabase
+          .from('simbu_store')
+          .delete()
+          .eq('id', `${collectionName}:${recordId}`);
+        if (error) console.warn(`Supabase delete [${collectionName}] err:`, error.message);
+      } catch (err) {
+        console.warn('Supabase delete exception:', err);
+      }
+    }
+
     async function flushSiteConfigToCloudNow() {
       const ind = document.getElementById('live-sync-indicator');
-      if (db && firebaseUser) {
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_config', 'main'), siteConfig);
-          if (ind) {
-            ind.textContent = '● Đã đồng bộ Realtime (0ms)';
-            ind.className = 'px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold';
-          }
-        } catch (e) {
-          console.warn('Auto sync config failed:', e);
+      if (supabase) {
+        await supabaseUpsertRecord('simbu_config', 'main', siteConfig);
+        if (ind) {
+          ind.textContent = '● Đã đồng bộ Supabase Realtime';
+          ind.className = 'px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold';
         }
       }
     }
@@ -1648,7 +1709,7 @@
       persistLocalState();
       const ind = document.getElementById('live-sync-indicator');
       if (ind) {
-        ind.textContent = '⚡ Đang đồng bộ tức thì...';
+        ind.textContent = '⚡ Đang đồng bộ Supabase...';
         ind.className = 'px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 text-[11px] font-bold';
       }
       if (configSyncDebounceTimer) clearTimeout(configSyncDebounceTimer);
@@ -1887,8 +1948,8 @@
       document.querySelectorAll('.m-nav-btn').forEach(btn => {
         const active = btn.dataset.nav === pageKey;
         btn.className = active
-          ? 'm-nav-btn flex-1 min-h-[50px] flex flex-col items-center justify-center gap-0.5 px-1 py-1.5 rounded-2xl text-[10px] sm:text-xs font-extrabold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 transition-all'
-          : 'm-nav-btn flex-1 min-h-[50px] flex flex-col items-center justify-center gap-0.5 px-1 py-1.5 rounded-2xl text-[10px] sm:text-xs font-bold text-stone-500 dark:text-stone-400 transition-all';
+          ? 'm-nav-btn flex-1 min-w-0 min-h-[50px] flex flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 rounded-2xl text-[9.5px] sm:text-xs font-extrabold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 transition-all'
+          : 'm-nav-btn flex-1 min-w-0 min-h-[50px] flex flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 rounded-2xl text-[9.5px] sm:text-xs font-bold text-stone-500 dark:text-stone-400 transition-all';
       });
 
       if (pageKey === 'news') {
@@ -2005,13 +2066,150 @@
 
     window.switchGuestAuthMode = function(mode) {
       const isLogin = mode === 'login';
+      const isReg = mode === 'register';
+      const isForgot = mode === 'forgot';
       document.getElementById('guest-login-form')?.classList.toggle('hidden', !isLogin);
-      document.getElementById('guest-register-form')?.classList.toggle('hidden', isLogin);
+      document.getElementById('guest-register-form')?.classList.toggle('hidden', !isReg);
+      document.getElementById('guest-forgot-form')?.classList.toggle('hidden', !isForgot);
 
       const subLogin = document.getElementById('guest-sub-login');
       const subReg = document.getElementById('guest-sub-register');
-      if (subLogin) subLogin.className = isLogin ? 'text-rose-600 border-b-2 border-rose-600 pb-1' : 'text-stone-400 pb-1';
-      if (subReg) subReg.className = !isLogin ? 'text-emerald-600 border-b-2 border-emerald-600 pb-1' : 'text-stone-400 pb-1';
+      const subForgot = document.getElementById('guest-sub-forgot');
+      if (subLogin) subLogin.className = isLogin ? 'py-1.5 rounded-lg bg-white dark:bg-neutral-900 text-rose-600 shadow-sm transition-all' : 'py-1.5 rounded-lg text-stone-500 transition-all';
+      if (subReg) subReg.className = isReg ? 'py-1.5 rounded-lg bg-white dark:bg-neutral-900 text-emerald-600 shadow-sm transition-all' : 'py-1.5 rounded-lg text-stone-500 transition-all';
+      if (subForgot) subForgot.className = isForgot ? 'py-1.5 rounded-lg bg-white dark:bg-neutral-900 text-amber-600 shadow-sm transition-all' : 'py-1.5 rounded-lg text-stone-500 transition-all';
+      if (isForgot) resetForgotPasswordSteps();
+    };
+
+    let activeOtpSession = null;
+
+    window.resetForgotPasswordSteps = function() {
+      document.getElementById('forgot-step-email')?.classList.remove('hidden');
+      document.getElementById('forgot-step-verify')?.classList.add('hidden');
+      const otpInput = document.getElementById('g-forgot-otp');
+      const newPassInput = document.getElementById('g-forgot-newpass');
+      const confirmInput = document.getElementById('g-forgot-confirmpass');
+      if (otpInput) otpInput.value = '';
+      if (newPassInput) newPassInput.value = '';
+      if (confirmInput) confirmInput.value = '';
+    };
+
+    window.sendGuestPasswordResetOtp = async function() {
+      const email = document.getElementById('g-forgot-email')?.value.trim().toLowerCase();
+      if (!email) {
+        showToast('Vui lòng nhập địa chỉ Email đã đăng ký!', 'error');
+        return;
+      }
+      const account = registeredAccounts.find(a => (a.email || '').trim().toLowerCase() === email);
+      if (!account) {
+        showToast('Không tìm thấy tài khoản Guest nào gắn với Email này!', 'error');
+        return;
+      }
+
+      const otpCode = String(Math.floor(100000 + Math.random() * 900000));
+      activeOtpSession = {
+        accountId: account.id,
+        email: account.email,
+        code: otpCode,
+        expiresAt: Date.now() + 5 * 60 * 1000
+      };
+
+      const btn = document.getElementById('btn-send-otp');
+      if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang gửi OTP...</span>'; }
+
+      const svcId = (siteConfig.emailJsServiceId || '').trim();
+      const tplId = (siteConfig.emailJsTemplateId || '').trim();
+      const pubKey = (siteConfig.emailJsPublicKey || '').trim();
+      let sentViaEmailJs = false;
+
+      if (svcId && tplId && pubKey) {
+        try {
+          const resp = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              service_id: svcId,
+              template_id: tplId,
+              user_id: pubKey,
+              template_params: {
+                to_email: account.email,
+                to_name: account.nickname || account.fullName || account.username,
+                otp_code: otpCode,
+                app_name: 'Phelan Amity • Personal space'
+              }
+            })
+          });
+          if (resp.ok) sentViaEmailJs = true;
+        } catch (err) {
+          console.warn('EmailJS send error:', err);
+        }
+      }
+
+      if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-regular fa-paper-plane"></i><span>Gửi mã OTP về Email</span>'; }
+
+      await pushNotificationEvent({
+        audience: 'admin_only',
+        type: 'otp_request',
+        actor: `${account.fullName} (@${account.username})`,
+        detail: `Yêu cầu mã OTP khôi phục mật khẩu qua ${account.email} • Mã OTP: ${otpCode}`
+      });
+
+      document.getElementById('forgot-target-email-label').textContent = account.email;
+      document.getElementById('forgot-step-email')?.classList.add('hidden');
+      document.getElementById('forgot-step-verify')?.classList.remove('hidden');
+
+      if (sentViaEmailJs) {
+        showToast(`Đã gửi mã OTP 6 số tới ${account.email}! Hãy kiểm tra cả mục Spam.`, 'success');
+      } else {
+        showToast('Chưa cấu hình EmailJS: Mã OTP đã được gửi cho Admin để cấp cho bạn!', 'info');
+      }
+    };
+
+    window.confirmGuestPasswordReset = async function() {
+      if (!activeOtpSession) {
+        showToast('Phiên OTP không tồn tại, vui lòng yêu cầu gửi lại mã!', 'error');
+        return;
+      }
+      if (Date.now() > activeOtpSession.expiresAt) {
+        activeOtpSession = null;
+        showToast('Mã OTP đã hết hạn (quá 5 phút), vui lòng gửi lại mã mới!', 'error');
+        return;
+      }
+      const enteredOtp = document.getElementById('g-forgot-otp')?.value.trim();
+      const newPass = document.getElementById('g-forgot-newpass')?.value;
+      const confirmPass = document.getElementById('g-forgot-confirmpass')?.value;
+
+      if (!enteredOtp || enteredOtp !== activeOtpSession.code) {
+        showToast('Mã OTP không chính xác!', 'error');
+        return;
+      }
+      if (!newPass || newPass.length < 4) {
+        showToast('Mật khẩu mới cần có ít nhất 4 ký tự!', 'error');
+        return;
+      }
+      if (newPass !== confirmPass) {
+        showToast('Mật khẩu xác nhận chưa trùng khớp!', 'error');
+        return;
+      }
+
+      const idx = registeredAccounts.findIndex(a => a.id === activeOtpSession.accountId);
+      if (idx === -1) {
+        showToast('Không tìm thấy tài khoản cần cập nhật!', 'error');
+        return;
+      }
+
+      registeredAccounts[idx].password = newPass;
+      const updatedAcc = registeredAccounts[idx];
+      activeOtpSession = null;
+      persistLocalState();
+
+      await supabaseUpsertRecord('simbu_accounts', updatedAcc.id, updatedAcc);
+
+      renderConsoleGuestAccounts();
+      switchGuestAuthMode('login');
+      const loginInput = document.getElementById('g-login-username');
+      if (loginInput) loginInput.value = updatedAcc.username;
+      showToast('Đổi mật khẩu thành công! Bạn có thể đăng nhập ngay bây giờ.', 'success');
     };
 
     window.submitGuestRegister = async function() {
@@ -2056,9 +2254,7 @@
         detail: `Đăng ký tài khoản Guest mới • Nickname: ${nickname} • Email: ${email}`
       });
 
-      if (db && firebaseUser) {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_accounts', newAcc.id), newAcc);
-      }
+      await supabaseUpsertRecord('simbu_accounts', newAcc.id, newAcc);
 
       closeAuthModal();
       updateAuthUI();
@@ -2070,15 +2266,18 @@
     };
 
     window.submitGuestLogin = function() {
-      const username = document.getElementById('g-login-username')?.value.trim();
+      const loginId = document.getElementById('g-login-username')?.value.trim().toLowerCase();
       const password = document.getElementById('g-login-pass')?.value;
-      if (!username || !password) {
-        showToast('Vui lòng nhập đầy đủ Username và Password!', 'error');
+      if (!loginId || !password) {
+        showToast('Vui lòng nhập đầy đủ Username/Email và Password!', 'error');
         return;
       }
-      const found = registeredAccounts.find(a => a.username.toLowerCase() === username.toLowerCase() && a.password === password);
+      const found = registeredAccounts.find(a =>
+        ((a.username || '').toLowerCase() === loginId || (a.email || '').toLowerCase() === loginId) &&
+        a.password === password
+      );
       if (!found) {
-        showToast('Sai Username hoặc Password!', 'error');
+        showToast('Sai thông tin đăng nhập hoặc mật khẩu!', 'error');
         return;
       }
       currentUser = { ...found, role: 'guest' };
@@ -2142,7 +2341,7 @@
 
       if (adminShortcut) {
         adminShortcut.classList.toggle('hidden', !isAdmin);
-        if (isAdmin) adminShortcut.classList.add('inline-flex');
+        if (isAdmin) adminShortcut.classList.add('lg:inline-flex');
       }
       if (mobileAdminTab) {
         mobileAdminTab.classList.toggle('hidden', !isAdmin);
@@ -2153,12 +2352,12 @@
       }
 
       if (isAdmin) {
-        const html = `<button onclick="logoutUser()" class="px-3.5 py-2 rounded-full bg-rose-600 text-white text-xs font-bold hover:opacity-90 flex items-center gap-1.5"><i class="fa-solid fa-shield-halved"></i><span>Admin</span></button>`;
+        const html = `<button onclick="logoutUser()" class="h-9 sm:h-10 px-3 sm:px-3.5 rounded-2xl lg:rounded-full bg-rose-600 text-white text-xs font-bold hover:opacity-90 flex items-center gap-1.5"><i class="fa-solid fa-shield-halved"></i><span>Admin</span></button>`;
         if (desktopSlot) desktopSlot.innerHTML = html;
         if (mobileSlot) mobileSlot.innerHTML = html;
       } else if (isGuest) {
         const label = escapeHtml(currentUser.username || currentUser.nickname);
-        const html = `<button onclick="openGuestProfileModal()" class="px-3.5 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold hover:opacity-90 flex items-center gap-1.5"><i class="fa-regular fa-circle-user"></i><span>${label}</span></button>`;
+        const html = `<button onclick="openGuestProfileModal()" class="h-9 sm:h-10 px-3 sm:px-3.5 rounded-2xl lg:rounded-full bg-emerald-600 text-white text-xs font-bold hover:opacity-90 flex items-center gap-1.5"><i class="fa-regular fa-circle-user"></i><span class="max-w-[76px] truncate">${label}</span></button>`;
         if (desktopSlot) desktopSlot.innerHTML = html;
         if (mobileSlot) mobileSlot.innerHTML = html;
       } else {
@@ -2213,9 +2412,7 @@
         };
         currentUser = { ...registeredAccounts[idx], role: 'guest' };
         persistLocalState();
-        if (db && firebaseUser) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_accounts', currentUser.id), registeredAccounts[idx]);
-        }
+        await supabaseUpsertRecord('simbu_accounts', currentUser.id, registeredAccounts[idx]);
       }
       closeGuestProfileModal();
       updateAuthUI();
@@ -2228,9 +2425,7 @@
       const targetId = currentUser.id;
       registeredAccounts = registeredAccounts.filter(a => a.id !== targetId);
       persistLocalState();
-      if (db && firebaseUser) {
-        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_accounts', targetId));
-      }
+      await supabaseDeleteRecord('simbu_accounts', targetId);
       closeGuestProfileModal();
       logoutUser();
       renderConsoleGuestAccounts();
@@ -2319,6 +2514,9 @@
       setVal('edit-about-bio', siteConfig.aboutBio);
       setVal('edit-about-email', siteConfig.aboutEmail);
       setVal('edit-about-email-label', siteConfig.aboutEmailLabel);
+      setVal('edit-emailjs-service', siteConfig.emailJsServiceId);
+      setVal('edit-emailjs-template', siteConfig.emailJsTemplateId);
+      setVal('edit-emailjs-pubkey', siteConfig.emailJsPublicKey);
 
       renderConsoleAboutCardsList();
       renderConsoleAboutLinksList();
@@ -2330,8 +2528,15 @@
       siteConfig.homeTitle = document.getElementById('edit-home-title')?.value || '';
       siteConfig.homeSubtitle = document.getElementById('edit-home-subtitle')?.value || '';
       siteConfig.homeNote = document.getElementById('edit-home-note')?.value || '';
-      siteConfig.homeImage = document.getElementById('edit-home-image')?.value || '';
+      siteConfig.homeImage = document.getElementById('edit-home-image')?.value.trim() || '';
       applySiteConfigToUI();
+      scheduleAutoSyncSiteConfig();
+    };
+
+    window.liveSyncEmailJsConfig = function() {
+      siteConfig.emailJsServiceId = document.getElementById('edit-emailjs-service')?.value.trim() || '';
+      siteConfig.emailJsTemplateId = document.getElementById('edit-emailjs-template')?.value.trim() || '';
+      siteConfig.emailJsPublicKey = document.getElementById('edit-emailjs-pubkey')?.value.trim() || '';
       scheduleAutoSyncSiteConfig();
     };
 
@@ -2478,10 +2683,8 @@
 
     window.saveSiteConfigToCloud = async function(notifyUser = false) {
       persistLocalState();
-      if (db && firebaseUser) {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_config', 'main'), siteConfig);
-      }
-      if (notifyUser) showToast('Đã lưu và đồng bộ cấu hình trang tức thì!', 'success');
+      await supabaseUpsertRecord('simbu_config', 'main', siteConfig);
+      if (notifyUser) showToast('Đã lưu và đồng bộ lên Supabase tức thì!', 'success');
     };
 
     // -------------------- 8. MULTI-FILE ATTACHMENT & SEQUENCE PRIORITY --------------------
@@ -2649,9 +2852,7 @@
         detail: `Admin vừa đăng bài viết mới [${tag}]: "${title}"`
       });
 
-      if (db && firebaseUser) {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_news', post.id), post);
-      }
+      await supabaseUpsertRecord('simbu_news', post.id, post);
       showToast('Đã đăng bài viết lên Bảng tin!', 'success');
     };
 
@@ -2659,9 +2860,7 @@
       newsPosts = newsPosts.filter(p => p.id !== postId);
       markItemDeletedPermanently(postId);
       renderNews();
-      if (db && firebaseUser) {
-        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_news', postId));
-      }
+      await supabaseDeleteRecord('simbu_news', postId);
       showToast('Đã xóa bài viết!', 'info');
     };
 
@@ -2745,9 +2944,7 @@
 
       renderNews();
       persistLocalState();
-      if (db && firebaseUser) {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_news', post.id), post);
-      }
+      await supabaseUpsertRecord('simbu_news', post.id, post);
     };
 
     window.reactToComment = async function(postId, commentId, emoji) {
@@ -2780,9 +2977,7 @@
 
       renderNews();
       persistLocalState();
-      if (db && firebaseUser) {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_news', post.id), post);
-      }
+      await supabaseUpsertRecord('simbu_news', post.id, post);
     };
 
     window.submitReplyToComment = async function(postId, commentId) {
@@ -2834,9 +3029,7 @@
 
       renderNews();
       persistLocalState();
-      if (db && firebaseUser) {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_news', post.id), post);
-      }
+      await supabaseUpsertRecord('simbu_news', post.id, post);
       showToast('Đã gửi phản hồi bình luận!', 'success');
     };
 
@@ -2919,7 +3112,6 @@
                     <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 break-words">${escapeHtml(c.text)}</p>
                     ${c.adminReply ? `<div class="mt-1 pl-3 border-l-2 border-violet-500 text-xs text-violet-700 dark:text-violet-300"><span class="font-bold">Admin phản hồi:</span> ${escapeHtml(c.adminReply)}</div>` : ''}
 
-                    <!-- Per-comment Reaction & Reply Controls -->
                     <div class="flex flex-wrap items-center gap-2 pt-1 relative">
                       <button onclick="toggleCommentReactionPicker('${post.id}', '${c.id}')" class="px-2.5 py-1 rounded-full bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-700 text-[11px] font-bold text-stone-500 hover:text-amber-600 flex items-center gap-1">
                         <span>${myCmtReact || '😊'}</span>
@@ -2931,7 +3123,6 @@
                       </button>
                       ${cmtReactBadges}
 
-                      <!-- Floating Reaction Picker for Comment -->
                       <div id="cmt-react-picker-${post.id}-${c.id}" class="hidden absolute left-0 bottom-full mb-1.5 px-2 py-1.5 rounded-full bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 shadow-xl flex items-center gap-1 z-20">
                         ${REACTION_EMOJIS.map(em => `<button onclick="reactToComment('${post.id}', '${c.id}', '${em}')" class="w-8 h-8 rounded-full hover:bg-stone-100 dark:hover:bg-neutral-800 text-base flex items-center justify-center transition-transform hover:scale-125">${em}</button>`).join('')}
                       </div>
@@ -2939,7 +3130,6 @@
 
                     ${repliesHtml}
 
-                    <!-- Inline Reply Input -->
                     <div id="reply-box-${post.id}-${c.id}" class="hidden pt-1.5 flex items-center gap-2">
                       <input id="reply-input-${post.id}-${c.id}" type="text" onkeyup="if(event.key==='Enter') submitReplyToComment('${post.id}', '${c.id}')" placeholder="Trả lời ${escapeHtml(c.authorName)}..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs focus:outline-none focus:border-rose-500" />
                       <button onclick="submitReplyToComment('${post.id}', '${c.id}')" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shrink-0">Gửi</button>
@@ -2960,10 +3150,8 @@
                 <h2 class="font-serif text-xl sm:text-3xl font-bold leading-snug">${escapeHtml(post.title)}</h2>
                 <div class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed break-words">${post.content}</div>
 
-                <!-- Post Reaction Summary Pills -->
                 ${postReactBadgesHtml ? `<div class="flex flex-wrap items-center gap-1.5 pt-1">${postReactBadgesHtml}</div>` : ''}
 
-                <!-- Action Bar: Unified "Yêu thích" Emoji Picker, Comment, Share -->
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-100 dark:border-neutral-800">
                   <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <div class="relative">
@@ -3193,9 +3381,7 @@
 
       renderNews();
       persistLocalState();
-      if (db && firebaseUser) {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_news', post.id), post);
-      }
+      await supabaseUpsertRecord('simbu_news', post.id, post);
       showToast('Đã gửi bình luận!', 'success');
     };
 
@@ -3231,9 +3417,7 @@
       renderConsoleAnonLogs();
       renderAdminNotifications();
 
-      if (db && firebaseUser) {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_anon_logs', logItem.id), logItem);
-      }
+      await supabaseUpsertRecord('simbu_anon_logs', logItem.id, logItem);
 
       closeAnonLegalModal();
 
@@ -3338,9 +3522,7 @@
         detail: `Admin vừa thêm tác phẩm Portfolio mới [${tag}]: "${title}"`
       });
 
-      if (db && firebaseUser) {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_portfolio', item.id), item);
-      }
+      await supabaseUpsertRecord('simbu_portfolio', item.id, item);
       showToast('Đã đăng tác phẩm lên Portfolio!', 'success');
     };
 
@@ -3348,9 +3530,7 @@
       portfolioItems = portfolioItems.filter(p => p.id !== id);
       markItemDeletedPermanently(id);
       renderPortfolio();
-      if (db && firebaseUser) {
-        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_portfolio', id));
-      }
+      await supabaseDeleteRecord('simbu_portfolio', id);
       showToast('Đã xóa tác phẩm Portfolio!', 'info');
     };
 
@@ -3563,9 +3743,7 @@
       document.getElementById('new-diary-key-note').value = '';
       renderDiaryKeys();
       persistLocalState();
-      if (db && firebaseUser) {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_diary_keys', keyObj.id), keyObj);
-      }
+      await supabaseUpsertRecord('simbu_diary_keys', keyObj.id, keyObj);
       showToast('Đã tạo mã Key mới!', 'success');
     };
 
@@ -3573,9 +3751,7 @@
       diaryKeys = diaryKeys.filter(k => k.id !== id);
       renderDiaryKeys();
       persistLocalState();
-      if (db && firebaseUser) {
-        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_diary_keys', id));
-      }
+      await supabaseDeleteRecord('simbu_diary_keys', id);
     };
 
     function renderDiaryKeys() {
@@ -3630,9 +3806,7 @@
         detail: `Admin vừa thêm một trang Secret Diary mới (${mood})`
       });
 
-      if (db && firebaseUser) {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_diary', entry.id), entry);
-      }
+      await supabaseUpsertRecord('simbu_diary', entry.id, entry);
       showToast('Đã lưu trang Secret Diary!', 'success');
     };
 
@@ -3640,9 +3814,7 @@
       diaryEntries = diaryEntries.filter(d => d.id !== id);
       markItemDeletedPermanently(id);
       renderDiaryEntries();
-      if (db && firebaseUser) {
-        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_diary', id));
-      }
+      await supabaseDeleteRecord('simbu_diary', id);
     };
 
     window.moveDiaryEntryOrder = async function(id, delta) {
@@ -3654,10 +3826,8 @@
       diaryEntries.forEach((d, i) => d.orderIndex = i);
       renderDiaryEntries();
       persistLocalState();
-      if (db && firebaseUser) {
-        for (const d of diaryEntries) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_diary', d.id), d);
-        }
+      for (const d of diaryEntries) {
+        await supabaseUpsertRecord('simbu_diary', d.id, d);
       }
     };
 
@@ -3734,9 +3904,7 @@
         detail: `Admin vừa đăng sự kiện mới trên Trang chủ: "${title}"`
       });
 
-      if (db && firebaseUser) {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_events', ev.id), ev);
-      }
+      await supabaseUpsertRecord('simbu_events', ev.id, ev);
       showToast('Đã đăng sự kiện lên Trang chủ!', 'success');
     };
 
@@ -3744,9 +3912,7 @@
       customHomeEvents = customHomeEvents.filter(e => e.id !== id);
       markItemDeletedPermanently(id);
       renderCustomHomeEvents();
-      if (db && firebaseUser) {
-        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_events', id));
-      }
+      await supabaseDeleteRecord('simbu_events', id);
     };
 
     function renderCustomHomeEvents() {
@@ -3798,9 +3964,7 @@
       });
       renderConsoleGuestAccounts();
       persistLocalState();
-      if (db && firebaseUser) {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_accounts', acc.id), acc);
-      }
+      await supabaseUpsertRecord('simbu_accounts', acc.id, acc);
       showToast('Đã tạo tài khoản Guest mới!', 'success');
     };
 
@@ -3808,9 +3972,7 @@
       registeredAccounts = registeredAccounts.filter(a => a.id !== id);
       renderConsoleGuestAccounts();
       persistLocalState();
-      if (db && firebaseUser) {
-        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_accounts', id));
-      }
+      await supabaseDeleteRecord('simbu_accounts', id);
     };
 
     function renderConsoleGuestAccounts() {
@@ -3878,9 +4040,7 @@
       adminNotifications.unshift(item);
       renderAdminNotifications();
       persistLocalState();
-      if (db && firebaseUser) {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_notifications', item.id), item);
-      }
+      await supabaseUpsertRecord('simbu_notifications', item.id, item);
     }
 
     window.toggleNotifPopover = function() {
@@ -3892,9 +4052,7 @@
       if (currentUser?.role === 'admin') {
         adminNotifications = adminNotifications.filter(n => n.id !== notifId);
         persistLocalState();
-        if (db && firebaseUser) {
-          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_notifications', notifId));
-        }
+        await supabaseDeleteRecord('simbu_notifications', notifId);
       }
       renderAdminNotifications();
     };
@@ -3907,10 +4065,8 @@
         const toDeleteIds = visible.map(n => n.id);
         adminNotifications = adminNotifications.filter(n => !toDeleteIds.includes(n.id));
         persistLocalState();
-        if (db && firebaseUser) {
-          for (const id of toDeleteIds) {
-            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_notifications', id));
-          }
+        for (const id of toDeleteIds) {
+          await supabaseDeleteRecord('simbu_notifications', id);
         }
       }
       renderAdminNotifications();
@@ -3926,10 +4082,8 @@
       });
       renderAdminNotifications();
       persistLocalState();
-      if (db && firebaseUser) {
-        for (const n of visible) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_notifications', n.id), n);
-        }
+      for (const n of visible) {
+        await supabaseUpsertRecord('simbu_notifications', n.id, n);
       }
     };
 
@@ -3991,7 +4145,7 @@
       setTimeout(() => dot.remove(), 580);
     });
 
-    // -------------------- 14. FIREBASE CLOUD SYNC & BOOTSTRAP --------------------
+    // -------------------- 14. SUPABASE REALTIME SYNC & BOOTSTRAP --------------------
     function updateCloudStatusBadge(connected, labelText) {
       const badge = document.getElementById('cloud-sync-badge');
       const dot = document.getElementById('cloud-sync-dot');
@@ -4002,7 +4156,7 @@
         badge.className = 'p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/50 flex items-center justify-between gap-2 text-[11px]';
         dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0';
         label.className = 'font-bold text-emerald-700 dark:text-emerald-300 truncate';
-        label.textContent = labelText || 'Realtime Cloud: Đã đồng bộ';
+        label.textContent = labelText || 'Supabase: Realtime Active';
       } else {
         badge.className = 'p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 flex items-center justify-between gap-2 text-[11px]';
         dot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
@@ -4012,195 +4166,188 @@
     }
 
     window.applyPastedCloudConfig = async function() {
-      const raw = document.getElementById('cloud-raw-config-input')?.value.trim();
-      if (!raw) {
-        showToast('Vui lòng dán đoạn mã cấu hình dự án vào ô!', 'error');
+      const url = document.getElementById('supabase-url-input')?.value.trim();
+      const anonKey = document.getElementById('supabase-anon-key-input')?.value.trim();
+      if (!url || !anonKey) {
+        showToast('Vui lòng nhập đầy đủ Supabase Project URL và Anon Public Key!', 'error');
         return;
       }
-      const extractField = (key) => {
-        const regex = new RegExp(`["']?${key}["']?\\s*:\\s*["']([^"']+)["']`);
-        const m = raw.match(regex);
-        return m ? m[1].trim() : '';
-      };
-      const parsed = {
-        apiKey: extractField('apiKey'),
-        authDomain: extractField('authDomain'),
-        projectId: extractField('projectId'),
-        storageBucket: extractField('storageBucket'),
-        messagingSenderId: extractField('messagingSenderId'),
-        appId: extractField('appId')
-      };
-
-      if (!parsed.apiKey || !parsed.projectId) {
-        showToast('Không tìm thấy apiKey hoặc projectId hợp lệ trong đoạn mã!', 'error');
+      if (!/^https:\/\/.+\.supabase\.co/i.test(url)) {
+        showToast('Project URL phải có dạng https://xxxxx.supabase.co', 'error');
         return;
       }
 
-      localStorage.setItem(CLOUD_CFG_STORAGE_KEY, JSON.stringify(parsed));
-      firebaseConfig = parsed;
-      await initFirebase(true);
+      const parsed = { url: url.replace(/\/+$/, ''), anonKey };
+      localStorage.setItem(SUPABASE_CFG_STORAGE_KEY, JSON.stringify(parsed));
+      supabaseConfig = parsed;
+      await initSupabase(true);
     };
 
-    window.clearSavedCloudConfig = function() {
-      localStorage.removeItem(CLOUD_CFG_STORAGE_KEY);
-      cloudUnsubscribers.forEach(unsub => { try { unsub(); } catch (e) {} });
-      cloudUnsubscribers = [];
-      db = null;
-      firebaseUser = null;
-      updateCloudStatusBadge(false, 'Đã ngắt kết nối Cloud');
-      showToast('Đã ngắt kết nối đám mây, chuyển về lưu cục bộ.', 'info');
+    window.clearSavedCloudConfig = async function() {
+      localStorage.removeItem(SUPABASE_CFG_STORAGE_KEY);
+      if (supabaseChannel && supabase) {
+        try { await supabase.removeChannel(supabaseChannel); } catch (e) {}
+      }
+      supabaseChannel = null;
+      supabase = null;
+      supabaseConfig = null;
+      updateCloudStatusBadge(false, 'Đã ngắt Supabase');
+      showToast('Đã ngắt kết nối Supabase, chuyển về lưu cục bộ.', 'info');
     };
 
     window.pushAllLocalDataToCloud = async function() {
-      if (!db || !firebaseUser) {
-        showToast('Chưa kết nối Cloud! Hãy dán mã cấu hình và kích hoạt trước.', 'error');
+      if (!supabase) {
+        showToast('Chưa kết nối Supabase! Hãy dán Project URL và Anon Key trước.', 'error');
         return;
       }
       try {
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_config', 'main'), siteConfig);
-        for (const p of newsPosts) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_news', p.id), p);
-        }
-        for (const item of portfolioItems) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_portfolio', item.id), item);
-        }
-        for (const d of diaryEntries) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_diary', d.id), d);
-        }
-        for (const k of diaryKeys) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_diary_keys', k.id), k);
-        }
-        for (const ev of customHomeEvents) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_events', ev.id), ev);
-        }
-        for (const acc of registeredAccounts) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_accounts', acc.id), acc);
-        }
-        showToast('Đã đồng bộ toàn bộ bài viết & cấu hình hiện tại lên Cloud!', 'success');
+        await supabaseUpsertRecord('simbu_config', 'main', siteConfig);
+        for (const p of newsPosts) await supabaseUpsertRecord('simbu_news', p.id, p);
+        for (const item of portfolioItems) await supabaseUpsertRecord('simbu_portfolio', item.id, item);
+        for (const d of diaryEntries) await supabaseUpsertRecord('simbu_diary', d.id, d);
+        for (const k of diaryKeys) await supabaseUpsertRecord('simbu_diary_keys', k.id, k);
+        for (const ev of customHomeEvents) await supabaseUpsertRecord('simbu_events', ev.id, ev);
+        for (const acc of registeredAccounts) await supabaseUpsertRecord('simbu_accounts', acc.id, acc);
+        showToast('Đã đồng bộ toàn bộ bài viết & cấu hình hiện tại lên Supabase!', 'success');
       } catch (err) {
         console.error(err);
-        showToast('Lỗi khi đẩy dữ liệu: Hãy kiểm tra Rules trong Firestore!', 'error');
+        showToast('Lỗi khi đẩy dữ liệu lên Supabase!', 'error');
       }
     };
 
-    async function initFirebase(isManualTrigger = false) {
-      if (!firebaseConfig) {
+    function applyRowsSnapshotFromSupabase(rows) {
+      const grouped = {
+        simbu_config: null,
+        simbu_news: [],
+        simbu_portfolio: [],
+        simbu_diary: [],
+        simbu_diary_keys: [],
+        simbu_events: [],
+        simbu_accounts: [],
+        simbu_anon_logs: [],
+        simbu_notifications: []
+      };
+
+      (rows || []).forEach(row => {
+        if (!row || !row.collection || !row.data) return;
+        if (row.collection === 'simbu_config' && row.item_id === 'main') {
+          grouped.simbu_config = row.data;
+        } else if (Array.isArray(grouped[row.collection])) {
+          grouped[row.collection].push(row.data);
+        }
+      });
+
+      if (grouped.simbu_config && Date.now() - lastLocalConfigWriteTs > 600) {
+        siteConfig = { ...siteConfig, ...grouped.simbu_config };
+        applySiteConfigToUI();
+      }
+      if (grouped.simbu_news.length) {
+        newsPosts = grouped.simbu_news.filter(i => !deletedIdsSet.has(i.id));
+        renderNews();
+        focusSharedNewsPostFromUrl();
+      }
+      if (grouped.simbu_portfolio.length) {
+        portfolioItems = grouped.simbu_portfolio.filter(i => !deletedIdsSet.has(i.id));
+        renderPortfolio();
+      }
+      if (grouped.simbu_diary.length) {
+        diaryEntries = grouped.simbu_diary
+          .filter(i => !deletedIdsSet.has(i.id))
+          .sort((a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0));
+        renderDiaryEntries();
+      }
+      if (grouped.simbu_diary_keys.length) {
+        diaryKeys = grouped.simbu_diary_keys;
+        renderDiaryKeys();
+      }
+      if (grouped.simbu_events.length) {
+        customHomeEvents = grouped.simbu_events.filter(i => !deletedIdsSet.has(i.id));
+        renderCustomHomeEvents();
+      }
+      if (grouped.simbu_accounts.length) {
+        registeredAccounts = grouped.simbu_accounts;
+        renderConsoleGuestAccounts();
+      }
+      if (grouped.simbu_anon_logs.length) {
+        anonCommentLogs = grouped.simbu_anon_logs;
+        renderConsoleAnonLogs();
+      }
+      if (grouped.simbu_notifications.length) {
+        adminNotifications = grouped.simbu_notifications.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderAdminNotifications();
+      }
+
+      persistLocalState();
+    }
+
+    async function fetchAllFromSupabase() {
+      if (!supabase) return;
+      const { data, error } = await supabase
+        .from('simbu_store')
+        .select('id, collection, item_id, data');
+
+      isInitialCloudSyncDone = true;
+
+      if (error) {
+        console.warn('Supabase fetch error:', error.message);
+        updateCloudStatusBadge(false, 'Chưa tạo bảng simbu_store');
+        return false;
+      }
+
+      if (Array.isArray(data) && data.length > 0) {
+        applyRowsSnapshotFromSupabase(data);
+      }
+      return true;
+    }
+
+    async function initSupabase(isManualTrigger = false) {
+      if (!supabaseConfig || !supabaseConfig.url || !supabaseConfig.anonKey) {
         isInitialCloudSyncDone = true;
-        updateCloudStatusBadge(false, 'Chế độ lưu cục bộ');
+        updateCloudStatusBadge(false, 'Chưa gắn Supabase');
         return;
       }
-      const rawBox = document.getElementById('cloud-raw-config-input');
-      if (rawBox && !rawBox.value) {
-        rawBox.value = JSON.stringify(firebaseConfig, null, 2);
-      }
+
+      const urlInput = document.getElementById('supabase-url-input');
+      const keyInput = document.getElementById('supabase-anon-key-input');
+      if (urlInput && !urlInput.value) urlInput.value = supabaseConfig.url;
+      if (keyInput && !keyInput.value) keyInput.value = supabaseConfig.anonKey;
 
       try {
-        cloudUnsubscribers.forEach(unsub => { try { unsub(); } catch (e) {} });
-        cloudUnsubscribers = [];
-
-        const appName = `simbu-cloud-${firebaseConfig.projectId}`;
-        const existingApp = getApps().find(a => a.name === appName);
-        const app = existingApp || initializeApp(firebaseConfig, appName);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
+        if (supabaseChannel && supabase) {
+          try { await supabase.removeChannel(supabaseChannel); } catch (e) {}
         }
 
-        onAuthStateChanged(auth, async (user) => {
-          firebaseUser = user;
-          if (!user) return;
+        supabase = createClient(supabaseConfig.url, supabaseConfig.anonKey);
+        const ok = await fetchAllFromSupabase();
 
-          updateCloudStatusBadge(true, `Realtime: ${firebaseConfig.projectId}`);
+        if (!ok) {
           if (isManualTrigger) {
-            showToast('Kết nối cơ sở dữ liệu thời gian thực thành công!', 'success');
+            showToast('Kết nối được Supabase nhưng chưa có bảng simbu_store! Hãy chạy lệnh SQL ở hướng dẫn.', 'error');
           }
+          return;
+        }
 
-          const addSub = (unsub) => cloudUnsubscribers.push(unsub);
+        const refName = supabaseConfig.url.replace(/^https?:\/\//, '').split('.')[0] || 'Supabase';
+        updateCloudStatusBadge(true, `Supabase: ${refName}`);
+        if (isManualTrigger) {
+          showToast('Kết nối Supabase Realtime thành công!', 'success');
+        }
 
-          addSub(onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'simbu_config', 'main'), (snap) => {
-            isInitialCloudSyncDone = true;
-            if (snap.exists() && Date.now() - lastLocalConfigWriteTs > 600) {
-              siteConfig = { ...siteConfig, ...snap.data() };
-              applySiteConfigToUI();
-              persistLocalState();
+        supabaseChannel = supabase
+          .channel('simbu-realtime-all')
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'simbu_store' },
+            () => {
+              fetchAllFromSupabase();
             }
-          }, (err) => { isInitialCloudSyncDone = true; console.warn('Sync config err:', err); }));
-
-          addSub(onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'simbu_news'), (snap) => {
-            isInitialCloudSyncDone = true;
-            if (!snap.empty) {
-              newsPosts = snap.docs.map(d => d.data()).filter(i => !deletedIdsSet.has(i.id));
-              renderNews();
-              persistLocalState();
-              focusSharedNewsPostFromUrl();
-            }
-          }, (err) => console.warn('Sync news err:', err)));
-
-          addSub(onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'simbu_portfolio'), (snap) => {
-            if (!snap.empty) {
-              portfolioItems = snap.docs.map(d => d.data()).filter(i => !deletedIdsSet.has(i.id));
-              renderPortfolio();
-              persistLocalState();
-            }
-          }, (err) => console.warn('Sync port err:', err)));
-
-          addSub(onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'simbu_diary'), (snap) => {
-            if (!snap.empty) {
-              diaryEntries = snap.docs.map(d => d.data()).filter(i => !deletedIdsSet.has(i.id)).sort((a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0));
-              renderDiaryEntries();
-              persistLocalState();
-            }
-          }, (err) => console.warn('Sync diary err:', err)));
-
-          addSub(onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'simbu_diary_keys'), (snap) => {
-            if (!snap.empty) {
-              diaryKeys = snap.docs.map(d => d.data());
-              renderDiaryKeys();
-              persistLocalState();
-            }
-          }, (err) => console.warn('Sync keys err:', err)));
-
-          addSub(onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'simbu_events'), (snap) => {
-            if (!snap.empty) {
-              customHomeEvents = snap.docs.map(d => d.data()).filter(i => !deletedIdsSet.has(i.id));
-              renderCustomHomeEvents();
-              persistLocalState();
-            }
-          }, (err) => console.warn('Sync events err:', err)));
-
-          addSub(onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'simbu_accounts'), (snap) => {
-            if (!snap.empty) {
-              registeredAccounts = snap.docs.map(d => d.data());
-              renderConsoleGuestAccounts();
-              persistLocalState();
-            }
-          }, (err) => console.warn('Sync accounts err:', err)));
-
-          addSub(onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'simbu_anon_logs'), (snap) => {
-            if (!snap.empty) {
-              anonCommentLogs = snap.docs.map(d => d.data());
-              renderConsoleAnonLogs();
-              persistLocalState();
-            }
-          }, (err) => console.warn('Sync logs err:', err)));
-
-          addSub(onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'simbu_notifications'), (snap) => {
-            if (!snap.empty) {
-              adminNotifications = snap.docs.map(d => d.data());
-              renderAdminNotifications();
-              persistLocalState();
-            }
-          }, (err) => console.warn('Sync notif err:', err)));
-        });
+          )
+          .subscribe();
       } catch (e) {
         isInitialCloudSyncDone = true;
-        console.warn('Running in local persistence mode:', e);
-        updateCloudStatusBadge(false, 'Lỗi kết nối Cloud');
-        if (isManualTrigger) showToast('Không thể kết nối Cloud, vui lòng kiểm tra lại cấu hình!', 'error');
+        console.warn('Supabase init error:', e);
+        updateCloudStatusBadge(false, 'Lỗi kết nối Supabase');
+        if (isManualTrigger) showToast('Không thể kết nối Supabase, hãy kiểm tra lại URL & Anon Key!', 'error');
       }
     }
 
@@ -4233,7 +4380,7 @@
       navigateTo(initialRoute, true, true);
     }
     triggerSplashLoader('Đang mở không gian cá nhân...', true);
-    initFirebase();
+    initSupabase();
   </script>
 </body>
 </html>
