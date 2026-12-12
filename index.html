@@ -183,8 +183,8 @@
   <!-- ==================== 1. SPLASH / LOADING POPUP ==================== -->
   <div id="splash-overlay" class="hidden fixed inset-0 z-[100] bg-[#faf9f6] dark:bg-[#0c0c0e] flex items-center justify-center p-6 transition-opacity duration-300">
     <div class="w-full max-w-md rounded-3xl bg-white/95 dark:bg-neutral-900/95 border border-stone-200/80 dark:border-neutral-800 shadow-2xl p-8 text-center space-y-5 backdrop-blur-xl">
-      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-rose-500 to-amber-500 flex items-center justify-center text-white text-2xl font-serif font-bold shadow-lg float-slow">
-        P
+      <div class="w-28 h-24 mx-auto rounded-3xl bg-white dark:bg-neutral-800 border border-stone-200/80 dark:border-neutral-700 p-2.5 flex items-center justify-center shadow-lg float-slow overflow-hidden">
+        <img src="./P%20with%20logo%20and%20text%20(Transparent).png" onerror="this.onerror=null;this.src='https://i.ibb.co/gFHwK2P8/logo.png'" alt="Phelan Amity Logo" class="w-full h-full object-contain" />
       </div>
       <div class="space-y-1">
         <p class="text-[11px] font-bold tracking-[0.22em] uppercase text-rose-600 dark:text-rose-400">Phelan Amity</p>
@@ -202,11 +202,11 @@
   <!-- ==================== 1B. FULLSCREEN SYNCING OVERLAY ==================== -->
   <div id="fullscreen-sync-overlay" class="hidden fixed inset-0 z-[110] bg-[#faf9f6] dark:bg-[#0c0c0e] flex items-center justify-center p-6 transition-opacity duration-300">
     <div class="w-full max-w-sm text-center space-y-6">
-      <div class="relative w-16 h-16 mx-auto">
+      <div class="relative w-24 h-24 mx-auto">
         <div class="absolute inset-0 rounded-full border-4 border-stone-200 dark:border-neutral-800"></div>
         <div class="absolute inset-0 rounded-full border-4 border-t-rose-500 border-r-amber-500 border-b-transparent border-l-transparent animate-spin"></div>
-        <div class="absolute inset-2 rounded-full bg-white dark:bg-neutral-900 flex items-center justify-center font-serif font-bold text-lg text-rose-600 dark:text-rose-400 shadow-inner">
-          P
+        <div class="absolute inset-2 rounded-full bg-white dark:bg-neutral-900 p-2 flex items-center justify-center shadow-inner overflow-hidden">
+          <img src="./P%20with%20logo%20and%20text%20(Transparent).png" onerror="this.onerror=null;this.src='https://i.ibb.co/gFHwK2P8/logo.png'" alt="Phelan Amity Logo" class="w-full h-full object-contain" />
         </div>
       </div>
       <p class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-white tracking-tight">
@@ -217,20 +217,20 @@
 
   <!-- ==================== 2. HEADER & NAVIGATION ==================== -->
   <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/90 dark:bg-[#0c0c0e]/90 border-b border-stone-200/70 dark:border-neutral-800/80">
-    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-14 sm:h-16 lg:h-[4.5rem] flex items-center justify-between gap-3">
       <!-- Brand Identity -->
-      <button type="button" onclick="handleBrandLogoClick()" class="flex items-center gap-2.5 text-left group focus:outline-none min-w-0 shrink">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-rose-500 to-amber-500 text-white flex items-center justify-center font-serif font-bold text-lg sm:text-xl shadow-sm group-hover:scale-105 transition-transform shrink-0">
-          P
+      <button type="button" onclick="handleBrandLogoClick()" class="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none min-w-0 shrink">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-xl lg:rounded-2xl overflow-hidden flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0 border border-stone-200/80 dark:border-neutral-800">
+          <img id="header-theme-logo-img" src="./P%20(Red%20No%20Transparent).png" onerror="this.onerror=null;this.src='https://i.ibb.co/gFHwK2P8/logo.png'" alt="Phelan Amity Logo" class="w-full h-full object-cover" />
         </div>
         <div class="min-w-0">
-          <div class="font-serif font-bold text-base sm:text-lg leading-none tracking-tight text-stone-900 dark:text-white truncate">PHELAN AMITY</div>
-          <div class="text-[10px] font-medium tracking-wider uppercase text-stone-400 mt-0.5 truncate">Personal space</div>
+          <div class="font-serif font-bold text-base sm:text-lg lg:text-xl leading-none tracking-tight text-stone-900 dark:text-white truncate">PHELAN AMITY</div>
+          <div class="text-[10px] lg:text-[11px] font-medium tracking-wider uppercase text-stone-400 mt-0.5 truncate">Personal space</div>
         </div>
       </button>
 
       <!-- PC / Laptop Navigation Links (Strict Desktop Only >= 1024px) -->
-      <nav id="desktop-guest-nav" class="is-pc-visible items-center gap-1 bg-stone-100/85 dark:bg-neutral-900/90 p-1 rounded-full border border-stone-200/70 dark:border-neutral-800">
+      <nav id="desktop-guest-nav" class="is-pc-visible items-center gap-1.5 bg-stone-100/90 dark:bg-neutral-900/95 p-1.5 rounded-full border border-stone-200/80 dark:border-neutral-800 shadow-sm">
         <button data-nav="view-home" onclick="navigateTo('view-home')" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition-all">Trang chủ</button>
         <button data-nav="view-news" onclick="navigateTo('view-news')" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition-all">News</button>
         <button data-nav="view-portfolio" onclick="navigateTo('view-portfolio')" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition-all">Portfolio</button>
@@ -239,7 +239,7 @@
           <i id="nav-diary-lock-icon" class="fa-solid fa-lock text-[10px] text-amber-500"></i>
         </button>
         <button data-nav="view-about" onclick="navigateTo('view-about')" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition-all">About Me</button>
-        <button id="nav-admin-console-shortcut" onclick="enterAdminConsole()" class="hidden px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-violet-600 to-rose-600 text-white shadow-sm hover:opacity-90 transition-all items-center gap-1">
+        <button id="nav-admin-console-shortcut" onclick="enterAdminConsole()" class="hidden px-4 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-violet-600 to-rose-600 text-white shadow-sm hover:opacity-90 transition-all items-center gap-1.5">
           <i class="fa-solid fa-sliders text-[10px]"></i>
           <span>Admin Console</span>
         </button>
@@ -290,11 +290,11 @@
   </header>
 
   <!-- ==================== 3. MAIN CONTENT VIEWS ==================== -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-12">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-12">
 
     <!-- ==================== VIEW 1: TRANG CHỦ ==================== -->
-    <section id="view-home" class="page-view space-y-8 sm:space-y-12 fade-in-up">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+    <section id="view-home" class="page-view space-y-8 sm:space-y-12 lg:space-y-14 fade-in-up">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-stretch">
         <!-- Upcoming Festival & Event Countdown -->
         <div id="vn-holiday-card" class="lg:col-span-6 rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 text-white shadow-lg flex flex-col justify-between gap-3">
           <div class="flex items-start gap-3">
@@ -346,29 +346,38 @@
       </div>
 
       <!-- Hero Section -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
         <!-- Hero Image Card -->
         <div class="lg:col-span-5 order-1 lg:order-2">
           <div class="relative rounded-[2.25rem] p-3 sm:p-4 bg-gradient-to-br from-rose-500/15 via-amber-500/10 to-transparent border border-stone-200/80 dark:border-neutral-800 shadow-xl">
-            <div class="aspect-[4/4.6] rounded-[1.75rem] overflow-hidden bg-stone-200 dark:bg-neutral-800 relative">
+            <div class="aspect-[4/4.5] rounded-[1.75rem] overflow-hidden bg-stone-200 dark:bg-neutral-800 relative">
               <img
                 id="home-hero-img"
                 src="https://i.ibb.co/v46jH99F/236262-1228287496853602-8877770521265001164-n.jpg"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x680/1c1917/ffffff?text=Phelan+Amity'"
                 alt="Phelan Amity Portrait"
                 class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
               />
+            </div>
+            <!-- Floating Brand Badge on Hero -->
+            <div class="absolute -bottom-3 -left-3 sm:bottom-4 sm:-left-5 px-3.5 py-2 rounded-2xl bg-white/95 dark:bg-neutral-900/95 border border-stone-200/80 dark:border-neutral-800 shadow-lg backdrop-blur-md flex items-center gap-2.5">
+              <img src="./P%20with%20logo%20and%20text%20(Transparent).png" onerror="this.onerror=null;this.src='https://i.ibb.co/gFHwK2P8/logo.png'" alt="Logo" class="h-8 w-auto max-w-[90px] object-contain" />
+              <div class="text-left border-l border-stone-200 dark:border-neutral-700 pl-2.5">
+                <div class="font-serif font-bold text-xs sm:text-sm text-stone-900 dark:text-white leading-tight">Phelan Amity</div>
+                <div class="text-[10px] text-rose-600 dark:text-rose-400 font-semibold">Personal Space</div>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Hero Typography -->
         <div class="lg:col-span-7 space-y-5 sm:space-y-6 order-2 lg:order-1">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 dark:bg-rose-950/50 border border-rose-200/70 dark:border-rose-800/50 text-rose-600 dark:text-rose-400 text-xs font-bold">
-            <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-            <span>Không gian sáng tạo &amp; lưu giữ kỷ niệm</span>
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-rose-50 dark:bg-rose-950/50 border border-rose-200/70 dark:border-rose-800/50 text-rose-600 dark:text-rose-400 text-xs font-bold">
+            <img src="./P%20with%20logo%20and%20text%20(Transparent).png" onerror="this.onerror=null;this.src='https://i.ibb.co/gFHwK2P8/logo.png'" alt="Logo" class="h-4 w-auto object-contain" />
+            <span>Phelan Amity • Không gian sáng tạo &amp; lưu giữ kỷ niệm</span>
           </div>
 
-          <h1 id="home-hero-title" class="font-serif text-4xl sm:text-6xl font-bold leading-[1.08] tracking-tight text-stone-900 dark:text-white">
+          <h1 id="home-hero-title" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-stone-900 dark:text-white">
             Phelan Amity <br class="hidden sm:inline" />
             <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-amber-500">Personal Space</span>
           </h1>
@@ -702,6 +711,53 @@
               </div>
               <div id="event-attachments-preview" class="flex flex-wrap gap-2"></div>
               <div id="console-custom-events-list" class="space-y-2.5 pt-2"></div>
+            </div>
+
+            <!-- Admin Security, Password Change & Recovery Key Management -->
+            <div class="rounded-[2rem] bg-gradient-to-br from-violet-50/90 via-white to-rose-50/70 dark:from-violet-950/25 dark:via-neutral-900 dark:to-rose-950/20 border border-violet-200/80 dark:border-violet-800/50 p-5 sm:p-6 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 text-[10px] font-extrabold">Bảo mật tài khoản quản trị</span>
+                  <h3 class="font-serif text-xl sm:text-2xl font-bold mt-1">Mật khẩu Admin &amp; Mã khôi phục (Recovery Key)</h3>
+                  <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Hãy lưu lại <b>Recovery Key</b> bên dưới ở nơi an toàn. Nếu quên mật khẩu Admin, bạn bắt buộc phải dùng mã này để khôi phục. Mỗi lần đổi mật khẩu mới, mã cũ sẽ bị hủy và cấp lại mã mới.</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white dark:bg-neutral-900 border border-violet-200/70 dark:border-violet-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold text-stone-400 uppercase tracking-wider">Recovery Key hiện tại của Admin</div>
+                  <div id="admin-console-recovery-key-display" class="font-mono text-sm sm:text-base font-extrabold text-violet-600 dark:text-violet-400 break-all mt-0.5">---</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="copyCurrentAdminRecoveryKey()" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow">
+                    <i class="fa-regular fa-copy mr-1"></i> Sao chép mã
+                  </button>
+                  <button type="button" onclick="regenerateAdminRecoveryKeyManually()" class="px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold hover:opacity-85">
+                    Cấp mã mới
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="text-[11px] font-bold text-stone-500">Tên đăng nhập Admin</label>
+                  <input id="edit-admin-username" type="text" placeholder="phelanamity" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-stone-500">Mật khẩu mới (để trống nếu giữ nguyên)</label>
+                  <input id="edit-admin-new-pass" type="password" placeholder="Nhập mật khẩu Admin mới..." class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-stone-500">Xác nhận mật khẩu mới</label>
+                  <input id="edit-admin-confirm-pass" type="password" placeholder="Nhập lại mật khẩu mới..." class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
+                </div>
+              </div>
+
+              <div class="flex justify-end">
+                <button type="button" onclick="saveAdminCredentialsExplicit()" class="px-5 py-2.5 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold shadow">
+                  <i class="fa-solid fa-key mr-1"></i> Lưu thay đổi mật khẩu &amp; Cấp Recovery Key mới
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1191,14 +1247,67 @@
       </div>
 
       <div id="portal-admin-box" class="hidden space-y-3">
-        <div class="p-3 rounded-2xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200/70 dark:border-violet-800/40 text-xs text-violet-700 dark:text-violet-300 flex items-center gap-2">
-          <i class="fa-solid fa-shield-halved shrink-0"></i>
-          <span>Khu vực quản trị nội dung dành riêng cho Phelan Amity.</span>
+        <div id="admin-login-step-form" class="space-y-3">
+          <div class="p-3 rounded-2xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200/70 dark:border-violet-800/40 text-xs text-violet-700 dark:text-violet-300 flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved shrink-0"></i>
+            <span>Khu vực quản trị nội dung dành riêng cho Phelan Amity.</span>
+          </div>
+          <input id="adm-login-user" type="text" placeholder="Tên đăng nhập Admin..." class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-violet-500" />
+          <input id="adm-login-pass" type="password" onkeyup="if(event.key==='Enter') submitAdminLogin()" placeholder="Mật khẩu Admin..." class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-violet-500" />
+          <div class="flex justify-end">
+            <button type="button" onclick="switchAdminForgotPasswordView(true)" class="text-xs font-semibold text-violet-600 dark:text-violet-400 hover:underline">Quên mật khẩu Admin?</button>
+          </div>
+          <button onclick="submitAdminLogin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-violet-600 to-rose-600 hover:opacity-95 text-white text-sm font-bold shadow transition-all">Đăng nhập Admin Console</button>
         </div>
-        <input id="adm-login-user" type="text" placeholder="Tên đăng nhập Admin..." class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-violet-500" />
-        <input id="adm-login-pass" type="password" onkeyup="if(event.key==='Enter') submitAdminLogin()" placeholder="Mật khẩu Admin..." class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-violet-500" />
-        <button onclick="submitAdminLogin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-violet-600 to-rose-600 hover:opacity-95 text-white text-sm font-bold shadow transition-all">Đăng nhập Admin Console</button>
+
+        <div id="admin-forgot-step-form" class="hidden space-y-3">
+          <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/40 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
+            Nhập <b>Recovery Key</b> được cấp trong Admin Console để đặt lại mật khẩu mới. Sau khi đặt lại mật khẩu, mã cũ sẽ bị hủy và hệ thống tự động tạo mã mới.
+          </div>
+          <input id="adm-recovery-key-input" type="text" placeholder="Nhập mã Recovery Key *" class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 font-mono text-xs font-bold focus:outline-none focus:border-amber-500" />
+          <input id="adm-reset-newpass" type="password" placeholder="Mật khẩu Admin mới *" class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-violet-500" />
+          <input id="adm-reset-confirmpass" type="password" onkeyup="if(event.key==='Enter') confirmAdminPasswordRecovery()" placeholder="Xác nhận mật khẩu Admin mới *" class="w-full px-4 py-3 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-violet-500" />
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button type="button" onclick="switchAdminForgotPasswordView(false)" class="text-xs font-bold text-stone-500 hover:underline">← Quay lại đăng nhập</button>
+            <button type="button" onclick="confirmAdminPasswordRecovery()" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow">Khôi phục &amp; Đổi mật khẩu</button>
+          </div>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL G: MANDATORY ADMIN RECOVERY KEY REMINDER ==================== -->
+  <div id="admin-recovery-reminder-modal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md fade-in-up">
+    <div class="w-full max-w-md rounded-[2rem] bg-white dark:bg-neutral-900 border border-violet-300/80 dark:border-violet-800 p-6 sm:p-7 shadow-2xl space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-violet-100 dark:bg-violet-950 text-violet-600 dark:text-violet-400 flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-key"></i>
+        </div>
+        <div>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-violet-600 dark:text-violet-400">Nhắc nhở bảo mật bắt buộc</span>
+          <h3 class="font-serif text-xl font-bold text-stone-900 dark:text-white">Lưu lại mã Recovery Key</h3>
+        </div>
+      </div>
+
+      <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+        Vui lòng sao chép và cất giữ mã <b>Recovery Key</b> dưới đây trước khi truy cập <b>Admin Console</b>. Đây là chìa khóa duy nhất để khôi phục quyền truy cập nếu bạn quên mật khẩu quản trị.
+      </p>
+
+      <div class="p-3.5 rounded-2xl bg-stone-100 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 flex items-center justify-between gap-2">
+        <code id="reminder-recovery-key-code" class="font-mono text-xs sm:text-sm font-extrabold text-rose-600 dark:text-rose-400 break-all">---</code>
+        <button type="button" onclick="copyCurrentAdminRecoveryKey()" class="px-3 py-1.5 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold shrink-0">
+          Sao chép
+        </button>
+      </div>
+
+      <label class="flex items-start gap-2.5 text-xs text-stone-700 dark:text-stone-200 cursor-pointer select-none pt-1">
+        <input id="reminder-recovery-ack-checkbox" type="checkbox" class="mt-0.5 rounded accent-violet-600" />
+        <span>Tôi xác nhận đã lưu lại mã Recovery Key này ở nơi an toàn.</span>
+      </label>
+
+      <button type="button" onclick="acknowledgeRecoveryKeyAndEnterConsole()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-rose-600 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-lg transition-all">
+        Tiếp tục vào Admin Console →
+      </button>
     </div>
   </div>
 
@@ -1325,11 +1434,15 @@
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     // -------------------- 1. CONSTANTS, DEFAULT CREDENTIALS & STATE --------------------
-    const ADMIN_USER = 'Phelan';
-    const ADMIN_PASS = '290407';
+    const DEFAULT_ADMIN_USER = 'phelanamity';
+    const DEFAULT_ADMIN_PASS = '25012008phelanamity!@@!';
     const DEFAULT_DIARY_KEY = 'simbubel';
     const SUPABASE_MAX_DIRECT_MB = 6;
     const REACTION_EMOJIS = ['❤️', '👍', '😂', '😮', '😢'];
+
+    const HEADER_LOGO_DARK_BG = './P%20(Red%20No%20Transparent).png';
+    const HEADER_LOGO_LIGHT_BG = './P%20(Black%20No%20Transparent).png';
+    const BRAND_TEXT_LOGO = './P%20with%20logo%20and%20text%20(Transparent).png';
 
     const SUPABASE_DEFAULT_CONFIG = {
       url: 'https://qkqangmvvipnegrevcca.supabase.co',
@@ -1408,7 +1521,10 @@
       cloudinaryPreset: CLOUDINARY_DEFAULT_CONFIG.preset,
       emailJsServiceId: '',
       emailJsTemplateId: '',
-      emailJsPublicKey: ''
+      emailJsPublicKey: '',
+      adminUsername: DEFAULT_ADMIN_USER,
+      adminPassword: DEFAULT_ADMIN_PASS,
+      adminRecoveryKey: 'PA-RK-25012008-INIT'
     };
 
     let newsPosts = [
@@ -1588,12 +1704,19 @@
     });
 
     // -------------------- 3. THEME & ROUTING --------------------
+    function syncHeaderLogoWithTheme(isDark) {
+      const logoImg = document.getElementById('header-theme-logo-img');
+      if (!logoImg) return;
+      logoImg.src = isDark ? HEADER_LOGO_DARK_BG : HEADER_LOGO_LIGHT_BG;
+    }
+
     window.toggleThemeMode = function() {
       const html = document.documentElement;
       const isDark = html.classList.toggle('dark');
       localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
       const icon = document.getElementById('theme-icon');
       if (icon) icon.className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+      syncHeaderLogoWithTheme(isDark);
     };
 
     function initSavedTheme() {
@@ -1607,6 +1730,7 @@
       const isDark = html.classList.contains('dark');
       const icon = document.getElementById('theme-icon');
       if (icon) icon.className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+      syncHeaderLogoWithTheme(isDark);
     }
 
     function resolveInitialRouteFromPathname() {
@@ -1852,6 +1976,9 @@
           siteConfig = { ...siteConfig, ...cfg };
           if (!siteConfig.cloudinaryCloudName) siteConfig.cloudinaryCloudName = CLOUDINARY_DEFAULT_CONFIG.cloudName;
           if (!siteConfig.cloudinaryPreset) siteConfig.cloudinaryPreset = CLOUDINARY_DEFAULT_CONFIG.preset;
+          if (!siteConfig.adminUsername) siteConfig.adminUsername = DEFAULT_ADMIN_USER;
+          if (!siteConfig.adminPassword) siteConfig.adminPassword = DEFAULT_ADMIN_PASS;
+          if (!siteConfig.adminRecoveryKey) siteConfig.adminRecoveryKey = generateNewRecoveryKeyString();
         }
         const n = JSON.parse(localStorage.getItem(STORAGE_KEYS.news) || 'null');
         if (Array.isArray(n)) newsPosts = n;
@@ -1999,6 +2126,9 @@
           siteConfig = { ...siteConfig, ...mainCfg };
           if (!siteConfig.cloudinaryCloudName) siteConfig.cloudinaryCloudName = CLOUDINARY_DEFAULT_CONFIG.cloudName;
           if (!siteConfig.cloudinaryPreset) siteConfig.cloudinaryPreset = CLOUDINARY_DEFAULT_CONFIG.preset;
+          if (!siteConfig.adminUsername) siteConfig.adminUsername = DEFAULT_ADMIN_USER;
+          if (!siteConfig.adminPassword) siteConfig.adminPassword = DEFAULT_ADMIN_PASS;
+          if (!siteConfig.adminRecoveryKey) siteConfig.adminRecoveryKey = generateNewRecoveryKeyString();
         }
       }
       if (grouped.simbu_news) {
@@ -2346,6 +2476,131 @@
       document.getElementById('portal-guest-box')?.classList.toggle('hidden', !isGuest);
       document.getElementById('portal-admin-box')?.classList.toggle('hidden', isGuest);
       if (isGuest) switchGuestAuthMode('login');
+      else switchAdminForgotPasswordView(false);
+    };
+
+    function generateNewRecoveryKeyString() {
+      const part1 = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const part2 = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const part3 = Date.now().toString(36).slice(-4).toUpperCase();
+      return `PA-RK-${part1}-${part2}-${part3}`;
+    }
+
+    window.switchAdminForgotPasswordView = function(showForgot) {
+      document.getElementById('admin-login-step-form')?.classList.toggle('hidden', showForgot);
+      document.getElementById('admin-forgot-step-form')?.classList.toggle('hidden', !showForgot);
+      if (showForgot) {
+        const rkEl = document.getElementById('adm-recovery-key-input');
+        if (rkEl) { rkEl.value = ''; rkEl.focus(); }
+      }
+    };
+
+    window.copyCurrentAdminRecoveryKey = function() {
+      const key = siteConfig.adminRecoveryKey || '';
+      if (!key) return;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(key).then(() => showToast('Đã sao chép mã Recovery Key!', 'success')).catch(() => fallbackCopyText(key));
+      } else {
+        fallbackCopyText(key);
+      }
+    };
+
+    function openMandatoryRecoveryReminderModal() {
+      const codeEl = document.getElementById('reminder-recovery-key-code');
+      const chkEl = document.getElementById('reminder-recovery-ack-checkbox');
+      if (codeEl) codeEl.textContent = siteConfig.adminRecoveryKey || '';
+      if (chkEl) chkEl.checked = false;
+      document.getElementById('admin-recovery-reminder-modal')?.classList.remove('hidden');
+    }
+
+    window.acknowledgeRecoveryKeyAndEnterConsole = function() {
+      const chkEl = document.getElementById('reminder-recovery-ack-checkbox');
+      if (!chkEl?.checked) {
+        showToast('Vui lòng tích xác nhận đã lưu mã Recovery Key trước khi tiếp tục!', 'error');
+        return;
+      }
+      document.getElementById('admin-recovery-reminder-modal')?.classList.add('hidden');
+      enterAdminConsole();
+    };
+
+    window.regenerateAdminRecoveryKeyManually = async function() {
+      siteConfig.adminRecoveryKey = generateNewRecoveryKeyString();
+      populateConsoleInputsFromConfig();
+      await saveSiteConfigToCloud(false);
+      showToast('Đã hủy Recovery Key cũ và cấp mã mới!', 'success');
+    };
+
+    window.saveAdminCredentialsExplicit = async function() {
+      const newUser = (document.getElementById('edit-admin-username')?.value || '').trim();
+      const newPass = (document.getElementById('edit-admin-new-pass')?.value || '').trim();
+      const confirmPass = (document.getElementById('edit-admin-confirm-pass')?.value || '').trim();
+
+      if (!newUser) {
+        showToast('Tên đăng nhập Admin không được để trống!', 'error');
+        return;
+      }
+
+      let passwordChanged = false;
+      if (newPass || confirmPass) {
+        if (newPass.length < 6) {
+          showToast('Mật khẩu Admin mới phải có ít nhất 6 ký tự!', 'error');
+          return;
+        }
+        if (newPass !== confirmPass) {
+          showToast('Mật khẩu xác nhận không khớp!', 'error');
+          return;
+        }
+        siteConfig.adminPassword = newPass;
+        siteConfig.adminRecoveryKey = generateNewRecoveryKeyString();
+        passwordChanged = true;
+      }
+
+      siteConfig.adminUsername = newUser;
+      document.getElementById('edit-admin-new-pass').value = '';
+      document.getElementById('edit-admin-confirm-pass').value = '';
+      populateConsoleInputsFromConfig();
+      await saveSiteConfigToCloud(false);
+
+      if (passwordChanged) {
+        showToast('Đã đổi mật khẩu Admin! Recovery Key cũ đã bị hủy và cấp mã mới.', 'success');
+        openMandatoryRecoveryReminderModal();
+      } else {
+        showToast('Đã lưu thay đổi tên đăng nhập Admin!', 'success');
+      }
+    };
+
+    window.confirmAdminPasswordRecovery = async function() {
+      const enteredKey = (document.getElementById('adm-recovery-key-input')?.value || '').trim();
+      const newPass = (document.getElementById('adm-reset-newpass')?.value || '').trim();
+      const confirmPass = (document.getElementById('adm-reset-confirmpass')?.value || '').trim();
+
+      if (!enteredKey || !newPass || !confirmPass) {
+        showToast('Vui lòng điền đầy đủ Recovery Key và mật khẩu mới!', 'error');
+        return;
+      }
+      if (enteredKey !== (siteConfig.adminRecoveryKey || '').trim()) {
+        showToast('Mã Recovery Key không chính xác! Không thể khôi phục.', 'error');
+        return;
+      }
+      if (newPass.length < 6) {
+        showToast('Mật khẩu mới phải có ít nhất 6 ký tự!', 'error');
+        return;
+      }
+      if (newPass !== confirmPass) {
+        showToast('Mật khẩu xác nhận không khớp!', 'error');
+        return;
+      }
+
+      siteConfig.adminPassword = newPass;
+      siteConfig.adminRecoveryKey = generateNewRecoveryKeyString();
+      await saveSiteConfigToCloud(false);
+
+      document.getElementById('adm-recovery-key-input').value = '';
+      document.getElementById('adm-reset-newpass').value = '';
+      document.getElementById('adm-reset-confirmpass').value = '';
+      switchAdminForgotPasswordView(false);
+
+      showToast('Khôi phục thành công! Recovery Key cũ đã bị hủy và tạo mã mới trong Admin Console.', 'success');
     };
 
     window.requestLogoutWithConfirm = function() {
@@ -2493,15 +2748,21 @@
     };
 
     window.submitAdminLogin = function() {
-      const user = document.getElementById('adm-login-user')?.value.trim();
-      const pass = document.getElementById('adm-login-pass')?.value;
+      const userInput = document.getElementById('adm-login-user');
+      const passInput = document.getElementById('adm-login-pass');
+      const user = (userInput?.value || '').trim();
+      const pass = (passInput?.value || '').trim();
       if (!user || !pass) {
         showToast('Vui lòng nhập đầy đủ Tên đăng nhập và Mật khẩu Admin!', 'error');
         return;
       }
 
+      const expectedUser = (siteConfig.adminUsername || DEFAULT_ADMIN_USER).trim().toLowerCase();
+      const expectedPass = (siteConfig.adminPassword || DEFAULT_ADMIN_PASS).trim();
+      const isValidAdmin = user.toLowerCase() === expectedUser && pass === expectedPass;
       closeAuthModal();
-      if (user === ADMIN_USER && pass === ADMIN_PASS) {
+
+      if (isValidAdmin) {
         runMatrixEffect({
           modeBadge: 'ROOT QUERY // ADMIN ACCESS',
           titleLine: 'Đang truy vấn quyền quản trị viên...',
@@ -2513,12 +2774,13 @@
           detectedText: '✔ Phát hiện quản trị viên: Phelan Amity (Root Admin)',
           durationMs: 1550,
           onComplete: () => {
-            currentUser = { id: 'admin-phelan', username: ADMIN_USER, nickname: 'Phelan Amity', role: 'admin' };
+            currentUser = { id: 'admin-phelan', username: siteConfig.adminUsername || DEFAULT_ADMIN_USER, nickname: 'Phelan Amity', role: 'admin' };
             updateAuthUI();
             renderAdminNotifications();
             renderNews();
-            enterAdminConsole();
-            triggerSplashLoader('Đang mở Admin Console...');
+            triggerSplashLoader('Đang mở Admin Console...', false, () => {
+              openMandatoryRecoveryReminderModal();
+            });
             showToast('Xác thực Admin thành công!', 'success');
           }
         });
@@ -2535,9 +2797,9 @@
           durationMs: 1350,
           onComplete: () => {
             openAuthModal('admin');
-            const passInput = document.getElementById('adm-login-pass');
-            if (passInput) { passInput.value = ''; passInput.focus(); }
-            showToast('Thông tin xác thực Admin không chính xác! Vui lòng nhập lại.', 'error');
+            const pField = document.getElementById('adm-login-pass');
+            if (pField) { pField.value = ''; pField.focus(); }
+            showToast('Thông tin xác thực Admin không chính xác! Vui lòng nhập lại hoặc dùng Recovery Key.', 'error');
           }
         });
       }
@@ -2913,6 +3175,9 @@
       setVal('edit-emailjs-service', siteConfig.emailJsServiceId);
       setVal('edit-emailjs-template', siteConfig.emailJsTemplateId);
       setVal('edit-emailjs-pubkey', siteConfig.emailJsPublicKey);
+      setVal('edit-admin-username', siteConfig.adminUsername || DEFAULT_ADMIN_USER);
+      const rkDisplay = document.getElementById('admin-console-recovery-key-display');
+      if (rkDisplay) rkDisplay.textContent = siteConfig.adminRecoveryKey || '';
       setVal('edit-home-title', siteConfig.homeTitle);
       setVal('edit-home-subtitle', siteConfig.homeSubtitle);
       setVal('edit-home-note', siteConfig.homeNote);
