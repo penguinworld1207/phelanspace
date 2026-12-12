@@ -42,12 +42,6 @@
       animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.25); }
-      50% { box-shadow: 0 0 28px 4px rgba(225, 29, 72, 0.35); }
-    }
-    .pulse-glow { animation: pulseGlow 2.8s infinite; }
-
     .news-rich-body a {
       display: inline-flex;
       align-items: center;
@@ -151,11 +145,11 @@
       <div class="space-y-1.5">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
           <i class="fa-solid fa-rotate fa-spin"></i>
-          <span>SUPABASE REALTIME</span>
+          <span>ĐANG ĐỒNG BỘ</span>
         </div>
-        <h3 class="font-serif text-xl sm:text-2xl font-bold">Đang đồng bộ dữ liệu...</h3>
+        <h3 class="font-serif text-xl sm:text-2xl font-bold">Đang cập nhật dữ liệu mới...</h3>
         <p id="sync-overlay-subtext" class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
-          Vui lòng chờ trong giây lát để tải nội dung mới nhất.
+          Chờ một chút để trang tải đầy đủ nội dung nhé.
         </p>
       </div>
     </div>
@@ -168,15 +162,15 @@
         <i class="fa-solid fa-cloud-arrow-up fa-bounce"></i>
       </div>
       <div class="space-y-1">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Đang tải lên</span>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Đang tải tệp lên</span>
         <h3 class="font-serif text-xl font-bold">Đang gửi tệp lên máy chủ...</h3>
         <p id="upload-freeze-detail" class="text-xs text-stone-500 dark:text-stone-400">
-          Bạn vui lòng giữ nguyên màn hình một lát để tệp tải lên trọn vẹn nhé.
+          Giữ nguyên màn hình một lát để tệp tải lên trọn vẹn nhé.
         </p>
       </div>
       <div class="space-y-2">
         <div class="flex justify-between text-xs font-bold">
-          <span id="upload-freeze-route" class="text-stone-500">Đang chuẩn bị...</span>
+          <span id="upload-freeze-route" class="text-stone-500">Đang xử lý...</span>
           <span id="upload-freeze-percent" class="text-rose-600 dark:text-rose-400">0%</span>
         </div>
         <div class="w-full h-2.5 rounded-full bg-stone-200 dark:bg-neutral-800 overflow-hidden">
@@ -186,7 +180,7 @@
     </div>
   </div>
 
-  <!-- ==================== 5. CUSTOM CONFIRM DIALOG (NO NATIVE CONFIRM) ==================== -->
+  <!-- ==================== 5. CUSTOM CONFIRM DIALOG ==================== -->
   <div id="custom-confirm-modal" class="hidden fixed inset-0 z-[125] bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 p-6 shadow-2xl space-y-4">
       <div class="flex items-start gap-3.5">
@@ -212,7 +206,7 @@
   <!-- ==================== TOP NAVIGATION HEADER ==================== -->
   <header class="sticky top-0 z-40 backdrop-blur-xl bg-stone-50/85 dark:bg-neutral-950/85 border-b border-stone-200/70 dark:border-neutral-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <!-- Brand Corner Logo (Dynamic Red for Dark Mode, Black for Light Mode) -->
+      <!-- Brand Corner Logo -->
       <button onclick="switchView('view-home')" class="flex items-center gap-3 text-left group shrink-0">
         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform overflow-hidden">
           <img
@@ -256,14 +250,14 @@
 
       <!-- Right Action Buttons -->
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- Admin Console Quick Button (Visible when Admin is logged in) -->
-        <button id="header-admin-console-btn" onclick="openAdminConsole()" class="hidden px-3 py-2 rounded-full bg-rose-600 text-white text-xs font-bold shadow-md hover:bg-rose-700 transition-all items-center gap-1.5">
+        <!-- Admin Console Quick Button -->
+        <button id="header-admin-console-btn" onclick="openAdminConsole()" class="hidden px-3.5 py-2 rounded-full bg-rose-600 text-white text-xs font-bold shadow-md hover:bg-rose-700 transition-all items-center gap-1.5">
           <i class="fa-solid fa-sliders"></i>
           <span class="hidden sm:inline">Admin Console</span>
         </button>
 
         <!-- Notification / Logs Bell -->
-        <button onclick="openNotificationModal()" title="Thông báo &amp; Lịch sử hoạt động" class="relative w-10 h-10 rounded-full bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/25 flex items-center justify-center transition-all">
+        <button onclick="openNotificationModal()" title="Thông báo" class="relative w-10 h-10 rounded-full bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/25 flex items-center justify-center transition-all">
           <i class="fa-solid fa-bell text-sm"></i>
           <span id="notif-unread-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
         </button>
@@ -369,7 +363,7 @@
         </div>
       </div>
 
-      <!-- Clean Natural Hero Section (No Extra Pills) -->
+      <!-- Clean Natural Hero Section -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
         <!-- Hero Image -->
         <div class="lg:col-span-5 order-1 lg:order-2">
@@ -429,7 +423,7 @@
 
         <div class="w-full sm:w-72 relative">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
-          <input id="news-search-input" type="text" oninput="renderNews()" placeholder="Tìm kiếm trong &quot;Bảng tin&quot;..." class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 text-xs sm:text-sm focus:outline-none focus:border-rose-500" />
+          <input id="news-search-input" type="text" oninput="renderNews()" placeholder="Tìm kiếm trong Bảng tin..." class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 text-xs sm:text-sm focus:outline-none focus:border-rose-500" />
         </div>
       </div>
 
@@ -508,7 +502,7 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 6: ADMIN CONSOLE (MODERN WORKSPACE) ==================== -->
+    <!-- ==================== VIEW 6: ADMIN CONSOLE ==================== -->
     <section id="view-admin-console" class="page-view hidden fade-in-up">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Left Modern Sidebar -->
@@ -573,7 +567,7 @@
           <!-- Bottom Quick Actions -->
           <div class="pt-3 border-t border-stone-200/70 dark:border-neutral-800 flex flex-col gap-2">
             <button onclick="switchView('view-home')" class="w-full py-2.5 px-4 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold hover:opacity-85">
-              Xem giao diện Guest
+              Xem giao diện khách
             </button>
             <button onclick="requestLogoutWithConfirm()" class="w-full py-2.5 px-4 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-500/20">
               Đăng xuất tài khoản
@@ -696,7 +690,7 @@
             </div>
           </div>
 
-          <!-- TAB NEW: ANNOUNCEMENT (THÔNG BÁO TOÀN TRANG) -->
+          <!-- TAB 2: ANNOUNCEMENT (THÔNG BÁO TOÀN TRANG) -->
           <div id="tab-announcement-manager" class="admin-tab-panel hidden space-y-6">
             <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 sm:p-6 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3">
@@ -744,7 +738,7 @@
             </div>
           </div>
 
-          <!-- TAB 2: NEWS MANAGER -->
+          <!-- TAB 3: NEWS MANAGER -->
           <div id="tab-news-manager" class="admin-tab-panel hidden space-y-6">
             <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 sm:p-6 space-y-4">
               <h3 class="font-serif text-xl font-bold">Đăng bài viết mới lên Bảng tin</h3>
@@ -802,7 +796,7 @@
             </div>
           </div>
 
-          <!-- TAB 3: PORTFOLIO & ABOUT -->
+          <!-- TAB 4: PORTFOLIO & ABOUT -->
           <div id="tab-portfolio-about" class="admin-tab-panel hidden space-y-6">
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
               <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
@@ -842,7 +836,7 @@
             </div>
           </div>
 
-          <!-- TAB 4: SECRET DIARY & KEYS -->
+          <!-- TAB 5: SECRET DIARY & KEYS -->
           <div id="tab-diary-keys" class="admin-tab-panel hidden space-y-6">
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
               <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
@@ -875,7 +869,7 @@
             </div>
           </div>
 
-          <!-- TAB 5: ADMIN SECURITY, RECOVERY KEY & LOGS -->
+          <!-- TAB 6: ADMIN SECURITY, RECOVERY KEY & LOGS -->
           <div id="tab-security-logs" class="admin-tab-panel hidden space-y-6">
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
               <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
@@ -937,12 +931,12 @@
         <i class="fa-solid fa-xmark"></i>
       </button>
 
-      <!-- Step 1: Role Selector ("Bạn là...") -->
+      <!-- Step 1: Role Selector -->
       <div id="auth-role-chooser" class="space-y-4">
         <div class="space-y-1">
           <span class="text-[11px] font-bold tracking-widest uppercase text-rose-600 dark:text-rose-400">Cổng truy cập</span>
           <h3 class="font-serif text-2xl sm:text-3xl font-bold">Bạn là...</h3>
-          <p class="text-xs text-stone-500 dark:text-stone-400">Vui lòng chọn vai trò phù hợp để tiếp tục tương tác trên trang.</p>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Chọn vai trò phù hợp để tiếp tục bình luận và tương tác trên trang nhé.</p>
         </div>
 
         <div class="grid grid-cols-1 gap-3">
@@ -952,7 +946,7 @@
             </div>
             <div>
               <div class="text-sm font-extrabold">Guest</div>
-              <div class="text-[11px] text-stone-500 dark:text-stone-400">Đăng nhập hoặc đăng ký tài khoản thành viên cố định.</div>
+              <div class="text-[11px] text-stone-500 dark:text-stone-400">Đăng nhập hoặc tạo tài khoản thành viên riêng.</div>
             </div>
           </button>
 
@@ -962,7 +956,7 @@
             </div>
             <div>
               <div class="text-sm font-extrabold">Guest tự do</div>
-              <div class="text-[11px] text-stone-500 dark:text-stone-400">Bình luận ẩn danh không cần tạo tài khoản (bắt buộc khai báo thông tin cơ bản).</div>
+              <div class="text-[11px] text-stone-500 dark:text-stone-400">Bình luận nhanh không cần lập tài khoản (chỉ cần điền tên &amp; liên hệ).</div>
             </div>
           </button>
 
@@ -972,7 +966,7 @@
             </div>
             <div>
               <div class="text-sm font-extrabold">Admin</div>
-              <div class="text-[11px] text-stone-500 dark:text-stone-400">Dành cho quản trị viên Phelan Amity điều hành toàn bộ trang web.</div>
+              <div class="text-[11px] text-stone-500 dark:text-stone-400">Khu vực quản trị của chủ trang Phelan Amity.</div>
             </div>
           </button>
         </div>
@@ -994,7 +988,6 @@
           </button>
         </div>
 
-        <!-- Guest Login Form -->
         <div id="guest-login-box" class="space-y-3">
           <input id="guest-login-user" type="text" placeholder="Tên đăng nhập (Username)..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
           <input id="guest-login-pass" type="password" onkeyup="if(event.key==='Enter') submitGuestLogin()" placeholder="Mật khẩu..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
@@ -1004,7 +997,6 @@
           </button>
         </div>
 
-        <!-- Guest Register Form -->
         <div id="guest-register-box" class="hidden space-y-3">
           <input id="guest-reg-name" type="text" placeholder="Tên hiển thị..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
           <input id="guest-reg-user" type="text" placeholder="Tên đăng nhập (không dấu, viết liền)..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
@@ -1016,7 +1008,7 @@
         </div>
       </div>
 
-      <!-- Step 2B: Free Guest Declaration ("Guest tự do") -->
+      <!-- Step 2B: Free Guest Declaration -->
       <div id="auth-freeguest-panel" class="hidden space-y-4">
         <button onclick="backToRoleChooser()" class="text-xs font-bold text-stone-500 hover:text-amber-600 flex items-center gap-1.5">
           <i class="fa-solid fa-arrow-left"></i>
@@ -1024,19 +1016,19 @@
         </button>
 
         <div class="space-y-1">
-          <h3 class="font-serif text-xl font-bold">Khai báo thông tin "Guest tự do"</h3>
+          <h3 class="font-serif text-xl font-bold">Khai báo thông tin Guest tự do</h3>
           <p class="text-xs text-stone-500 dark:text-stone-400">
-            Bạn có thể bình luận ẩn danh mà không cần lập tài khoản, vui lòng điền thông tin cơ bản dưới đây để định danh tương tác.
+            Điền nhanh tên hiển thị và thông tin liên hệ bên dưới để bắt đầu bình luận nhé.
           </p>
         </div>
 
         <div class="space-y-3">
-          <input id="fg-nickname" type="text" placeholder="Biệt danh (Nickname) hiển thị khi bình luận *" class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
+          <input id="fg-nickname" type="text" placeholder="Biệt danh hiển thị khi bình luận *" class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
           <input id="fg-fullname" type="text" placeholder="Họ và tên thật *" class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
           <input id="fg-contact" type="text" placeholder="Số điện thoại hoặc Email liên hệ *" class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm" />
           <p id="fg-error" class="hidden text-xs font-bold text-rose-600"></p>
           <button onclick="submitFreeGuestDeclaration()" class="w-full py-3 rounded-2xl bg-amber-600 text-white text-xs sm:text-sm font-extrabold hover:bg-amber-700">
-            Xác nhận thông tin &amp; Truy cập
+            Xác nhận &amp; Tiếp tục
           </button>
         </div>
       </div>
@@ -1058,16 +1050,15 @@
           </button>
           <div class="text-center pt-1">
             <button type="button" onclick="toggleAdminRecoveryForm(true)" class="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">
-              Quên mật khẩu Admin? Khôi phục bằng "Recovery Key"
+              Quên mật khẩu Admin? Khôi phục bằng Recovery Key
             </button>
           </div>
         </div>
 
-        <!-- Admin Recovery Key Form -->
         <div id="admin-recovery-subform" class="hidden space-y-3">
           <h3 class="font-serif text-xl font-bold">Khôi phục mật khẩu Admin</h3>
           <p class="text-xs text-stone-500 dark:text-stone-400">
-            Nhập chính xác mã "Recovery Key" đã được cấp trong "Admin Console" để đặt lại mật khẩu mới.
+            Nhập chính xác mã Recovery Key đã lưu trong Admin Console để đặt lại mật khẩu mới.
           </p>
           <input id="admin-rcv-key-input" type="text" placeholder="Nhập mã Recovery Key..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 font-mono text-xs" />
           <input id="admin-rcv-newpass" type="password" placeholder="Nhập mật khẩu Admin mới..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs" />
@@ -1192,11 +1183,33 @@
       'view-admin-console': '/admin-console'
     };
 
-    const STORAGE_KEY = 'phelan_amity_state_v6';
+    const ROUTE_TO_VIEW = {
+      '/': 'view-home',
+      '/bang-tin': 'view-news',
+      '/portfolio': 'view-portfolio',
+      '/secret-diary': 'view-diary',
+      '/about-me': 'view-about',
+      '/admin-console': 'view-admin-console'
+    };
+
+    const VIEW_LABELS = {
+      'view-home': 'Trang chủ',
+      'view-news': 'Bảng tin',
+      'view-portfolio': 'Portfolio',
+      'view-diary': 'Secret Diary',
+      'view-about': 'About Me',
+      'view-admin-console': 'Admin Console'
+    };
+
+    const STORAGE_KEY = 'phelan_amity_state_v7';
+    const SESSION_STATE_KEY = 'phelan_amity_session_v1';
+    const IDLE_TIMEOUT_MS = 60 * 60 * 1000; // 1 giờ (60 phút)
 
     /* ==================== APPLICATION STATE ==================== */
     let supabaseClient = null;
     let isSupabaseReady = false;
+    let currentViewId = 'view-home';
+    let lastActivityTimestamp = Date.now();
 
     let siteSettings = {
       heroTitle: "Phelan's Personal Space",
@@ -1215,12 +1228,12 @@
       ev2Desc: 'Chào đón năm mới dương lịch với những khởi đầu bình an và rực rỡ.',
       aboutHeading: 'Về Phelan Amity',
       aboutAvatar: 'https://i.ibb.co/v46jH99F/236262-1228287496853602-8877770521265001164-n.jpg',
-      aboutBio: 'Xin chào! Mình là Phelan Amity — một người yêu thích lưu giữ những khoảnh khắc đời thường, âm nhạc, nhiếp ảnh và những dự án sáng tạo nhỏ bé.\n\nTrang web này là không gian cá nhân để mình ghi lại hành trình trưởng thành, chia sẻ những câu chuyện chưa kể trên "Bảng tin" và lưu trữ các kỷ niệm quý giá cùng bạn bè.',
+      aboutBio: 'Xin chào! Mình là Phelan Amity — một người yêu thích lưu giữ những khoảnh khắc đời thường, âm nhạc, nhiếp ảnh và những dự án sáng tạo nhỏ bé.\n\nTrang web này là không gian cá nhân để mình ghi lại hành trình trưởng thành, chia sẻ những câu chuyện chưa kể trên Bảng tin và lưu trữ các kỷ niệm quý giá cùng bạn bè.',
       announcement: {
         enabled: true,
         id: 'ann_default_1',
         title: 'Chào mừng bạn ghé thăm Phelan Amity',
-        content: 'Cảm ơn bạn đã dành thời gian ghé qua không gian nhỏ này. Mọi cập nhật mới nhất đều được đồng bộ trực tiếp tại mục "Bảng tin" nhé!',
+        content: 'Cảm ơn bạn đã dành thời gian ghé qua không gian nhỏ này. Mọi cập nhật mới nhất đều được đồng bộ trực tiếp tại mục Bảng tin nhé!',
         iconType: 'sparkle'
       },
       cloudName: SUPABASE_DEFAULT_CONFIG.cloudName,
@@ -1237,7 +1250,7 @@
       {
         id: 'news_welcome_1',
         title: 'Chào mừng bạn đến với góc nhỏ của Phelan Amity',
-        content: 'Đây là bài viết mở đầu trên mục "Bảng tin". Bạn có thể thả cảm xúc, để lại bình luận hoặc đính kèm hình ảnh, video trò chuyện cùng mình nhé!',
+        content: 'Đây là bài viết mở đầu trên mục Bảng tin. Bạn có thể thả cảm xúc, để lại bình luận hoặc đính kèm hình ảnh, video trò chuyện cùng mình nhé!',
         tags: ['Giới thiệu', 'Nhật ký'],
         mediaUrl: '',
         createdAt: new Date().toISOString(),
@@ -1260,7 +1273,7 @@
     let diaryEntries = [
       {
         id: 'diary_1',
-        title: 'Trang viết đầu tiên trong "Secret Diary"',
+        title: 'Trang viết đầu tiên trong Secret Diary',
         content: 'Có những điều chỉ khi thật sự bình yên mới có thể viết thành lời. Cảm ơn vì đã ghé qua và lắng nghe.',
         mediaUrl: '',
         createdAt: new Date().toISOString()
@@ -1270,11 +1283,97 @@
     let diaryKeys = ['PHELAN2026'];
     let guestAccounts = [];
     let activityLogs = [];
-    let currentUser = null; // { role: 'admin' | 'guest' | 'free-guest', username, displayName, nickname, fullName, contact }
+    let currentUser = null;
     let isDiaryUnlocked = false;
     let activeNewsTag = 'Tất cả';
     let activePortfolioTag = 'Tất cả';
-    let editingCommentTarget = null; // { postId, commentId }
+    let editingCommentTarget = null;
+
+    /* ==================== SESSION PERSISTENCE & 1-HOUR IDLE AUTO-RESET ==================== */
+    function persistSessionState() {
+      try {
+        localStorage.setItem(SESSION_STATE_KEY, JSON.stringify({
+          currentUser,
+          currentViewId,
+          lastActivityTimestamp
+        }));
+      } catch {}
+    }
+
+    function restoreSessionStateOnLoad() {
+      try {
+        const raw = localStorage.getItem(SESSION_STATE_KEY);
+        const path = window.location.pathname || '/';
+        const viewFromUrl = ROUTE_TO_VIEW[path] || null;
+
+        if (!raw) {
+          if (viewFromUrl && viewFromUrl !== 'view-admin-console') {
+            currentViewId = viewFromUrl;
+          }
+          return;
+        }
+
+        const parsed = JSON.parse(raw);
+        const elapsed = Date.now() - (parsed.lastActivityTimestamp || 0);
+
+        // Nếu đã quá 1 tiếng (60 phút) không hoạt động -> tự động đăng xuất và quay về Trang chủ "/"
+        if (elapsed >= IDLE_TIMEOUT_MS) {
+          currentUser = null;
+          currentViewId = 'view-home';
+          lastActivityTimestamp = Date.now();
+          persistSessionState();
+          try {
+            window.history.replaceState({ viewId: 'view-home' }, '', '/');
+          } catch {}
+          return;
+        }
+
+        // Còn trong hạn 1 tiếng -> giữ nguyên phiên đăng nhập và đúng tab đang mở khi F5
+        if (parsed.currentUser) {
+          currentUser = parsed.currentUser;
+        }
+
+        const candidateView = viewFromUrl || parsed.currentViewId || 'view-home';
+        if (candidateView === 'view-admin-console' && (!currentUser || currentUser.role !== 'admin')) {
+          currentViewId = 'view-home';
+        } else {
+          currentViewId = candidateView;
+        }
+
+        lastActivityTimestamp = Date.now();
+        persistSessionState();
+      } catch {}
+    }
+
+    function registerUserActivity() {
+      lastActivityTimestamp = Date.now();
+      persistSessionState();
+    }
+
+    function checkIdleTimeoutSilent() {
+      if (Date.now() - lastActivityTimestamp >= IDLE_TIMEOUT_MS) {
+        const needsReset = Boolean(currentUser) || currentViewId !== 'view-home' || window.location.pathname !== '/';
+        if (needsReset) {
+          currentUser = null;
+          isDiaryUnlocked = false;
+          currentViewId = 'view-home';
+          lastActivityTimestamp = Date.now();
+          persistSessionState();
+          updateAuthHeaderUI();
+          switchView('view-home', true, true);
+          try {
+            window.history.replaceState({ viewId: 'view-home' }, '', '/');
+          } catch {}
+        }
+      }
+    }
+
+    function setupIdleTracking() {
+      ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll'].forEach(evt => {
+        window.addEventListener(evt, registerUserActivity, { passive: true });
+      });
+      setInterval(checkIdleTimeoutSilent, 15000);
+    }
 
     /* ==================== THEME & DYNAMIC CORNER LOGO ==================== */
     function updateCornerLogoByTheme() {
@@ -1356,7 +1455,7 @@
       titleLine = 'SYSTEM IS INITIALIZING...',
       logLines = ['> Quét cấu trúc hệ thống & đồng bộ dữ liệu...'],
       detectedText = '',
-      durationMs = 1750,
+      durationMs = 1500,
       onComplete = null
     } = {}) {
       const overlay = document.getElementById('matrix-boot-overlay');
@@ -1422,7 +1521,7 @@
           setTimeout(() => {
             overlay.classList.add('hidden');
             if (typeof onComplete === 'function') onComplete();
-          }, 180);
+          }, 160);
         }
       }, 30);
     };
@@ -1447,16 +1546,16 @@
 
       let p = 0;
       const t = setInterval(() => {
-        p += 12;
+        p += 14;
         fillEl.style.width = `${Math.min(100, p)}%`;
         if (p >= 100) {
           clearInterval(t);
           setTimeout(() => {
             overlay.classList.add('hidden');
             if (typeof onComplete === 'function') onComplete();
-          }, 180);
+          }, 160);
         }
-      }, 75);
+      }, 65);
     }
 
     function showFullscreenSyncOverlay() {
@@ -1525,10 +1624,10 @@
 
     window.forcePushAllToSupabase = async function() {
       if (!supabaseClient || !isSupabaseReady) {
-        showToast('Chưa kết nối được Supabase. Vui lòng kiểm tra lại mạng!', 'error');
+        showToast('Chưa kết nối được máy chủ dữ liệu. Bạn kiểm tra lại mạng nhé!', 'error');
         return;
       }
-      showToast('Đang đẩy toàn bộ dữ liệu lên Supabase...', 'info');
+      showToast('Đang đồng bộ toàn bộ dữ liệu lên Supabase...', 'info');
       await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
       await supabaseUpsertRecord('simbu_meta', 'admin_credentials', adminCredentials);
       await supabaseUpsertRecord('simbu_meta', 'diary_keys', { keys: diaryKeys });
@@ -1537,7 +1636,7 @@
       for (const d of diaryEntries) await supabaseUpsertRecord('simbu_diary', d.id, d);
       for (const g of guestAccounts) await supabaseUpsertRecord('simbu_guests', g.username, g);
       for (const l of activityLogs.slice(0, 60)) await supabaseUpsertRecord('simbu_logs', l.id, l);
-      showToast('Đã đồng bộ toàn bộ dữ liệu lên Supabase thành công!', 'success');
+      showToast('Đã đồng bộ toàn bộ dữ liệu thành công!', 'success');
     };
 
     function applySupabaseRows(rows) {
@@ -1595,20 +1694,40 @@
         if (window.supabase && SUPABASE_DEFAULT_CONFIG.url && SUPABASE_DEFAULT_CONFIG.anonKey) {
           supabaseClient = window.supabase.createClient(
             SUPABASE_DEFAULT_CONFIG.url.replace(/\/rest\/v1\/?$/, ''),
-            SUPABASE_DEFAULT_CONFIG.anonKey
+            SUPABASE_DEFAULT_CONFIG.anonKey,
+            {
+              realtime: {
+                params: { eventsPerSecond: 2 }
+              }
+            }
           );
           const { data, error } = await supabaseClient.from('simbu_store').select('*');
           if (!error) {
             isSupabaseReady = true;
             if (data && data.length) applySupabaseRows(data);
 
-            supabaseClient
-              .channel('simbu_realtime_channel')
-              .on('postgres_changes', { event: '*', schema: 'public', table: 'simbu_store' }, async () => {
-                const { data: fresh } = await supabaseClient.from('simbu_store').select('*');
-                if (fresh) applySupabaseRows(fresh);
-              })
-              .subscribe();
+            const canUseWebSocket = typeof WebSocket !== 'undefined' && window.location.protocol !== 'about:' && window.self === window.top;
+            if (canUseWebSocket) {
+              try {
+                supabaseClient
+                  .channel('simbu_realtime_channel')
+                  .on('postgres_changes', { event: '*', schema: 'public', table: 'simbu_store' }, async () => {
+                    const { data: fresh } = await supabaseClient.from('simbu_store').select('*');
+                    if (fresh) applySupabaseRows(fresh);
+                  })
+                  .subscribe();
+              } catch {
+                // Fallback to HTTP polling if WebSocket is blocked
+              }
+            } else {
+              // HTTP polling fallback for Canvas / sandboxed iframe preview
+              setInterval(async () => {
+                try {
+                  const { data: fresh } = await supabaseClient.from('simbu_store').select('*');
+                  if (fresh) applySupabaseRows(fresh);
+                } catch {}
+              }, 12000);
+            }
           }
         }
       } catch (err) {
@@ -1616,11 +1735,11 @@
       } finally {
         setTimeout(() => {
           hideFullscreenSyncOverlay();
-        }, 450);
+        }, 400);
       }
     }
 
-    /* ==================== DUAL-CLOUD MEDIA UPLOAD (FREEZE LOCK) ==================== */
+    /* ==================== DUAL-CLOUD MEDIA UPLOAD ==================== */
     window.handleDirectMediaUpload = async function(event, targetInputId, callback) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -1635,10 +1754,10 @@
       const useCloudinary = sizeMB > 6;
 
       freezeOverlay.classList.remove('hidden');
-      detailEl.textContent = `Tệp: "${file.name}" (${sizeMB.toFixed(2)} MB). Vui lòng chờ hoàn tất...`;
+      detailEl.textContent = `Đang tải tệp "${file.name}" (${sizeMB.toFixed(2)} MB)...`;
       routeEl.textContent = useCloudinary
-        ? 'Tầng 2: Cloudinary CDN (Tệp > 6MB)'
-        : 'Tầng 1: Supabase Storage (Tệp ≤ 6MB)';
+        ? 'Lưu trữ đám mây mở rộng (> 6MB)'
+        : 'Lưu trữ trực tiếp (≤ 6MB)';
       pctEl.textContent = '15%';
       barEl.style.width = '15%';
 
@@ -1690,12 +1809,12 @@
 
         setTimeout(() => {
           freezeOverlay.classList.add('hidden');
-          showToast(`Đã tải lên tệp "${file.name}" thành công!`, 'success');
+          showToast(`Đã tải lên tệp "${file.name}" xong!`, 'success');
         }, 250);
       } catch (err) {
         clearInterval(ticker);
         freezeOverlay.classList.add('hidden');
-        showToast(`Tải tệp thất bại (${err.message || 'Lỗi kết nối'}). Bạn có thể thử tải lại nếu muốn.`, 'error');
+        showToast(`Tải tệp chưa thành công (${err.message || 'Lỗi kết nối'}). Bạn thử lại nhé.`, 'error');
       } finally {
         event.target.value = '';
       }
@@ -1732,8 +1851,11 @@
     }
 
     window.navigateFromNotification = function(targetView) {
+      const destination = targetView || 'view-news';
+      const label = VIEW_LABELS[destination] || 'Bảng tin';
       closeNotificationModal();
-      switchView(targetView || 'view-news');
+      showToast(`Đang chuyển sang mục "${label}"...`, 'info');
+      switchView(destination);
     };
 
     window.openNotificationModal = function() {
@@ -1747,17 +1869,25 @@
         if (!activityLogs.length) {
           listEl.innerHTML = '<p class="text-xs text-stone-500 text-center py-6">Chưa có hoạt động nào được ghi nhận.</p>';
         } else {
-          listEl.innerHTML = activityLogs.map(log => `
-            <button type="button" onclick="navigateFromNotification('${escapeHtml(log.targetView || 'view-news')}')" class="w-full text-left p-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 hover:bg-rose-500/10 border border-stone-200/70 dark:border-neutral-700/70 space-y-1 transition-all">
-              <div class="flex items-center justify-between text-[11px] font-bold">
-                <span class="${log.actorRole === 'admin' ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400'}">
-                  [${log.actorRole === 'admin' ? 'Admin' : log.actorRole === 'guest' ? 'Guest' : 'Guest tự do'}] ${escapeHtml(log.actorName)}
-                </span>
-                <span class="text-stone-400">${formatTimeAgo(log.createdAt)}</span>
-              </div>
-              <p class="text-xs text-stone-700 dark:text-stone-200">${escapeHtml(log.actionText)}</p>
-            </button>
-          `).join('');
+          listEl.innerHTML = activityLogs.map(log => {
+            const dest = log.targetView || 'view-news';
+            const destName = VIEW_LABELS[dest] || 'Bảng tin';
+            return `
+              <button type="button" onclick="navigateFromNotification('${escapeHtml(dest)}')" class="w-full text-left p-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 hover:bg-rose-500/10 border border-stone-200/70 dark:border-neutral-700/70 space-y-1 transition-all group">
+                <div class="flex items-center justify-between text-[11px] font-bold">
+                  <span class="${log.actorRole === 'admin' ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400'}">
+                    [${log.actorRole === 'admin' ? 'Admin' : log.actorRole === 'guest' ? 'Guest' : 'Guest tự do'}] ${escapeHtml(log.actorName)}
+                  </span>
+                  <span class="text-stone-400">${formatTimeAgo(log.createdAt)}</span>
+                </div>
+                <p class="text-xs text-stone-700 dark:text-stone-200">${escapeHtml(log.actionText)}</p>
+                <div class="text-[11px] font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1 pt-0.5">
+                  <span>Bấm để mở mục ${escapeHtml(destName)}</span>
+                  <i class="fa-solid fa-arrow-right text-[9px] group-hover:translate-x-0.5 transition-transform"></i>
+                </div>
+              </button>
+            `;
+          }).join('');
         }
       } else {
         titleEl.textContent = 'Thông báo chung';
@@ -1770,15 +1900,23 @@
         if (!visibleLogs.length) {
           listEl.innerHTML = '<p class="text-xs text-stone-500 text-center py-6">Hiện chưa có thông báo mới nào dành cho bạn.</p>';
         } else {
-          listEl.innerHTML = visibleLogs.map(log => `
-            <button type="button" onclick="navigateFromNotification('${escapeHtml(log.targetView || 'view-news')}')" class="w-full text-left p-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 hover:bg-rose-500/10 border border-stone-200/70 dark:border-neutral-700/70 space-y-1 transition-all">
-              <div class="flex items-center justify-between text-[11px] font-bold">
-                <span class="text-rose-600 dark:text-rose-400">${escapeHtml(log.actorName)}</span>
-                <span class="text-stone-400">${formatTimeAgo(log.createdAt)}</span>
-              </div>
-              <p class="text-xs text-stone-700 dark:text-stone-200">${escapeHtml(log.actionText)}</p>
-            </button>
-          `).join('');
+          listEl.innerHTML = visibleLogs.map(log => {
+            const dest = log.targetView || 'view-news';
+            const destName = VIEW_LABELS[dest] || 'Bảng tin';
+            return `
+              <button type="button" onclick="navigateFromNotification('${escapeHtml(dest)}')" class="w-full text-left p-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 hover:bg-rose-500/10 border border-stone-200/70 dark:border-neutral-700/70 space-y-1 transition-all group">
+                <div class="flex items-center justify-between text-[11px] font-bold">
+                  <span class="text-rose-600 dark:text-rose-400">${escapeHtml(log.actorName)}</span>
+                  <span class="text-stone-400">${formatTimeAgo(log.createdAt)}</span>
+                </div>
+                <p class="text-xs text-stone-700 dark:text-stone-200">${escapeHtml(log.actionText)}</p>
+                <div class="text-[11px] font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1 pt-0.5">
+                  <span>Bấm để xem tại ${escapeHtml(destName)}</span>
+                  <i class="fa-solid fa-arrow-right text-[9px] group-hover:translate-x-0.5 transition-transform"></i>
+                </div>
+              </button>
+            `;
+          }).join('');
         }
       }
 
@@ -1847,74 +1985,6 @@
       openAnnouncementModal(false);
     }
 
-    function updateNotificationBadge() {
-      const badge = document.getElementById('notif-unread-badge');
-      if (!badge) return;
-      const count = activityLogs.length;
-      if (count > 0) {
-        badge.textContent = count > 99 ? '99+' : String(count);
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-    }
-
-    window.openNotificationModal = function() {
-      const modal = document.getElementById('notification-modal');
-      const badgeEl = document.getElementById('notif-modal-badge');
-      const titleEl = document.getElementById('notif-modal-title');
-      const listEl = document.getElementById('notif-modal-list');
-
-      const isAdmin = currentUser && currentUser.role === 'admin';
-      if (isAdmin) {
-        badgeEl.textContent = 'QUẢN TRỊ VIÊN // AUDIT LOGS';
-        titleEl.textContent = 'Lịch sử logs hệ thống';
-        if (!activityLogs.length) {
-          listEl.innerHTML = '<p class="text-xs text-stone-500 text-center py-6">Chưa có lịch sử hoạt động nào.</p>';
-        } else {
-          listEl.innerHTML = activityLogs.map(log => `
-            <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 border border-stone-200/70 dark:border-neutral-700/70 space-y-1">
-              <div class="flex items-center justify-between text-[11px] font-bold">
-                <span class="${log.actorRole === 'admin' ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400'}">
-                  [${log.actorRole === 'admin' ? 'Admin' : log.actorRole === 'guest' ? 'Guest' : 'Guest tự do'}] ${escapeHtml(log.actorName)}
-                </span>
-                <span class="text-stone-400">${formatTimeAgo(log.createdAt)}</span>
-              </div>
-              <p class="text-xs text-stone-700 dark:text-stone-200">${escapeHtml(log.actionText)}</p>
-            </div>
-          `).join('');
-        }
-      } else {
-        badgeEl.textContent = 'CẬP NHẬT & TƯƠNG TÁC';
-        titleEl.textContent = 'Thông báo chung';
-        const guestIdentifier = currentUser
-          ? (currentUser.role === 'guest' ? `@${currentUser.username}` : currentUser.nickname)
-          : '';
-        const visibleLogs = activityLogs.filter(log =>
-          log.actorRole === 'admin' || (guestIdentifier && log.targetOwner === guestIdentifier)
-        );
-        if (!visibleLogs.length) {
-          listEl.innerHTML = '<p class="text-xs text-stone-500 text-center py-6">Hiện chưa có thông báo mới nào dành cho bạn.</p>';
-        } else {
-          listEl.innerHTML = visibleLogs.map(log => `
-            <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 border border-stone-200/70 dark:border-neutral-700/70 space-y-1">
-              <div class="flex items-center justify-between text-[11px] font-bold">
-                <span class="text-rose-600 dark:text-rose-400">${escapeHtml(log.actorName)}</span>
-                <span class="text-stone-400">${formatTimeAgo(log.createdAt)}</span>
-              </div>
-              <p class="text-xs text-stone-700 dark:text-stone-200">${escapeHtml(log.actionText)}</p>
-            </div>
-          `).join('');
-        }
-      }
-
-      modal.classList.remove('hidden');
-    };
-
-    window.closeNotificationModal = function() {
-      document.getElementById('notification-modal').classList.add('hidden');
-    };
-
     /* ==================== NAVIGATION & ROUTING ==================== */
     function refreshNewsQuote() {
       const qEl = document.getElementById('news-daily-quote');
@@ -1929,6 +1999,9 @@
         selectAuthRole('admin');
         return;
       }
+
+      currentViewId = viewId;
+      persistSessionState();
 
       document.querySelectorAll('.page-view').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(viewId);
@@ -1960,7 +2033,13 @@
       switchView('view-admin-console');
     };
 
-    /* ==================== AUTH PORTAL ("BẠN LÀ..."), RECOVERY KEY & LOGOUT ==================== */
+    window.addEventListener('popstate', () => {
+      const path = window.location.pathname || '/';
+      const matchedView = ROUTE_TO_VIEW[path] || 'view-home';
+      switchView(matchedView, true, true);
+    });
+
+    /* ==================== AUTH PORTAL, RECOVERY KEY & LOGOUT ==================== */
     window.handleHeaderAuthClick = function() {
       if (currentUser) {
         requestLogoutWithConfirm();
@@ -1973,12 +2052,13 @@
       const label = currentUser ? currentUser.displayName : 'tài khoản hiện tại';
       showCustomConfirm(
         'Xác nhận đăng xuất',
-        `Bạn có chắc chắn muốn đăng xuất khỏi "${label}" không?`,
+        `Bạn có chắc muốn đăng xuất khỏi "${label}" không?`,
         () => {
           currentUser = null;
+          persistSessionState();
           updateAuthHeaderUI();
           switchView('view-home');
-          showToast('Đã đăng xuất thành công!', 'info');
+          showToast('Bạn đã đăng xuất khỏi tài khoản.', 'info');
         }
       );
     };
@@ -2051,16 +2131,16 @@
         modeBadge: 'USER QUERY // GUEST',
         titleLine: 'QUERYING USER DATABASE...',
         logLines: [
-          `> Tìm kiếm tài khoản "${username || 'unknown'}"...`,
-          '> Đối chiếu thông tin xác thực trong cơ sở dữ liệu...'
+          `> Đang kiểm tra tài khoản "${username || 'guest'}"...`,
+          '> Đối chiếu thông tin đăng nhập...'
         ],
-        durationMs: 1300,
+        durationMs: 1200,
         onComplete: () => {
           const found = guestAccounts.find(g => g.username.toLowerCase() === username && g.password === password);
           if (!found) {
             openAuthModal();
             selectAuthRole('guest');
-            errEl.textContent = 'Sai tên đăng nhập hoặc mật khẩu. Vui lòng thử lại!';
+            errEl.textContent = 'Tên đăng nhập hoặc mật khẩu chưa đúng. Bạn kiểm tra lại nhé!';
             errEl.classList.remove('hidden');
             return;
           }
@@ -2069,6 +2149,7 @@
             username: found.username,
             displayName: found.displayName || found.username
           };
+          persistSessionState();
           updateAuthHeaderUI();
           renderNews();
           showToast(`Chào mừng "${currentUser.displayName}" quay trở lại!`, 'success');
@@ -2084,12 +2165,12 @@
       errEl.classList.add('hidden');
 
       if (!displayName || !username || !password) {
-        errEl.textContent = 'Vui lòng điền đầy đủ thông tin đăng ký!';
+        errEl.textContent = 'Bạn vui lòng điền đủ thông tin đăng ký nhé!';
         errEl.classList.remove('hidden');
         return;
       }
       if (guestAccounts.some(g => g.username.toLowerCase() === username) || username === adminCredentials.username.toLowerCase()) {
-        errEl.textContent = 'Tên đăng nhập này đã tồn tại, vui lòng chọn tên khác!';
+        errEl.textContent = 'Tên đăng nhập này đã có người dùng, bạn chọn tên khác nhé!';
         errEl.classList.remove('hidden');
         return;
       }
@@ -2104,16 +2185,17 @@
         modeBadge: 'USER QUERY // REGISTER',
         titleLine: 'CREATING GUEST PROFILE...',
         logLines: [
-          `> Khởi tạo tài khoản "@${username}"...`,
-          `> Phát hiện người dùng mới: ${displayName}`
+          `> Đang tạo tài khoản "@${username}"...`,
+          `> Hoàn tất hồ sơ của "${displayName}"`
         ],
-        detectedText: `Đã xác nhận tài khoản: @${username}`,
-        durationMs: 1300,
+        detectedText: `Tài khoản mới: @${username}`,
+        durationMs: 1200,
         onComplete: () => {
           currentUser = { role: 'guest', username, displayName };
+          persistSessionState();
           updateAuthHeaderUI();
           renderNews();
-          showToast(`Đăng ký thành công! Xin chào "${displayName}".`, 'success');
+          showToast(`Đăng ký xong rồi! Xin chào "${displayName}".`, 'success');
         }
       });
     };
@@ -2126,7 +2208,7 @@
       errEl.classList.add('hidden');
 
       if (!nickname || !fullName || !contact) {
-        errEl.textContent = 'Vui lòng khai báo đầy đủ Biệt danh, Họ tên và Thông tin liên hệ!';
+        errEl.textContent = 'Bạn điền đủ Biệt danh, Họ tên và Thông tin liên hệ giúp mình nhé!';
         errEl.classList.remove('hidden');
         return;
       }
@@ -2136,11 +2218,11 @@
         modeBadge: 'ANONYMOUS QUERY // FREE GUEST',
         titleLine: 'QUERYING ANONYMOUS SESSION...',
         logLines: [
-          '> Khởi tạo phiên định danh ngẫu nhiên...',
-          `> Phát hiện Guest tự do mang biệt danh "${nickname}"...`
+          '> Đang tạo phiên bình luận nhanh...',
+          `> Ghi nhận khách ghé thăm "${nickname}"...`
         ],
-        detectedText: `Phát hiện người dùng: ${nickname}`,
-        durationMs: 1350,
+        detectedText: `Xin chào: ${nickname}`,
+        durationMs: 1200,
         onComplete: () => {
           currentUser = {
             role: 'free-guest',
@@ -2149,14 +2231,16 @@
             contact,
             displayName: nickname
           };
+          persistSessionState();
           recordActivityLog({
             actorRole: 'free-guest',
             actorName: `${nickname} (${fullName} • ${contact})`,
+            targetView: 'view-news',
             actionText: `Guest tự do "${nickname}" đã khai báo thông tin và tham gia bình luận.`
           });
           updateAuthHeaderUI();
           renderNews();
-          showToast(`Xin chào "${nickname}"! Bạn đã có thể bình luận trên "Bảng tin".`, 'success');
+          showToast(`Xin chào "${nickname}"! Bạn có thể bình luận ở mục "Bảng tin" rồi đó.`, 'success');
         }
       });
     };
@@ -2177,10 +2261,10 @@
         modeBadge: 'ADMIN QUERY // SECURITY',
         titleLine: 'VERIFYING ADMIN CREDENTIALS...',
         logLines: [
-          `> Truy vấn quyền quản trị cho "${inputUser || 'admin'}"...`,
-          '> Kiểm tra khóa bảo mật & phiên làm việc...'
+          `> Đang xác minh quyền quản trị cho "${inputUser || 'admin'}"...`,
+          '> Kiểm tra khóa bảo mật...'
         ],
-        durationMs: 1400,
+        durationMs: 1250,
         onComplete: () => {
           const validUser = (adminCredentials.username || 'phelanamity').trim().toLowerCase();
           const validPass = (adminCredentials.password || '25012008phelanamity!@@!').trim();
@@ -2188,7 +2272,7 @@
             openAuthModal();
             selectAuthRole('admin');
             toggleAdminRecoveryForm(false);
-            errEl.textContent = 'Sai tên đăng nhập hoặc mật khẩu Admin. Vui lòng thử lại!';
+            errEl.textContent = 'Sai tên đăng nhập hoặc mật khẩu Admin. Bạn thử lại nhé!';
             errEl.classList.remove('hidden');
             return;
           }
@@ -2198,10 +2282,10 @@
             username: adminCredentials.username,
             displayName: 'Phelan Amity (Admin)'
           };
+          persistSessionState();
           updateAuthHeaderUI();
           renderNews();
 
-          // Mandatory Recovery Key reminder before entering Admin Console
           document.getElementById('reminder-recovery-key-code').textContent = adminCredentials.recoveryKey;
           document.getElementById('admin-recovery-reminder-modal').classList.remove('hidden');
         }
@@ -2210,7 +2294,7 @@
 
     window.copyReminderRecoveryKey = function() {
       navigator.clipboard?.writeText(adminCredentials.recoveryKey);
-      showToast('Đã sao chép mã "Recovery Key" vào bộ nhớ tạm!', 'success');
+      showToast('Đã sao chép mã "Recovery Key"!', 'success');
     };
 
     window.confirmSavedRecoveryKeyAndEnterConsole = function() {
@@ -2232,17 +2316,17 @@
       errEl.classList.add('hidden');
 
       if (!rcvInput || rcvInput !== adminCredentials.recoveryKey) {
-        errEl.textContent = 'Mã "Recovery Key" không chính xác!';
+        errEl.textContent = 'Mã Recovery Key không chính xác!';
         errEl.classList.remove('hidden');
         return;
       }
       if (!newPass || newPass.length < 6) {
-        errEl.textContent = 'Mật khẩu mới phải có ít nhất 6 ký tự!';
+        errEl.textContent = 'Mật khẩu mới cần dài ít nhất 6 ký tự!';
         errEl.classList.remove('hidden');
         return;
       }
       if (newPass !== confirmPass) {
-        errEl.textContent = 'Mật khẩu xác nhận không khớp!';
+        errEl.textContent = 'Mật khẩu xác nhận chưa khớp!';
         errEl.classList.remove('hidden');
         return;
       }
@@ -2253,17 +2337,16 @@
       await supabaseUpsertRecord('simbu_meta', 'admin_credentials', adminCredentials);
 
       toggleAdminRecoveryForm(false);
-      showToast('Đã đổi mật khẩu mới và hủy mã "Recovery Key" cũ! Vui lòng đăng nhập lại.', 'success');
+      showToast('Đã đặt mật khẩu mới và cấp mã "Recovery Key" mới! Bạn đăng nhập lại nhé.', 'success');
     };
 
     /* ==================== NEWS FEED, URL AUTO-HIGHLIGHT & COMMENTS ==================== */
     window.autoHighlightUrlsInTextarea = function(textareaId) {
       const el = document.getElementById(textareaId);
       if (!el) return;
-      // Keep raw URL clean in textarea while showing feedback that URLs are detected
       const urlRegex = /(https?:\/\/[^\s]+)/g;
       if (urlRegex.test(el.value)) {
-        showToast('Đã tự động nhận diện liên kết URL trong nội dung!', 'info');
+        showToast('Đã nhận diện đường dẫn URL trong nội dung!', 'info');
       }
     };
 
@@ -2307,7 +2390,7 @@
       if (!filtered.length) {
         feed.innerHTML = `
           <div class="rounded-3xl bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-10 text-center text-sm text-stone-500">
-            Chưa có bài viết nào phù hợp trong mục "Bảng tin".
+            Chưa có bài viết nào phù hợp trong mục Bảng tin.
           </div>
         `;
         return;
@@ -2391,7 +2474,7 @@
 
               <!-- Add Comment Box -->
               <div class="space-y-2.5 pt-1">
-                <textarea id="comment-input-${post.id}" rows="2" placeholder="${currentUser ? `Bình luận dưới tên "${currentUser.displayName}"...` : 'Nhấn vào đây hoặc nút "Login" để chọn vai trò trước khi bình luận...'}" onfocus="if(!currentUser) openAuthModal()" class="w-full px-3.5 py-2.5 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500"></textarea>
+                <textarea id="comment-input-${post.id}" rows="2" placeholder="${currentUser ? `Viết bình luận dưới tên ${currentUser.displayName}...` : 'Nhấn vào đây hoặc nút Login để chọn vai trò trước khi bình luận...'}" onfocus="if(!currentUser) openAuthModal()" class="w-full px-3.5 py-2.5 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500"></textarea>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2 flex-1 min-w-[200px]">
                     <input id="comment-media-${post.id}" type="text" placeholder="URL ảnh/video đính kèm (tùy chọn)..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs" />
@@ -2431,7 +2514,7 @@
       const text = (inputEl?.value || '').trim();
       const mediaUrl = (mediaEl?.value || '').trim();
       if (!text && !mediaUrl) {
-        showToast('Vui lòng nhập nội dung hoặc đính kèm tệp bình luận!', 'info');
+        showToast('Bạn nhập nội dung hoặc đính kèm tệp bình luận nhé!', 'info');
         return;
       }
 
@@ -2552,7 +2635,7 @@
     window.unlockSecretDiary = function() {
       const input = document.getElementById('diary-key-input').value.trim();
       if (!input || !diaryKeys.includes(input)) {
-        showToast('Mã khóa không chính xác. Vui lòng kiểm tra lại!', 'error');
+        showToast('Mã khóa chưa đúng. Bạn kiểm tra lại nhé!', 'error');
         return;
       }
       isDiaryUnlocked = true;
@@ -2581,15 +2664,15 @@
       `).join('');
     }
 
-    /* ==================== ADMIN CONSOLE ACTIONS ("LƯU THAY ĐỔI") ==================== */
+    /* ==================== ADMIN CONSOLE ACTIONS ==================== */
     window.switchAdminTab = function(tabId) {
       document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(tabId)?.classList.remove('hidden');
       document.querySelectorAll('.admin-tab-btn').forEach(btn => {
         const active = btn.getAttribute('data-admin-tab') === tabId;
         btn.className = active
-          ? 'admin-tab-btn shrink-0 px-4 py-2.5 rounded-2xl bg-rose-600 text-white text-xs font-bold'
-          : 'admin-tab-btn shrink-0 px-4 py-2.5 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold';
+          ? 'admin-tab-btn shrink-0 w-auto lg:w-full px-4 py-3 rounded-2xl bg-rose-600 text-white text-xs font-bold flex items-center gap-2.5 text-left transition-all'
+          : 'admin-tab-btn shrink-0 w-auto lg:w-full px-4 py-3 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold flex items-center gap-2.5 text-left transition-all';
       });
     };
 
@@ -2640,7 +2723,7 @@
       // Render News Inspector
       const newsListEl = document.getElementById('console-news-inspector-list');
       newsListEl.innerHTML = newsPosts.length ? newsPosts.map(p => `
-        <div class="p-4 rounded-2xl bg-stone-50 dark:bg-neutral-800/60 border border-stone-200/70 dark:border-neutral-700/70 flex items-center justify-between gap-3">
+        <div class="p-4 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200/70 dark:border-neutral-800 flex items-center justify-between gap-3">
           <div class="min-w-0">
             <div class="font-bold text-sm truncate">${escapeHtml(p.title)}</div>
             <div class="text-[11px] text-stone-400">${formatTimeAgo(p.createdAt)} • ${(p.comments || []).length} bình luận</div>
@@ -2649,7 +2732,7 @@
             Xóa bài
           </button>
         </div>
-      `).join('') : '<p class="text-xs text-stone-400">Hiện chưa có bài viết nào trên "Bảng tin".</p>';
+      `).join('') : '<p class="text-xs text-stone-400">Hiện chưa có bài viết nào trên Bảng tin.</p>';
 
       // Render Portfolio List
       const pfListEl = document.getElementById('console-portfolio-list');
@@ -2756,7 +2839,7 @@
       const mediaUrl = document.getElementById('news-new-media-url').value.trim();
 
       if (!title || !content) {
-        showToast('Vui lòng nhập đầy đủ tiêu đề và nội dung bài viết!', 'info');
+        showToast('Bạn nhập đủ tiêu đề và nội dung bài viết nhé!', 'info');
         return;
       }
 
@@ -2788,20 +2871,20 @@
         targetView: 'view-news',
         actionText: `Admin đã đăng bài viết mới "${title}" lên mục "Bảng tin".`
       });
-      showToast('Đã lưu thay đổi và đăng bài lên "Bảng tin"!', 'success');
+      showToast('Đã đăng bài viết mới lên mục "Bảng tin"!', 'success');
     };
 
     window.adminDeleteNewsPost = function(id) {
       showCustomConfirm(
         'Xóa bài viết',
-        'Bạn có chắc chắn muốn xóa bài viết này khỏi "Bảng tin" không?',
+        'Bạn có chắc muốn xóa bài viết này khỏi "Bảng tin" không?',
         async () => {
           newsPosts = newsPosts.filter(p => p.id !== id);
           persistLocalState();
           renderNews();
           renderAllConsolePanels();
           await supabaseDeleteRecord('simbu_news', id);
-          showToast('Đã xóa bài viết khỏi "Bảng tin"!', 'info');
+          showToast('Đã xóa bài viết khỏi mục "Bảng tin"!', 'info');
         }
       );
     };
@@ -2813,7 +2896,7 @@
       }
       showCustomConfirm(
         'Xóa toàn bộ bài viết',
-        'Bạn có chắc chắn muốn xóa toàn bộ bài viết (bao gồm cả bài mặc định) trên "Bảng tin" không?',
+        'Bạn có chắc muốn xóa toàn bộ bài viết (bao gồm cả bài mặc định) trên "Bảng tin" không?',
         async () => {
           const oldIds = newsPosts.map(p => p.id);
           newsPosts = [];
@@ -2823,7 +2906,7 @@
           for (const id of oldIds) {
             await supabaseDeleteRecord('simbu_news', id);
           }
-          showToast('Đã xóa sạch toàn bộ bài viết trên "Bảng tin"!', 'success');
+          showToast('Đã xóa toàn bộ bài viết trên mục "Bảng tin"!', 'success');
         }
       );
     };
@@ -2835,7 +2918,7 @@
       const mediaUrl = document.getElementById('pf-new-media').value.trim();
       const link = document.getElementById('pf-new-link').value.trim();
       if (!title) {
-        showToast('Vui lòng nhập tên dự án!', 'info');
+        showToast('Bạn nhập tên dự án trước nhé!', 'info');
         return;
       }
       const item = { id: 'pf_' + Date.now(), title, tag, desc, mediaUrl, link };
@@ -2855,7 +2938,7 @@
         targetView: 'view-portfolio',
         actionText: `Admin đã thêm dự án "${title}" vào mục "Portfolio".`
       });
-      showToast('Đã lưu thay đổi vào mục "Portfolio"!', 'success');
+      showToast('Đã thêm dự án vào mục "Portfolio"!', 'success');
     };
 
     window.adminDeletePortfolio = async function(id) {
@@ -2864,7 +2947,7 @@
       renderPortfolio();
       renderAllConsolePanels();
       await supabaseDeleteRecord('simbu_portfolio', id);
-      showToast('Đã xóa dự án khỏi "Portfolio".', 'info');
+      showToast('Đã xóa dự án khỏi mục "Portfolio".', 'info');
     };
 
     window.saveAboutMeSettings = async function() {
@@ -2888,7 +2971,7 @@
       const content = document.getElementById('diary-new-content').value.trim();
       const mediaUrl = document.getElementById('diary-new-media').value.trim();
       if (!title || !content) {
-        showToast('Vui lòng nhập tiêu đề và nội dung nhật ký!', 'info');
+        showToast('Bạn nhập đủ tiêu đề và nội dung nhật ký nhé!', 'info');
         return;
       }
       const entry = { id: 'diary_' + Date.now(), title, content, mediaUrl, createdAt: new Date().toISOString() };
@@ -2900,7 +2983,7 @@
       if (isDiaryUnlocked) renderDiaryEntries();
       renderAllConsolePanels();
       await supabaseUpsertRecord('simbu_diary', entry.id, entry);
-      showToast('Đã thêm trang nhật ký mới vào "Secret Diary"!', 'success');
+      showToast('Đã thêm trang nhật ký mới vào mục "Secret Diary"!', 'success');
     };
 
     window.adminDeleteDiary = async function(id) {
@@ -2920,7 +3003,7 @@
       persistLocalState();
       renderAllConsolePanels();
       await supabaseUpsertRecord('simbu_meta', 'diary_keys', { keys: diaryKeys });
-      showToast('Đã cấp mã khóa mở "Secret Diary" mới!', 'success');
+      showToast(`Đã tạo mã khóa "${code}" cho Secret Diary!`, 'success');
     };
 
     window.adminDeleteDiaryKey = async function(code) {
@@ -2949,11 +3032,11 @@
       adminCredentials.username = newUser;
       if (newPass) {
         if (newPass.length < 6) {
-          showToast('Mật khẩu mới cần tối thiểu 6 ký tự!', 'error');
+          showToast('Mật khẩu mới cần dài tối thiểu 6 ký tự!', 'error');
           return;
         }
         if (newPass !== confirmPass) {
-          showToast('Mật khẩu xác nhận không trùng khớp!', 'error');
+          showToast('Mật khẩu xác nhận chưa trùng khớp!', 'error');
           return;
         }
         adminCredentials.password = newPass;
@@ -2968,7 +3051,7 @@
       await supabaseUpsertRecord('simbu_meta', 'admin_credentials', adminCredentials);
       showToast(
         newPass
-          ? 'Đã đổi mật khẩu mới, hủy Recovery Key cũ và tạo mã Recovery Key mới!'
+          ? 'Đã đổi mật khẩu mới, hủy mã cũ và tạo mã "Recovery Key" mới!'
           : 'Đã lưu thay đổi tên đăng nhập Admin!',
         'success'
       );
@@ -3050,7 +3133,11 @@
     /* ==================== INITIALIZE APP SEQUENCE ==================== */
     initSavedTheme();
     loadLocalState();
+    restoreSessionStateOnLoad();
+    setupIdleTracking();
+    updateAuthHeaderUI();
     renderAllViews();
+    switchView(currentViewId, true, true);
     updateCountdowns();
     setInterval(updateCountdowns, 1000);
 
@@ -3062,12 +3149,12 @@
         '> Giải mã bộ nhớ đệm & định tuyến đường dẫn...',
         '> Hoàn tất kiểm tra hệ thống — Chuyển sang khởi tạo...'
       ],
-      durationMs: 1750,
+      durationMs: 1450,
       onComplete: () => {
         triggerSplashLoader('Đang mở không gian cá nhân...', true, () => {
           showFullscreenSyncOverlay();
           initSupabase().then(() => {
-            setTimeout(maybeShowAutoAnnouncementAfterBoot, 520);
+            setTimeout(maybeShowAutoAnnouncementAfterBoot, 450);
           });
         });
       }
