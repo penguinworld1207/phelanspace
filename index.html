@@ -162,7 +162,7 @@
       <div class="space-y-2.5">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/40 text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-emerald-600 dark:text-emerald-400">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-          <span>Supabase Realtime Sync</span>
+          <span>Dual-Cloud Realtime Sync</span>
         </span>
         <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-white leading-snug">
           Đang đồng bộ... Vui lòng chờ trong vài phút.
@@ -528,33 +528,59 @@
 
           <!-- CONSOLE TAB 1: HOME HERO SYNC EDITOR & CUSTOM EVENTS -->
           <div id="ctab-home-editor" class="console-panel space-y-6 fade-in-up">
-            <div id="cloud-config-card" class="rounded-[2rem] bg-gradient-to-br from-emerald-50/90 via-white to-sky-50/80 dark:from-emerald-950/25 dark:via-neutral-900 dark:to-sky-950/25 border border-emerald-200/80 dark:border-emerald-800/50 p-5 sm:p-6 shadow-sm space-y-4">
+            <div id="cloud-config-card" class="rounded-[2rem] bg-gradient-to-br from-emerald-50/90 via-white to-sky-50/80 dark:from-emerald-950/25 dark:via-neutral-900 dark:to-sky-950/25 border border-emerald-200/80 dark:border-emerald-800/50 p-5 sm:p-6 shadow-sm space-y-5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold">Supabase Realtime Database</span>
-                  <h3 class="font-serif text-xl sm:text-2xl font-bold mt-1">Kết nối Supabase (PostgreSQL Realtime đa thiết bị)</h3>
-                  <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Dán <b>Project URL</b> và <b>Anon Public Key</b> từ Supabase (Project Settings → API) để đồng bộ mọi thay đổi của Admin sang toàn bộ thiết bị Guest theo thời gian thực.</p>
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold">Dual-Cloud Architecture</span>
+                  <h3 class="font-serif text-xl sm:text-2xl font-bold mt-1">Tách đôi kho lưu trữ: Supabase (≤ 6MB) + Cloudinary (25GB Free &gt; 6MB)</h3>
+                  <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Dữ liệu chữ &amp; file nhẹ <b>≤ 6MB</b> lưu tại <code class="font-mono font-bold text-emerald-600">Supabase</code> để đồng bộ tức thì; file nặng <b>&gt; 6MB</b> (MP4, MP3 dài, ảnh nét cao) tự động đẩy sang <code class="font-mono font-bold text-sky-600">Cloudinary 25GB</code> để không bao giờ quá tải Supabase!</p>
                 </div>
                 <button type="button" onclick="pushAllLocalDataToCloud()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow shrink-0">
                   <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Đẩy dữ liệu lên Supabase ngay
                 </button>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="text-[11px] font-bold text-stone-500">Supabase Project URL</label>
-                  <input id="supabase-url-input" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-xs" />
+
+              <!-- Tier 1: Supabase -->
+              <div class="p-4 rounded-2xl bg-white/80 dark:bg-neutral-900/80 border border-emerald-200/70 dark:border-emerald-800/40 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300"><i class="fa-solid fa-bolt mr-1"></i> Tầng 1: Supabase Realtime Database &amp; Media nhẹ (≤ 6MB)</span>
                 </div>
-                <div>
-                  <label class="text-[11px] font-bold text-stone-500">Supabase Anon Public Key</label>
-                  <input id="supabase-anon-key-input" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-xs" />
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="text-[11px] font-bold text-stone-500">Supabase Project URL</label>
+                    <input id="supabase-url-input" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 font-mono text-xs" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] font-bold text-stone-500">Supabase Publishable / Anon Key</label>
+                    <input id="supabase-anon-key-input" type="text" placeholder="sb_publishable_... hoặc eyJhbGci..." class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 font-mono text-xs" />
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="cloud-config-helper-msg" class="text-[11px] text-stone-500">Đồng bộ mọi thiết bị tức thì qua bảng <code class="font-mono font-bold">simbu_store</code>.</span>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="clearSavedCloudConfig()" class="px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold text-stone-600 dark:text-stone-300">Ngắt kết nối</button>
+                    <button type="button" onclick="applyPastedCloudConfig()" class="px-5 py-2 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold shadow">Kết nối Supabase</button>
+                  </div>
                 </div>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span id="cloud-config-helper-msg" class="text-[11px] text-stone-500">Sử dụng bảng <code class="font-mono font-bold text-emerald-600">simbu_store</code> trên Supabase để lưu trữ &amp; phát sóng Realtime.</span>
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="clearSavedCloudConfig()" class="px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold text-stone-600 dark:text-stone-300">Ngắt kết nối</button>
-                  <button type="button" onclick="applyPastedCloudConfig()" class="px-5 py-2 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold shadow">Kết nối Supabase Realtime</button>
+
+              <!-- Tier 2: Cloudinary 25GB Free -->
+              <div class="p-4 rounded-2xl bg-white/80 dark:bg-neutral-900/80 border border-sky-200/70 dark:border-sky-800/40 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-sky-700 dark:text-sky-300"><i class="fa-solid fa-cloud mr-1"></i> Tầng 2: Cloudinary CDN (25GB Free — chuyên lưu MP4 / MP3 / Ảnh &gt; 6MB)</span>
+                  <a href="https://cloudinary.com/users/register_free" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-sky-600 underline">Tạo Cloudinary 25GB miễn phí →</a>
                 </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="text-[11px] font-bold text-stone-500">Cloudinary Cloud Name</label>
+                    <input id="edit-cloudinary-cloudname" type="text" oninput="liveSyncCloudinaryConfig()" placeholder="VD: dxyz123abc" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 font-mono text-xs" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] font-bold text-stone-500">Unsigned Upload Preset</label>
+                    <input id="edit-cloudinary-preset" type="text" oninput="liveSyncCloudinaryConfig()" placeholder="VD: phelan_unsigned" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 font-mono text-xs" />
+                  </div>
+                </div>
+                <p class="text-[11px] text-stone-500">Khi điền 2 thông số này (đồng bộ tự động lên Supabase), mọi file <b>&gt; 6MB</b> (hoặc khi Supabase đầy) sẽ tự động chuyển hướng sang Cloudinary mà không làm nặng cơ sở dữ liệu!</p>
               </div>
             </div>
 
@@ -600,8 +626,8 @@
 
             <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-4">
               <div>
-                <h3 class="font-serif text-xl font-bold text-amber-600 dark:text-amber-400">Đặt sự kiện riêng lên Trang chủ (kèm đếm ngược &amp; ảnh đính kèm)</h3>
-                <p class="text-xs text-stone-500 mt-0.5">Ngoài lịch sự kiện Việt Nam tự động theo thời gian thực, Admin có thể đăng thêm các sự kiện cá nhân/kỷ niệm kèm đồng hồ đếm ngược và nhiều ảnh đính kèm.</p>
+                <h3 class="font-serif text-xl font-bold text-amber-600 dark:text-amber-400">Đặt sự kiện riêng lên Trang chủ (kèm đếm ngược &amp; media đính kèm)</h3>
+                <p class="text-xs text-stone-500 mt-0.5">Ngoài lịch sự kiện Việt Nam tự động theo thời gian thực, Admin có thể đăng thêm các sự kiện cá nhân/kỷ niệm kèm đồng hồ đếm ngược và ảnh/video/nhạc đính kèm.</p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <input id="event-title-input" type="text" placeholder="Tên sự kiện (VD: Kỷ niệm triển lãm ảnh)..." class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
@@ -609,7 +635,7 @@
               </div>
               <textarea id="event-desc-input" rows="2" placeholder="Mô tả chi tiết sự kiện..." class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm"></textarea>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <input type="file" accept="image/*" multiple onchange="handleMultiFileAttachment(event, 'event')" class="text-xs file:mr-2 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-700 hover:file:bg-amber-200" />
+                <input type="file" accept="image/*,video/mp4,video/webm,audio/mpeg,audio/mp3,audio/wav,audio/ogg" multiple onchange="handleMultiFileAttachment(event, 'event')" class="text-xs file:mr-2 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-700 hover:file:bg-amber-200" />
                 <button onclick="addCustomHomeEvent()" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shrink-0">
                   <i class="fa-solid fa-calendar-plus mr-1"></i> Đăng sự kiện lên Trang chủ
                 </button>
@@ -635,7 +661,10 @@
             </div>
 
             <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-6 shadow-sm space-y-4">
-              <h3 class="font-serif text-xl sm:text-2xl font-bold text-rose-600 dark:text-rose-400">Đăng bài viết News mới</h3>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-rose-600 dark:text-rose-400">Đăng bài viết News mới</h3>
+                <span class="px-2.5 py-1 rounded-full bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 text-[10px] font-bold">Tự động phân luồng: ≤ 6MB → Supabase | &gt; 6MB → Cloudinary</span>
+              </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <input id="console-news-title" type="text" placeholder="Tiêu đề bài viết..." class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
                 <select id="console-news-tag-select" class="px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm font-semibold"></select>
@@ -667,8 +696,8 @@
 
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-2">
-                  <input type="file" accept="image/*" multiple onchange="handleMultiFileAttachment(event, 'news')" class="text-xs file:mr-2 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-rose-100 file:text-rose-700 hover:file:bg-rose-200" />
-                  <input id="console-news-image-url" type="url" placeholder="Hoặc dán URL ảnh..." class="px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs" />
+                  <input type="file" accept="image/*,video/mp4,video/webm,audio/mpeg,audio/mp3,audio/wav,audio/ogg" multiple onchange="handleMultiFileAttachment(event, 'news')" class="text-xs file:mr-2 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-rose-100 file:text-rose-700 hover:file:bg-rose-200" />
+                  <input id="console-news-image-url" type="url" placeholder="Hoặc dán URL Ảnh / MP4 / MP3..." class="px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs" />
                   <button type="button" onclick="appendNewsUrlToSequence()" class="px-3 py-2 rounded-xl bg-stone-200 dark:bg-neutral-700 text-xs font-bold hover:opacity-85">+ Thêm vào chuỗi</button>
                 </div>
                 <button onclick="submitConsoleNewsPost()" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow shrink-0">Đăng bài News</button>
@@ -711,8 +740,8 @@
                 </select>
               </div>
               <div class="flex flex-col sm:flex-row gap-2 items-center">
-                <input id="console-diary-file" type="file" accept="image/*" multiple onchange="handleMultiFileAttachment(event, 'diary')" class="text-xs file:mr-2 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-700 hover:file:bg-amber-200 shrink-0" />
-                <input id="console-diary-image-url" type="url" placeholder="Hoặc dán link ảnh kỷ niệm..." class="flex-1 w-full px-4 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
+                <input id="console-diary-file" type="file" accept="image/*,video/mp4,video/webm,audio/mpeg,audio/mp3,audio/wav,audio/ogg" multiple onchange="handleMultiFileAttachment(event, 'diary')" class="text-xs file:mr-2 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-700 hover:file:bg-amber-200 shrink-0" />
+                <input id="console-diary-image-url" type="url" placeholder="Hoặc dán link Ảnh / MP4 / MP3 kỷ niệm..." class="flex-1 w-full px-4 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm" />
               </div>
               <div id="diary-attachments-preview" class="flex flex-wrap gap-2"></div>
               <textarea id="console-diary-content" rows="4" placeholder="Nội dung trang nhật ký..." class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm"></textarea>
@@ -817,8 +846,8 @@
                 <textarea id="port-desc-input" rows="3" placeholder="Mô tả chi tiết câu chuyện phía sau tác phẩm..." class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-sm"></textarea>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div class="flex flex-wrap items-center gap-2">
-                    <input type="file" accept="image/*" multiple onchange="handleMultiFileAttachment(event, 'portfolio')" class="text-xs file:mr-2 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-700 hover:file:bg-amber-200" />
-                    <input id="port-image-url" type="url" placeholder="Hoặc dán URL ảnh..." class="px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs" />
+                    <input type="file" accept="image/*,video/mp4,video/webm,audio/mpeg,audio/mp3,audio/wav,audio/ogg" multiple onchange="handleMultiFileAttachment(event, 'portfolio')" class="text-xs file:mr-2 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-700 hover:file:bg-amber-200" />
+                    <input id="port-image-url" type="url" placeholder="Hoặc dán URL Ảnh / MP4 / MP3..." class="px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs" />
                   </div>
                   <button onclick="addPortfolioItem()" class="px-6 py-2.5 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold shrink-0">Đăng lên Portfolio</button>
                 </div>
@@ -1152,6 +1181,14 @@
 
       <div id="lb-media-wrap" class="relative max-h-[65vh] overflow-hidden bg-black flex items-center justify-center">
         <img id="lb-image" src="" alt="Preview" class="max-h-[65vh] w-auto object-contain" />
+        <video id="lb-video" src="" controls playsinline class="hidden max-h-[65vh] w-full object-contain"></video>
+        <div id="lb-audio-wrap" class="hidden w-full p-8 sm:p-12 flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-rose-950 via-neutral-900 to-amber-950 text-white">
+          <div class="w-16 h-16 rounded-3xl bg-white/10 flex items-center justify-center text-3xl text-rose-400">
+            <i class="fa-solid fa-music"></i>
+          </div>
+          <audio id="lb-audio" src="" controls class="w-full max-w-md"></audio>
+        </div>
+
         <button id="lb-prev-btn" onclick="stepLightboxImage(-1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-2xl bg-black/60 hover:bg-black/85 text-white flex items-center justify-center">
           <i class="fa-solid fa-chevron-left"></i>
         </button>
@@ -1195,7 +1232,7 @@
   <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
   <div id="toast-container" class="fixed bottom-20 lg:bottom-6 right-4 z-[90] flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ==================== JAVASCRIPT APPLICATION LOGIC (SUPABASE REALTIME) ==================== -->
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC (DUAL-CLOUD: SUPABASE + CLOUDINARY) ==================== -->
   <script type="module">
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -1205,7 +1242,15 @@
       anonKey: "sb_publishable_7nYXZED4vyddaij_FUXIuA_KG-H44Em"
     };
 
+    const CLOUDINARY_DEFAULT_CONFIG = {
+      cloudName: "akhdwsal",
+      preset: "phelan_unsigned"
+    };
+
+    const SUPABASE_STORAGE_BUCKET = 'simbu-media';
     const SUPABASE_CFG_STORAGE_KEY = 'simbu_supabase_cfg_v1';
+    const SUPABASE_MAX_DIRECT_MB = 6; // Ngưỡng 6MB: <= 6MB đẩy Supabase, > 6MB tự động đẩy sang Cloudinary 25GB
+
     function resolveInitialSupabaseConfig() {
       if (SUPABASE_DEFAULT_CONFIG.url && SUPABASE_DEFAULT_CONFIG.anonKey) {
         return {
@@ -1246,6 +1291,113 @@
           renderAdminNotifications();
         }
       };
+    }
+
+    // -------------------- MEDIA TYPE DETECTION & SMART DUAL-STORAGE UPLOADER --------------------
+    function detectMediaType(url) {
+      const s = String(url || '').toLowerCase();
+      if (s.startsWith('data:video/') || /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(s) || s.includes('/video/upload/')) return 'video';
+      if (s.startsWith('data:audio/') || /\.(mp3|wav|ogg|m4a|aac)(\?|#|$)/i.test(s)) return 'audio';
+      return 'image';
+    }
+
+    function renderMediaItemHtml(src, altText = '', clickHandler = '', wrapperClass = '') {
+      const type = detectMediaType(src);
+      const safeSrc = escapeHtml(src);
+      const safeAlt = escapeHtml(altText);
+      if (type === 'video') {
+        return `
+          <div class="${wrapperClass} relative bg-black overflow-hidden">
+            <video src="${safeSrc}" controls playsinline preload="metadata" class="w-full h-full max-h-[460px] object-contain mx-auto"></video>
+          </div>`;
+      }
+      if (type === 'audio') {
+        return `
+          <div class="${wrapperClass} p-4 sm:p-5 bg-gradient-to-r from-rose-50 via-amber-50/70 to-stone-100 dark:from-rose-950/40 dark:via-neutral-900 dark:to-amber-950/30 border border-stone-200/70 dark:border-neutral-800 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow">
+              <i class="fa-solid fa-music"></i>
+            </div>
+            <audio src="${safeSrc}" controls preload="metadata" class="w-full h-10"></audio>
+          </div>`;
+      }
+      return `
+        <div ${clickHandler ? `onclick="${clickHandler}"` : ''} class="${clickHandler ? 'cursor-pointer' : ''} ${wrapperClass} overflow-hidden bg-stone-100 dark:bg-neutral-800">
+          <img src="${safeSrc}" alt="${safeAlt}" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500" />
+        </div>`;
+    }
+
+    async function uploadFileToSupabaseStorage(file, folder = 'uploads') {
+      if (!supabase) return null;
+      const ext = (file.name.split('.').pop() || 'bin').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+      const filePath = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error } = await supabase.storage
+        .from(SUPABASE_STORAGE_BUCKET)
+        .upload(filePath, file, {
+          cacheControl: '3600',
+          contentType: file.type || 'application/octet-stream',
+          upsert: false
+        });
+
+      if (error) {
+        console.warn('Supabase Storage upload error:', error.message);
+        return null;
+      }
+      const { data } = supabase.storage.from(SUPABASE_STORAGE_BUCKET).getPublicUrl(filePath);
+      return data?.publicUrl || null;
+    }
+
+    async function uploadFileToCloudinary(file, folder = 'phelan-amity') {
+      const cloudName = (siteConfig.cloudinaryCloudName || '').trim();
+      const uploadPreset = (siteConfig.cloudinaryPreset || '').trim();
+      if (!cloudName || !uploadPreset) return null;
+
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('upload_preset', uploadPreset);
+        formData.append('folder', folder);
+
+        const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/auto/upload`;
+        const resp = await fetch(endpoint, { method: 'POST', body: formData });
+        if (!resp.ok) {
+          console.warn('Cloudinary HTTP error:', resp.status);
+          return null;
+        }
+        const json = await resp.json();
+        return json.secure_url || json.url || null;
+      } catch (err) {
+        console.warn('Cloudinary upload exception:', err);
+        return null;
+      }
+    }
+
+    async function smartDualStorageUpload(file, folder = 'uploads') {
+      const sizeMB = file.size / (1024 * 1024);
+      const hasCloudinary = Boolean((siteConfig.cloudinaryCloudName || '').trim() && (siteConfig.cloudinaryPreset || '').trim());
+
+      // 1. File nặng (> 6MB): ưu tiên đẩy thẳng sang Cloudinary 25GB để tránh làm quá tải Supabase
+      if (sizeMB > SUPABASE_MAX_DIRECT_MB) {
+        if (hasCloudinary) {
+          const cloudUrl = await uploadFileToCloudinary(file, `phelan-${folder}`);
+          if (cloudUrl) return { url: cloudUrl, provider: 'Cloudinary (25GB)' };
+        }
+        if (sizeMB <= 50) {
+          const supaUrl = await uploadFileToSupabaseStorage(file, folder);
+          if (supaUrl) return { url: supaUrl, provider: 'Supabase Storage' };
+        }
+        return { url: null, reason: hasCloudinary ? 'upload_failed' : 'need_cloudinary' };
+      }
+
+      // 2. File nhẹ (<= 6MB): đẩy Supabase Storage trước; nếu bucket đầy hoặc chưa bật thì dự phòng sang Cloudinary
+      const supaUrl = await uploadFileToSupabaseStorage(file, folder);
+      if (supaUrl) return { url: supaUrl, provider: 'Supabase Storage' };
+
+      if (hasCloudinary) {
+        const cloudUrl = await uploadFileToCloudinary(file, `phelan-${folder}`);
+        if (cloudUrl) return { url: cloudUrl, provider: 'Cloudinary (25GB)' };
+      }
+
+      return { url: null, reason: 'fallback_local' };
     }
 
     // -------------------- 1. REAL-TIME VIETNAM CALENDAR & HOLIDAYS --------------------
@@ -1567,7 +1719,9 @@
       portfolioTags: ['Nhiếp ảnh', 'Thiết kế đồ họa', 'Ứng dụng Web'],
       emailJsServiceId: '',
       emailJsTemplateId: '',
-      emailJsPublicKey: ''
+      emailJsPublicKey: '',
+      cloudinaryCloudName: CLOUDINARY_DEFAULT_CONFIG.cloudName,
+      cloudinaryPreset: CLOUDINARY_DEFAULT_CONFIG.preset
     };
 
     const SEED_NEWS = [
@@ -1804,7 +1958,7 @@
       return (tmp.textContent || tmp.innerText || '').trim();
     }
 
-    window.copySourceText = function(inputIdOrRawText, isRaw = false, customToastMsg = 'Đã sao chép nguồn ảnh (Image Source)!') {
+    window.copySourceText = function(inputIdOrRawText, isRaw = false, customToastMsg = 'Đã sao chép nguồn media!') {
       const textToCopy = isRaw ? inputIdOrRawText : (document.getElementById(inputIdOrRawText)?.value || '');
       if (!textToCopy) {
         showToast('Chưa có nội dung để sao chép!', 'error');
@@ -2517,6 +2671,8 @@
       setVal('edit-emailjs-service', siteConfig.emailJsServiceId);
       setVal('edit-emailjs-template', siteConfig.emailJsTemplateId);
       setVal('edit-emailjs-pubkey', siteConfig.emailJsPublicKey);
+      setVal('edit-cloudinary-cloudname', siteConfig.cloudinaryCloudName);
+      setVal('edit-cloudinary-preset', siteConfig.cloudinaryPreset);
 
       renderConsoleAboutCardsList();
       renderConsoleAboutLinksList();
@@ -2540,6 +2696,12 @@
       scheduleAutoSyncSiteConfig();
     };
 
+    window.liveSyncCloudinaryConfig = function() {
+      siteConfig.cloudinaryCloudName = document.getElementById('edit-cloudinary-cloudname')?.value.trim() || '';
+      siteConfig.cloudinaryPreset = document.getElementById('edit-cloudinary-preset')?.value.trim() || '';
+      scheduleAutoSyncSiteConfig();
+    };
+
     window.liveSyncAboutConfig = function() {
       siteConfig.aboutAvatar = document.getElementById('edit-about-avatar')?.value.trim() || '';
       siteConfig.aboutName = document.getElementById('edit-about-name')?.value || 'Phelan Amity';
@@ -2555,8 +2717,9 @@
     window.handleHomeHeroFileUpload = async function(event) {
       const file = event.target.files?.[0];
       if (!file) return;
-      const compressed = await compressImageFile(file, 1400, 0.85);
-      siteConfig.homeImage = compressed;
+      showToast('Đang tải ảnh bìa lên kho lưu trữ...', 'info');
+      const res = await smartDualStorageUpload(file, 'hero');
+      siteConfig.homeImage = res.url || await compressImageFile(file, 1400, 0.85);
       applySiteConfigToUI();
       await saveSiteConfigToCloud(true);
       event.target.value = '';
@@ -2565,8 +2728,9 @@
     window.handleAboutAvatarFileUpload = async function(event) {
       const file = event.target.files?.[0];
       if (!file) return;
-      const compressed = await compressImageFile(file, 800, 0.86);
-      siteConfig.aboutAvatar = compressed;
+      showToast('Đang tải ảnh đại diện lên kho lưu trữ...', 'info');
+      const res = await smartDualStorageUpload(file, 'avatar');
+      siteConfig.aboutAvatar = res.url || await compressImageFile(file, 800, 0.86);
       applySiteConfigToUI();
       await saveSiteConfigToCloud(true);
       event.target.value = '';
@@ -2687,13 +2851,37 @@
       if (notifyUser) showToast('Đã lưu và đồng bộ lên Supabase tức thì!', 'success');
     };
 
-    // -------------------- 8. MULTI-FILE ATTACHMENT & SEQUENCE PRIORITY --------------------
+    // -------------------- 8. MULTI-FILE ATTACHMENT (DUAL-CLOUD ROUTING + SEQUENCE PRIORITY) --------------------
     window.handleMultiFileAttachment = async function(event, contextKey) {
       const files = Array.from(event.target.files || []);
       if (!files.length) return;
+
+      showToast(`Đang phân luồng và tải lên ${files.length} tệp media...`, 'info');
+      let uploadedCount = 0;
+      let lastProvider = '';
+
       for (const file of files) {
-        const compressed = await compressImageFile(file, 1280, 0.82);
-        window.draftAttachments[contextKey].push(compressed);
+        const sizeMB = file.size / (1024 * 1024);
+        const result = await smartDualStorageUpload(file, contextKey);
+
+        if (result.url) {
+          window.draftAttachments[contextKey].push(result.url);
+          uploadedCount++;
+          lastProvider = result.provider;
+        } else if (file.type.startsWith('image/') && sizeMB <= 3) {
+          const compressed = await compressImageFile(file, 1280, 0.82);
+          window.draftAttachments[contextKey].push(compressed);
+          uploadedCount++;
+          lastProvider = 'Tối ưu nhẹ nội bộ';
+        } else if (result.reason === 'need_cloudinary') {
+          showToast(`Tệp "${file.name}" (${sizeMB.toFixed(1)}MB > 6MB): Hãy điền Cloudinary Cloud Name & Upload Preset ở Tab 1 để lưu không giới hạn!`, 'error');
+        } else {
+          showToast(`Không thể tải "${file.name}" (${sizeMB.toFixed(1)}MB). Hãy kiểm tra cấu hình Supabase Storage hoặc Cloudinary!`, 'error');
+        }
+      }
+
+      if (uploadedCount > 0) {
+        showToast(`Đã tải lên ${uploadedCount} tệp qua ${lastProvider}!`, 'success');
       }
       renderDraftAttachmentsPreview(contextKey);
       event.target.value = '';
@@ -2730,6 +2918,17 @@
       renderDraftAttachmentsPreview(contextKey);
     };
 
+    function renderThumbPreviewBadge(src) {
+      const mType = detectMediaType(src);
+      if (mType === 'video') {
+        return `<div class="w-12 h-12 rounded-lg bg-stone-900 text-sky-400 flex flex-col items-center justify-center shrink-0 text-xs font-bold"><i class="fa-solid fa-film"></i><span class="text-[9px]">MP4</span></div>`;
+      }
+      if (mType === 'audio') {
+        return `<div class="w-12 h-12 rounded-lg bg-rose-950 text-rose-400 flex flex-col items-center justify-center shrink-0 text-xs font-bold"><i class="fa-solid fa-music"></i><span class="text-[9px]">MP3</span></div>`;
+      }
+      return `<img src="${escapeHtml(src)}" class="w-12 h-12 rounded-lg object-cover shrink-0" />`;
+    }
+
     function renderDraftAttachmentsPreview(contextKey) {
       const box = document.getElementById(`${contextKey}-attachments-preview`);
       if (!box) return;
@@ -2739,12 +2938,12 @@
         return;
       }
       if (contextKey === 'news') {
-        box.innerHTML = `<div class="text-[11px] font-bold text-stone-400">Thứ tự hiển thị chuỗi ảnh (${arr.length} ảnh — ưu tiên từ #1):</div>` + arr.map((src, i) => `
+        box.innerHTML = `<div class="text-[11px] font-bold text-stone-400">Thứ tự hiển thị chuỗi media (${arr.length} tệp — ưu tiên từ #1):</div>` + arr.map((src, i) => `
           <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200/70 dark:border-neutral-700 text-xs">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="px-2 py-0.5 rounded-md ${i === 0 ? 'bg-rose-600 text-white' : 'bg-stone-200 dark:bg-neutral-700'} font-mono font-bold text-[10px]">#${i + 1}</span>
-              <img src="${src}" class="w-12 h-12 rounded-lg object-cover shrink-0" />
-              <span class="truncate text-stone-500 font-mono text-[11px]">${i === 0 ? 'Ảnh bìa ưu tiên đầu tiên' : 'Ảnh tiếp theo trong chuỗi'}</span>
+              ${renderThumbPreviewBadge(src)}
+              <span class="truncate text-stone-500 font-mono text-[11px]">${src.includes('cloudinary.com') ? 'Cloudinary CDN' : 'Supabase Storage'}</span>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               ${i > 0 ? `<button type="button" onclick="promoteDraftAttachmentFirst('news', ${i})" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-700 text-[10px] font-bold" title="Đưa lên #1">#1</button>` : ''}
@@ -2756,8 +2955,8 @@
         `).join('');
       } else {
         box.innerHTML = arr.map((src, i) => `
-          <div class="relative w-16 h-16 rounded-xl overflow-hidden border border-stone-200 dark:border-neutral-700">
-            <img src="${src}" class="w-full h-full object-cover" />
+          <div class="relative w-16 h-16 rounded-xl overflow-hidden border border-stone-200 dark:border-neutral-700 flex items-center justify-center bg-stone-900">
+            ${detectMediaType(src) === 'video' ? '<span class="text-sky-400 text-xs font-bold"><i class="fa-solid fa-film mr-1"></i>MP4</span>' : detectMediaType(src) === 'audio' ? '<span class="text-rose-400 text-xs font-bold"><i class="fa-solid fa-music mr-1"></i>MP3</span>' : `<img src="${escapeHtml(src)}" class="w-full h-full object-cover" />`}
             <button type="button" onclick="removeDraftAttachment('${contextKey}', ${i})" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-black/70 text-white text-[10px] flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
           </div>
         `).join('');
@@ -3047,19 +3246,33 @@
           const imgs = (post.images || []).filter(Boolean);
           let mediaHtml = '';
           if (imgs.length === 1) {
-            mediaHtml = `<div onclick="openMediaLightbox('${post.id}', 'news', 0)" class="cursor-pointer aspect-[16/9] overflow-hidden bg-stone-100 dark:bg-neutral-800"><img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(post.title)}" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500" /></div>`;
+            const mType = detectMediaType(imgs[0]);
+            mediaHtml = renderMediaItemHtml(
+              imgs[0],
+              post.title,
+              mType === 'image' ? `openMediaLightbox('${post.id}', 'news', 0)` : '',
+              mType === 'image' ? 'aspect-[16/9]' : 'm-3 sm:m-4 mb-0 rounded-2xl'
+            );
           } else if (imgs.length > 1) {
+            const firstType = detectMediaType(imgs[0]);
             mediaHtml = `
               <div class="space-y-2 p-3 sm:p-4 pb-0">
-                <div onclick="openMediaLightbox('${post.id}', 'news', 0)" class="cursor-pointer aspect-[16/9] rounded-2xl overflow-hidden bg-stone-100 dark:bg-neutral-800">
-                  <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(post.title)}" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500" />
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  ${imgs.slice(1).map((src, idx) => `
-                    <div onclick="openMediaLightbox('${post.id}', 'news', ${idx + 1})" class="cursor-pointer aspect-[4/3] rounded-xl overflow-hidden bg-stone-100 dark:bg-neutral-800">
-                      <img src="${escapeHtml(src)}" alt="Ảnh #${idx + 2}" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500" />
-                    </div>
-                  `).join('')}
+                ${renderMediaItemHtml(
+                  imgs[0],
+                  post.title,
+                  firstType === 'image' ? `openMediaLightbox('${post.id}', 'news', 0)` : '',
+                  firstType === 'image' ? 'aspect-[16/9] rounded-2xl' : 'rounded-2xl'
+                )}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${imgs.slice(1).map((src, idx) => {
+                    const subType = detectMediaType(src);
+                    return renderMediaItemHtml(
+                      src,
+                      `Media #${idx + 2}`,
+                      subType === 'image' ? `openMediaLightbox('${post.id}', 'news', ${idx + 1})` : '',
+                      subType === 'image' ? 'aspect-[4/3] rounded-xl' : 'rounded-xl'
+                    );
+                  }).join('')}
                 </div>
               </div>`;
           }
@@ -3194,7 +3407,7 @@
                       </button>
                       <button onclick="shareNewsPost('${post.id}', 'download')" class="w-full px-3 py-2 rounded-xl hover:bg-stone-100 dark:hover:bg-neutral-800 text-left flex items-center gap-2.5 text-emerald-600 border-t border-stone-100 dark:border-neutral-800 pt-2">
                         <i class="fa-solid fa-download w-4"></i>
-                        <span>Tải ảnh${imgs.length ? ` (${imgs.length})` : ''}</span>
+                        <span>Tải media${imgs.length ? ` (${imgs.length})` : ''}</span>
                       </button>
                     </div>
                   </div>
@@ -3225,7 +3438,7 @@
               </div>
               <button onclick="deleteNewsPost('${post.id}')" class="px-3 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-600 text-xs font-bold shrink-0">Xóa bài hẳn</button>
             </div>
-            ${(post.images || []).length ? `<div class="space-y-1">${post.images.map((src, idx) => `<div class="flex items-center gap-2 text-[10px]"><span class="font-bold text-stone-400 shrink-0">Source ảnh #${idx + 1}:</span><input readonly value="${escapeHtml(src)}" class="flex-1 px-2 py-1 rounded bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-stone-500" /><button onclick="copySourceText(this.previousElementSibling.value, true)" class="px-2 py-1 rounded bg-stone-200 dark:bg-neutral-700 font-bold shrink-0">Copy</button></div>`).join('')}</div>` : ''}
+            ${(post.images || []).length ? `<div class="space-y-1">${post.images.map((src, idx) => `<div class="flex items-center gap-2 text-[10px]"><span class="font-bold text-stone-400 shrink-0">Source media #${idx + 1}:</span><input readonly value="${escapeHtml(src)}" class="flex-1 px-2 py-1 rounded bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-stone-500" /><button onclick="copySourceText(this.previousElementSibling.value, true)" class="px-2 py-1 rounded bg-stone-200 dark:bg-neutral-700 font-bold shrink-0">Copy</button></div>`).join('')}</div>` : ''}
           </div>
         `;
         }).join('');
@@ -3296,19 +3509,21 @@
       } else if (platform === 'download') {
         const imgs = post.images || [];
         if (!imgs.length) {
-          showToast('Bài viết này không đính kèm ảnh!', 'info');
+          showToast('Bài viết này không đính kèm tệp media!', 'info');
           return;
         }
         imgs.forEach((src, i) => {
+          const mType = detectMediaType(src);
+          const ext = mType === 'video' ? 'mp4' : mType === 'audio' ? 'mp3' : 'jpg';
           const a = document.createElement('a');
           a.href = src;
-          a.download = `phelan-amity-${postId}-${i + 1}.jpg`;
+          a.download = `phelan-amity-${postId}-${i + 1}.${ext}`;
           a.target = '_blank';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
         });
-        showToast(`Đang tải ${imgs.length} ảnh đính kèm...`, 'success');
+        showToast(`Đang tải ${imgs.length} tệp đính kèm...`, 'success');
       }
     };
 
@@ -3546,11 +3761,17 @@
         grid.innerHTML = filtered.map(item => {
           const validImages = (item.images || []).filter(Boolean);
           const cover = validImages[0] || '';
-          const imageBlock = cover
-            ? `<div class="aspect-[4/3] overflow-hidden bg-stone-100 dark:bg-neutral-800 relative">
-                <img src="${escapeHtml(cover)}" alt="${escapeHtml(item.title)}" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              </div>`
-            : '';
+          const mType = detectMediaType(cover);
+          let imageBlock = '';
+          if (cover) {
+            if (mType === 'video') {
+              imageBlock = `<div class="aspect-[4/3] overflow-hidden bg-black relative flex items-center justify-center"><video src="${escapeHtml(cover)}" muted playsinline preload="metadata" class="w-full h-full object-cover"></video><span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/75 text-white text-[10px] font-bold"><i class="fa-solid fa-play mr-1"></i>Video</span></div>`;
+            } else if (mType === 'audio') {
+              imageBlock = `<div class="aspect-[4/3] overflow-hidden bg-gradient-to-br from-rose-950 via-neutral-900 to-amber-950 text-white flex flex-col items-center justify-center gap-2"><i class="fa-solid fa-music text-3xl text-rose-400"></i><span class="text-xs font-bold">Bản thu âm / MP3</span></div>`;
+            } else {
+              imageBlock = `<div class="aspect-[4/3] overflow-hidden bg-stone-100 dark:bg-neutral-800 relative"><img src="${escapeHtml(cover)}" alt="${escapeHtml(item.title)}" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>`;
+            }
+          }
           return `
             <div onclick="openPortfolioLightbox('${item.id}')" class="cursor-pointer group rounded-[1.75rem] sm:rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
               ${imageBlock}
@@ -3582,22 +3803,44 @@
 
     let activeLightboxState = { images: [], index: 0 };
 
+    function renderActiveLightboxMedia(src) {
+      const mediaWrap = document.getElementById('lb-media-wrap');
+      const imgEl = document.getElementById('lb-image');
+      const vidEl = document.getElementById('lb-video');
+      const audWrap = document.getElementById('lb-audio-wrap');
+      const audEl = document.getElementById('lb-audio');
+
+      if (vidEl) { vidEl.pause(); vidEl.classList.add('hidden'); vidEl.src = ''; }
+      if (audEl) { audEl.pause(); audEl.src = ''; }
+      if (audWrap) audWrap.classList.add('hidden');
+      if (imgEl) { imgEl.classList.add('hidden'); imgEl.src = ''; }
+
+      const mType = detectMediaType(src);
+      if (mType === 'video' && vidEl) {
+        vidEl.src = src;
+        vidEl.classList.remove('hidden');
+      } else if (mType === 'audio' && audWrap && audEl) {
+        audEl.src = src;
+        audWrap.classList.remove('hidden');
+      } else if (imgEl) {
+        imgEl.src = src;
+        imgEl.classList.remove('hidden');
+        imgEl.onerror = () => mediaWrap?.classList.add('hidden');
+      }
+    }
+
     function renderLightboxState({ images = [], index = 0, category = '', tools = '', title = '', desc = '' }) {
       const validImgs = (images || []).filter(Boolean);
       activeLightboxState = { images: validImgs, index: Math.max(0, Math.min(index, validImgs.length - 1)) };
 
       const mediaWrap = document.getElementById('lb-media-wrap');
-      const imgEl = document.getElementById('lb-image');
       const prevBtn = document.getElementById('lb-prev-btn');
       const nextBtn = document.getElementById('lb-next-btn');
       const counterEl = document.getElementById('lb-counter');
 
       if (validImgs.length > 0) {
         mediaWrap?.classList.remove('hidden');
-        if (imgEl) {
-          imgEl.src = validImgs[activeLightboxState.index];
-          imgEl.onerror = () => mediaWrap?.classList.add('hidden');
-        }
+        renderActiveLightboxMedia(validImgs[activeLightboxState.index]);
         const hasMultiple = validImgs.length > 1;
         prevBtn?.classList.toggle('hidden', !hasMultiple);
         nextBtn?.classList.toggle('hidden', !hasMultiple);
@@ -3607,7 +3850,6 @@
         }
       } else {
         mediaWrap?.classList.add('hidden');
-        if (imgEl) imgEl.src = '';
         prevBtn?.classList.add('hidden');
         nextBtn?.classList.add('hidden');
         counterEl?.classList.add('hidden');
@@ -3624,9 +3866,8 @@
       const len = activeLightboxState.images.length;
       if (len <= 1) return;
       activeLightboxState.index = (activeLightboxState.index + delta + len) % len;
-      const imgEl = document.getElementById('lb-image');
       const counterEl = document.getElementById('lb-counter');
-      if (imgEl) imgEl.src = activeLightboxState.images[activeLightboxState.index];
+      renderActiveLightboxMedia(activeLightboxState.images[activeLightboxState.index]);
       if (counterEl) counterEl.textContent = `${activeLightboxState.index + 1} / ${len}`;
     };
 
@@ -3670,6 +3911,10 @@
     };
 
     window.closeLightbox = function() {
+      const vidEl = document.getElementById('lb-video');
+      const audEl = document.getElementById('lb-audio');
+      if (vidEl) vidEl.pause();
+      if (audEl) audEl.pause();
       document.getElementById('lightbox-modal')?.classList.add('hidden');
     };
 
@@ -3847,7 +4092,15 @@
               <span class="text-xs text-stone-400">${formatVNDateTime(d.createdAt)}</span>
             </div>
             <h3 class="font-serif text-xl sm:text-2xl font-bold">${escapeHtml(d.title)}</h3>
-            ${validImgs.length ? `<div class="grid grid-cols-1 gap-3">${validImgs.map((src, idx) => `<img onclick="openMediaLightbox('${d.id}', 'diary', ${idx})" src="${escapeHtml(src)}" onerror="this.style.display='none'" class="cursor-pointer w-full max-h-96 object-cover rounded-2xl border border-stone-200/60 dark:border-neutral-800" />`).join('')}</div>` : ''}
+            ${validImgs.length ? `<div class="grid grid-cols-1 gap-3">${validImgs.map((src, idx) => {
+              const mType = detectMediaType(src);
+              return renderMediaItemHtml(
+                src,
+                d.title,
+                mType === 'image' ? `openMediaLightbox('${d.id}', 'diary', ${idx})` : '',
+                'rounded-2xl border border-stone-200/60 dark:border-neutral-800'
+              );
+            }).join('')}</div>` : ''}
             <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed whitespace-pre-line">${escapeHtml(d.content)}</p>
           </article>
         `;
@@ -3931,7 +4184,7 @@
               <span data-event-countdown="${escapeHtml(ev.dateStr || '')}" class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-[11px] font-bold shrink-0">${formatCountdownText(ev.dateStr)}</span>
             </div>
             ${ev.desc ? `<p class="text-xs text-stone-500 dark:text-stone-400">${escapeHtml(ev.desc)}</p>` : ''}
-            ${validImgs.length ? `<div class="grid grid-cols-2 gap-2">${validImgs.map(src => `<img src="${escapeHtml(src)}" onerror="this.style.display='none'" class="w-full h-32 object-cover rounded-xl" />`).join('')}</div>` : ''}
+            ${validImgs.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${validImgs.map(src => renderMediaItemHtml(src, ev.title, '', 'rounded-xl')).join('')}</div>` : ''}
           </div>
         `;
         }).join('');
@@ -4169,7 +4422,7 @@
       const url = document.getElementById('supabase-url-input')?.value.trim();
       const anonKey = document.getElementById('supabase-anon-key-input')?.value.trim();
       if (!url || !anonKey) {
-        showToast('Vui lòng nhập đầy đủ Supabase Project URL và Anon Public Key!', 'error');
+        showToast('Vui lòng nhập đầy đủ Supabase Project URL và Publishable/Anon Key!', 'error');
         return;
       }
       if (!/^https:\/\/.+\.supabase\.co/i.test(url)) {
@@ -4239,6 +4492,8 @@
 
       if (grouped.simbu_config && Date.now() - lastLocalConfigWriteTs > 600) {
         siteConfig = { ...siteConfig, ...grouped.simbu_config };
+        if (!siteConfig.cloudinaryCloudName) siteConfig.cloudinaryCloudName = CLOUDINARY_DEFAULT_CONFIG.cloudName;
+        if (!siteConfig.cloudinaryPreset) siteConfig.cloudinaryPreset = CLOUDINARY_DEFAULT_CONFIG.preset;
         applySiteConfigToUI();
       }
       if (grouped.simbu_news.length) {
@@ -4353,6 +4608,8 @@
 
     // Bootstrap App Immediately
     const hadLocal = restoreLocalState();
+    if (!siteConfig.cloudinaryCloudName) siteConfig.cloudinaryCloudName = CLOUDINARY_DEFAULT_CONFIG.cloudName;
+    if (!siteConfig.cloudinaryPreset) siteConfig.cloudinaryPreset = CLOUDINARY_DEFAULT_CONFIG.preset;
     if (!hadLocal) {
       newsPosts = [...SEED_NEWS];
       portfolioItems = [...SEED_PORTFOLIO];
