@@ -440,22 +440,21 @@
 
     <!-- ==================== VIEW 4: SECRET DIARY ==================== -->
     <section id="view-diary" class="page-view hidden space-y-8 fade-in-up">
-      <div id="diary-lock-screen" class="max-w-lg mx-auto rounded-[2.25rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-7 sm:p-10 text-center shadow-xl space-y-5">
-        <div class="w-16 h-16 mx-auto rounded-3xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl">
-          <i class="fa-solid fa-lock"></i>
+      <div id="diary-lock-screen" class="max-w-md mx-auto rounded-[2.25rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-7 sm:p-9 text-center shadow-xl space-y-5">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl">
+          <i class="fa-solid fa-key"></i>
         </div>
-        <div class="space-y-1.5">
-          <span class="text-[11px] font-bold tracking-widest uppercase text-amber-600 dark:text-amber-400">Góc lưu giữ riêng tư</span>
-          <h2 class="font-serif text-3xl font-bold">Secret Diary</h2>
-          <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed">
-            Những trang viết ở đây được khóa riêng. Bạn nhập mã khóa được cấp để mở xem nhé (mã thử nghiệm: <span class="font-mono font-bold text-amber-600 dark:text-amber-400">PHELAN2026</span>).
-          </p>
-        </div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold">Secret Diary</h2>
 
-        <div class="space-y-3 pt-1">
-          <input id="diary-key-input" type="password" onkeyup="if(event.key==='Enter') unlockSecretDiary()" placeholder="Nhập mã khóa Secret Diary..." class="w-full px-4 py-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-center text-sm font-semibold focus:outline-none focus:border-amber-500">
+        <div class="space-y-3">
+          <div class="relative">
+            <input id="diary-key-input" type="password" onkeyup="if(event.key==='Enter') unlockSecretDiary()" placeholder="Nhập key để mở khóa..." class="w-full pl-4 pr-11 py-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-center text-sm font-semibold focus:outline-none focus:border-amber-500">
+            <button type="button" onclick="toggleSecretFieldVisibility('diary-key-input', this)" title="Hiện / Ẩn key" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1">
+              <i class="fa-regular fa-eye text-sm"></i>
+            </button>
+          </div>
           <button onclick="unlockSecretDiary()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-rose-600 text-white text-sm font-bold shadow-lg hover:opacity-95 active:scale-95 transition-all">
-            Mở khóa Secret Diary
+            Mở khóa
           </button>
         </div>
       </div>
@@ -783,6 +782,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
               <div class="space-y-1.5">
                 <label class="text-xs font-bold">Đính kèm tệp đa phương tiện (Ảnh, Video MP4, Âm thanh MP3)</label>
                 <div class="flex flex-col sm:flex-row gap-2.5">
+                  <input id="news-new-media-url" type="text" placeholder="Dán liên kết hoặc tải tệp trực tiếp từ máy..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
                   <label class="px-4 py-2.5 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-bold cursor-pointer flex items-center justify-between gap-2.5 shrink-0">
                     <i class="fa-solid fa-upload shrink-0"></i>
                     <span class="text-right ml-auto">Chọn tệp tải lên</span>
@@ -829,7 +829,13 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
                     <input id="admin-create-guest-name" type="text" placeholder="Họ tên hiển thị *" class="px-3 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs">
                     <input id="admin-create-guest-user" type="text" placeholder="Username (viết liền) *" class="px-3 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs">
                     <input id="admin-create-guest-email" type="email" placeholder="Email *" class="px-3 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs">
-                    <input id="admin-create-guest-pass" type="text" placeholder="Mật khẩu *" class="px-3 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs">
+                    <div class="relative">
+                      <input id="admin-create-guest-pass" type="password" placeholder="Mật khẩu *" class="w-full pl-3 pr-9 py-2 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs">
+                      <button type="button" onclick="toggleSecretFieldVisibility('admin-create-guest-pass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200">
+                        <i class="fa-regular fa-eye text-xs"></i>
+                      </button>
+                    </div>
+                  </div>
                   <button type="button" onclick="adminCreateGuestAccount()" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700 flex items-center justify-between gap-2">
                     <i class="fa-solid fa-user-plus shrink-0"></i>
                     <span class="text-right ml-auto">Tạo Guest Account</span>
@@ -1048,9 +1054,19 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
                   <label class="text-xs font-bold">Tên đăng nhập Admin</label>
                   <input id="admin-sec-username" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
                   <label class="text-xs font-bold">Mật khẩu mới (để trống nếu giữ nguyên)</label>
-                  <input id="admin-sec-newpass" type="password" placeholder="Nhập mật khẩu Admin mới..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+                  <div class="relative">
+                    <input id="admin-sec-newpass" type="password" placeholder="Nhập mật khẩu Admin mới..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+                    <button type="button" onclick="toggleSecretFieldVisibility('admin-sec-newpass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200">
+                      <i class="fa-regular fa-eye text-xs"></i>
+                    </button>
+                  </div>
                   <label class="text-xs font-bold">Xác nhận mật khẩu mới</label>
-                  <input id="admin-sec-confirmpass" type="password" placeholder="Nhập lại mật khẩu Admin mới..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+                  <div class="relative">
+                    <input id="admin-sec-confirmpass" type="password" placeholder="Nhập lại mật khẩu Admin mới..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+                    <button type="button" onclick="toggleSecretFieldVisibility('admin-sec-confirmpass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200">
+                      <i class="fa-regular fa-eye text-xs"></i>
+                    </button>
+                  </div>
                   <button onclick="adminUpdateCredentials()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700">
                     Lưu thay đổi
                   </button>
@@ -1080,80 +1096,109 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
 
   <!-- ==================== MODAL A: AUTH PORTAL ("BẠN LÀ...") ==================== -->
   <div id="auth-modal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="w-full max-w-md rounded-[2.25rem] bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 p-6 sm:p-7 shadow-2xl space-y-5 relative">
-      <button onclick="closeAuthModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-stone-100 dark:bg-neutral-800 text-stone-500 hover:text-stone-900 dark:hover:text-white flex items-center justify-center">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
+    <div class="w-full max-w-md rounded-[2.25rem] bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 p-6 sm:p-7 shadow-2xl space-y-5 relative overflow-hidden">
+      <div class="flex items-center justify-between">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-100 dark:bg-neutral-800 text-[11px] font-bold text-stone-500 dark:text-stone-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+          <span>Phelan Amity • Cổng truy cập</span>
+        </div>
+        <button onclick="closeAuthModal()" class="w-9 h-9 rounded-full bg-stone-100 dark:bg-neutral-800 text-stone-500 hover:text-stone-900 dark:hover:text-white flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
 
-      <!-- Step 1: Role Selector -->
-      <div id="auth-role-chooser" class="space-y-4">
+      <!-- Step 1: Smart Role Selector -->
+      <div id="auth-role-chooser" class="space-y-4 fade-in-up">
         <div class="space-y-1">
-          <span class="text-[11px] font-bold tracking-widest uppercase text-rose-600 dark:text-rose-400">Cổng truy cập</span>
-          <h3 class="font-serif text-2xl sm:text-3xl font-bold">Bạn là...</h3>
-          <p class="text-xs text-stone-500 dark:text-stone-400">Chọn vai trò phù hợp để tiếp tục tương tác trên trang.</p>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold">Chào bạn, bạn là...</h3>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Chọn cách bạn muốn tham gia trò chuyện và tương tác trên không gian này.</p>
         </div>
 
-        <div class="grid grid-cols-1 gap-3">
-          <button onclick="selectAuthRole('guest')" class="p-4 rounded-2xl border border-stone-200 dark:border-neutral-800 hover:border-rose-500 bg-stone-50/70 dark:bg-neutral-800/60 text-left flex items-center gap-3.5 transition-all group">
-            <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
-              <i class="fa-solid fa-user-check"></i>
+        <div class="grid grid-cols-1 gap-2.5">
+          <button onclick="selectAuthRole('guest')" class="p-4 rounded-2xl border border-stone-200 dark:border-neutral-800 hover:border-rose-500/70 bg-stone-50/70 dark:bg-neutral-800/60 text-left flex items-center justify-between gap-3.5 transition-all group">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-user-check"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold flex items-center gap-2">
+                  <span>Guest</span>
+                  <span class="px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[10px] font-bold">Thành viên</span>
+                </div>
+                <div class="text-[11px] text-stone-500 dark:text-stone-400 truncate">Đăng nhập hoặc tạo tài khoản lưu tên lâu dài.</div>
+              </div>
             </div>
-            <div>
-              <div class="text-sm font-extrabold">Guest</div>
-              <div class="text-[11px] text-stone-500 dark:text-stone-400">Đăng nhập hoặc đăng ký tài khoản thành viên cố định.</div>
-            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-stone-400 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
           </button>
 
-          <button onclick="selectAuthRole('free-guest')" class="p-4 rounded-2xl border border-stone-200 dark:border-neutral-800 hover:border-amber-500 bg-stone-50/70 dark:bg-neutral-800/60 text-left flex items-center gap-3.5 transition-all group">
-            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
-              <i class="fa-solid fa-user-secret"></i>
+          <button onclick="selectAuthRole('free-guest')" class="p-4 rounded-2xl border border-stone-200 dark:border-neutral-800 hover:border-amber-500/70 bg-stone-50/70 dark:bg-neutral-800/60 text-left flex items-center justify-between gap-3.5 transition-all group">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-feather-pointed"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold flex items-center gap-2">
+                  <span>Guest tự do</span>
+                  <span class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold">Nhanh</span>
+                </div>
+                <div class="text-[11px] text-stone-500 dark:text-stone-400 truncate">Xác thực nhanh không cần tạo mật khẩu cố định.</div>
+              </div>
             </div>
-            <div>
-              <div class="text-sm font-extrabold">Guest tự do</div>
-              <div class="text-[11px] text-stone-500 dark:text-stone-400">Bình luận ẩn danh sau khi khai báo thông tin và cam kết tuân thủ.</div>
-            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-stone-400 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
           </button>
 
-          <button onclick="selectAuthRole('admin')" class="p-4 rounded-2xl border border-stone-200 dark:border-neutral-800 hover:border-emerald-500 bg-stone-50/70 dark:bg-neutral-800/60 text-left flex items-center gap-3.5 transition-all group">
-            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
-              <i class="fa-solid fa-shield-halved"></i>
+          <button onclick="selectAuthRole('admin')" class="p-4 rounded-2xl border border-stone-200 dark:border-neutral-800 hover:border-emerald-500/70 bg-stone-50/70 dark:bg-neutral-800/60 text-left flex items-center justify-between gap-3.5 transition-all group">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold">Admin</div>
+                <div class="text-[11px] text-stone-500 dark:text-stone-400 truncate">Khu vực quản trị của chủ trang Phelan Amity.</div>
+              </div>
             </div>
-            <div>
-              <div class="text-sm font-extrabold">Admin</div>
-              <div class="text-[11px] text-stone-500 dark:text-stone-400">Khu vực quản trị của chủ trang Phelan Amity.</div>
-            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-stone-400 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
           </button>
         </div>
       </div>
 
       <!-- Step 2A: Guest Account Portal -->
-      <div id="auth-guest-panel" class="hidden space-y-4">
-        <button onclick="backToRoleChooser()" class="text-xs font-bold text-stone-500 hover:text-rose-600 flex items-center gap-1.5">
-          <i class="fa-solid fa-arrow-left"></i>
-          <span>Quay lại chọn vai trò</span>
-        </button>
+      <div id="auth-guest-panel" class="hidden space-y-4 fade-in-up">
+        <div class="flex items-center justify-between">
+          <button onclick="backToRoleChooser()" class="text-xs font-bold text-stone-500 hover:text-rose-600 flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Đổi vai trò</span>
+          </button>
+          <span class="text-[11px] font-bold text-rose-600 dark:text-rose-400">Tài khoản Guest</span>
+        </div>
 
         <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-stone-100 dark:bg-neutral-800">
-          <button id="guest-subtab-login" onclick="switchGuestSubTab('login')" class="py-2 rounded-xl bg-white dark:bg-neutral-900 text-xs font-bold shadow-sm">
+          <button id="guest-subtab-login" onclick="switchGuestSubTab('login')" class="py-2 rounded-xl bg-white dark:bg-neutral-900 text-xs font-bold shadow-sm transition-all">
             Đăng nhập
           </button>
-          <button id="guest-subtab-register" onclick="switchGuestSubTab('register')" class="py-2 rounded-xl text-xs font-bold text-stone-500">
+          <button id="guest-subtab-register" onclick="switchGuestSubTab('register')" class="py-2 rounded-xl text-xs font-bold text-stone-500 transition-all">
             Đăng ký mới
           </button>
         </div>
 
         <!-- Guest Login Form -->
         <div id="guest-login-box" class="space-y-3">
-          <input id="guest-login-user" type="text" placeholder="Tên đăng nhập (username)..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
-          <input id="guest-login-pass" type="password" onkeyup="if(event.key==='Enter') submitGuestLogin()" placeholder="Mật khẩu..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+          <input id="guest-login-user" type="text" autocomplete="username" onkeyup="if(event.key==='Enter') document.getElementById('guest-login-pass').focus()" placeholder="Tên đăng nhập (username)..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
+          <div class="relative">
+            <input id="guest-login-pass" type="password" autocomplete="current-password" onkeyup="handlePasswordKeyEvents(event, 'guest-login-caps', submitGuestLogin)" placeholder="Mật khẩu..." class="w-full pl-4 pr-11 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
+            <button type="button" onclick="toggleSecretFieldVisibility('guest-login-pass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1">
+              <i class="fa-regular fa-eye text-sm"></i>
+            </button>
+          </div>
+          <p id="guest-login-caps" class="hidden text-[11px] font-bold text-amber-600 dark:text-amber-400"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Đang bật phím Caps Lock</p>
           <p id="guest-auth-error" class="hidden text-xs font-bold text-rose-600"></p>
-          <button onclick="submitGuestLogin()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold hover:bg-rose-700">
+          <button onclick="submitGuestLogin()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold hover:bg-rose-700 shadow-md">
             Đăng nhập Guest
           </button>
         </div>
 
         <!-- Guest Register Form -->
-        <div id="guest-register-box" class="hidden space-y-2.5 max-h-[65vh] overflow-y-auto pr-1">
+        <div id="guest-register-box" class="hidden space-y-2.5 max-h-[62vh] overflow-y-auto pr-1">
           <div class="flex items-center gap-3 p-3 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 border border-stone-200 dark:border-neutral-700">
             <img id="guest-reg-avatar-preview" src="https://placehold.co/96x96/e11d48/ffffff?text=AVT" alt="Avatar" class="w-12 h-12 rounded-2xl object-cover border border-stone-200 dark:border-neutral-700 shrink-0">
             <div class="flex-1 min-w-0 space-y-1.5">
@@ -1171,8 +1216,19 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
           <input id="guest-reg-name" type="text" placeholder="Họ và tên *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
           <input id="guest-reg-user" type="text" placeholder="Tên đăng nhập (username, viết liền không dấu) *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
           <input id="guest-reg-email" type="email" placeholder="Email *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
-          <input id="guest-reg-pass" type="password" placeholder="Mật khẩu *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
-          <input id="guest-reg-confirm-pass" type="password" placeholder="Xác nhận mật khẩu *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+          <div class="relative">
+            <input id="guest-reg-pass" type="password" onkeyup="handlePasswordKeyEvents(event, 'guest-reg-caps')" placeholder="Mật khẩu *" class="w-full pl-4 pr-11 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+            <button type="button" onclick="toggleSecretFieldVisibility('guest-reg-pass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1">
+              <i class="fa-regular fa-eye text-sm"></i>
+            </button>
+          </div>
+          <div class="relative">
+            <input id="guest-reg-confirm-pass" type="password" onkeyup="handlePasswordKeyEvents(event, 'guest-reg-caps', submitGuestRegister)" placeholder="Xác nhận mật khẩu *" class="w-full pl-4 pr-11 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+            <button type="button" onclick="toggleSecretFieldVisibility('guest-reg-confirm-pass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1">
+              <i class="fa-regular fa-eye text-sm"></i>
+            </button>
+          </div>
+          <p id="guest-reg-caps" class="hidden text-[11px] font-bold text-amber-600 dark:text-amber-400"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Đang bật phím Caps Lock</p>
           <p id="guest-reg-error" class="hidden text-xs font-bold text-rose-600"></p>
           <button onclick="submitGuestRegister()" class="w-full py-3 rounded-2xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs sm:text-sm font-extrabold">
             Tạo tài khoản Guest
@@ -1181,25 +1237,28 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       </div>
 
       <!-- Step 2B: Free Guest Declaration -->
-      <div id="auth-freeguest-panel" class="hidden space-y-3.5">
-        <button onclick="backToRoleChooser()" class="text-xs font-bold text-stone-500 hover:text-amber-600 flex items-center gap-1.5">
-          <i class="fa-solid fa-arrow-left"></i>
-          <span>Quay lại chọn vai trò</span>
-        </button>
+      <div id="auth-freeguest-panel" class="hidden space-y-3.5 fade-in-up">
+        <div class="flex items-center justify-between">
+          <button onclick="backToRoleChooser()" class="text-xs font-bold text-stone-500 hover:text-amber-600 flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Đổi vai trò</span>
+          </button>
+          <span class="text-[11px] font-bold text-amber-600 dark:text-amber-400">Guest tự do</span>
+        </div>
 
         <div class="space-y-1">
-          <h3 class="font-serif text-xl font-bold">Khai báo thông tin Guest tự do</h3>
+          <h3 class="font-serif text-xl font-bold">Khai báo thông tin nhanh</h3>
           <p class="text-xs text-stone-500 dark:text-stone-400">
-            Vui lòng điền đầy đủ các thông tin bên dưới để xác thực danh tính trước khi bình luận.
+            Điền đầy đủ các thông tin bên dưới để xác thực danh tính trước khi bình luận.
           </p>
         </div>
 
-        <div class="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1">
+        <div class="space-y-2.5 max-h-[58vh] overflow-y-auto pr-1">
           <input id="fg-fullname" type="text" placeholder="Họ và tên *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
           <input id="fg-nickname" type="text" placeholder="Nickname (biệt danh hiển thị) *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
           <input id="fg-email" type="email" placeholder="Email *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
           <input id="fg-phone" type="tel" placeholder="Số điện thoại *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
-          <input id="fg-citizen-id" type="text" placeholder="Số định danh cá nhân (CCCD) *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+          <input id="fg-citizen-id" type="text" onkeyup="if(event.key==='Enter') submitFreeGuestDeclaration()" placeholder="Số định danh cá nhân (CCCD) *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
           <p id="fg-error" class="hidden text-xs font-bold text-rose-600"></p>
           <button onclick="submitFreeGuestDeclaration()" class="w-full py-3 rounded-2xl bg-amber-600 text-white text-xs sm:text-sm font-extrabold hover:bg-amber-700">
             Tiếp tục xác nhận
@@ -1208,18 +1267,27 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       </div>
 
       <!-- Step 2C: Admin Portal & Recovery Key Reset -->
-      <div id="auth-admin-panel" class="hidden space-y-4">
-        <button onclick="backToRoleChooser()" class="text-xs font-bold text-stone-500 hover:text-emerald-600 flex items-center gap-1.5">
-          <i class="fa-solid fa-arrow-left"></i>
-          <span>Quay lại chọn vai trò</span>
-        </button>
+      <div id="auth-admin-panel" class="hidden space-y-4 fade-in-up">
+        <div class="flex items-center justify-between">
+          <button onclick="backToRoleChooser()" class="text-xs font-bold text-stone-500 hover:text-emerald-600 flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Đổi vai trò</span>
+          </button>
+          <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Quản trị viên</span>
+        </div>
 
         <div id="admin-login-subform" class="space-y-3">
-          <h3 class="font-serif text-xl font-bold">Đăng nhập quản trị viên</h3>
-          <input id="admin-login-user" type="text" placeholder="Tên đăng nhập Admin..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
-          <input id="admin-login-pass" type="password" onkeyup="if(event.key==='Enter') submitAdminLogin()" placeholder="Mật khẩu Admin..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+          <h3 class="font-serif text-xl font-bold">Đăng nhập Admin</h3>
+          <input id="admin-login-user" type="text" autocomplete="username" onkeyup="if(event.key==='Enter') document.getElementById('admin-login-pass').focus()" placeholder="Tên đăng nhập Admin..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-emerald-500">
+          <div class="relative">
+            <input id="admin-login-pass" type="password" autocomplete="current-password" onkeyup="handlePasswordKeyEvents(event, 'admin-login-caps', submitAdminLogin)" placeholder="Mật khẩu Admin..." class="w-full pl-4 pr-11 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-emerald-500">
+            <button type="button" onclick="toggleSecretFieldVisibility('admin-login-pass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1">
+              <i class="fa-regular fa-eye text-sm"></i>
+            </button>
+          </div>
+          <p id="admin-login-caps" class="hidden text-[11px] font-bold text-amber-600 dark:text-amber-400"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Đang bật phím Caps Lock</p>
           <p id="admin-login-error" class="hidden text-xs font-bold text-rose-600"></p>
-          <button onclick="submitAdminLogin()" class="w-full py-3 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold hover:bg-emerald-700">
+          <button onclick="submitAdminLogin()" class="w-full py-3 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold hover:bg-emerald-700 shadow-md">
             Đăng nhập Admin
           </button>
           <div class="text-center pt-1">
@@ -1234,9 +1302,24 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
           <p class="text-xs text-stone-500 dark:text-stone-400">
             Nhập chính xác mã Recovery Key đã lưu trong Admin Console để đặt lại mật khẩu mới.
           </p>
-          <input id="admin-rcv-key-input" type="text" placeholder="Nhập mã Recovery Key..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 font-mono text-xs">
-          <input id="admin-rcv-newpass" type="password" placeholder="Nhập mật khẩu Admin mới..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs">
-          <input id="admin-rcv-confirmpass" type="password" placeholder="Xác nhận mật khẩu Admin mới..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs">
+          <div class="relative">
+            <input id="admin-rcv-key-input" type="password" placeholder="Nhập mã Recovery Key..." class="w-full pl-4 pr-11 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 font-mono text-xs">
+            <button type="button" onclick="toggleSecretFieldVisibility('admin-rcv-key-input', this)" title="Hiện / Ẩn Recovery Key" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1">
+              <i class="fa-regular fa-eye text-sm"></i>
+            </button>
+          </div>
+          <div class="relative">
+            <input id="admin-rcv-newpass" type="password" placeholder="Nhập mật khẩu Admin mới..." class="w-full pl-4 pr-11 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs">
+            <button type="button" onclick="toggleSecretFieldVisibility('admin-rcv-newpass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1">
+              <i class="fa-regular fa-eye text-sm"></i>
+            </button>
+          </div>
+          <div class="relative">
+            <input id="admin-rcv-confirmpass" type="password" onkeyup="if(event.key==='Enter') submitAdminRecoveryReset()" placeholder="Xác nhận mật khẩu Admin mới..." class="w-full pl-4 pr-11 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs">
+            <button type="button" onclick="toggleSecretFieldVisibility('admin-rcv-confirmpass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1">
+              <i class="fa-regular fa-eye text-sm"></i>
+            </button>
+          </div>
           <p id="admin-rcv-error" class="hidden text-xs font-bold text-rose-600"></p>
           <button onclick="submitAdminRecoveryReset()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700">
             Xác nhận đặt lại mật khẩu mới
@@ -1627,6 +1710,32 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     let editingCommentTarget = null;
     let pendingCommentAttachments = {};
     let activeReportTarget = null;
+    let activeAdminTabId = 'tab-home-settings';
+
+    /* ==================== SECRET INPUT EYE TOGGLE & CAPSLOCK DETECTOR ==================== */
+    window.toggleSecretFieldVisibility = function(inputId, btnEl) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      const icon = btnEl?.querySelector('i');
+      if (icon) {
+        icon.className = isPassword ? 'fa-regular fa-eye-slash text-sm text-rose-500' : 'fa-regular fa-eye text-sm';
+      }
+      input.focus();
+    };
+
+    window.handlePasswordKeyEvents = function(event, capsWarningId, onEnterCallback) {
+      if (capsWarningId && typeof event.getModifierState === 'function') {
+        const capsEl = document.getElementById(capsWarningId);
+        if (capsEl) {
+          capsEl.classList.toggle('hidden', !event.getModifierState('CapsLock'));
+        }
+      }
+      if (event.key === 'Enter' && typeof onEnterCallback === 'function') {
+        onEnterCallback();
+      }
+    };
 
     /* ==================== UTILITY HELPERS ==================== */
     function escapeHtml(value) {
@@ -2547,6 +2656,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
 
     window.openAdminConsole = function() {
       switchView('view-admin-console');
+      switchAdminTab(activeAdminTabId || 'tab-home-settings');
     };
 
     window.addEventListener('popstate', () => {
@@ -3779,10 +3889,14 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     };
 
     window.switchAdminTab = function(tabId) {
+      const targetTab = document.getElementById(tabId) ? tabId : 'tab-home-settings';
+      activeAdminTabId = targetTab;
       document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(tabId)?.classList.remove('hidden');
+      const activePanel = document.getElementById(targetTab);
+      if (activePanel) activePanel.classList.remove('hidden');
+
       document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-        const active = btn.getAttribute('data-admin-tab') === tabId;
+        const active = btn.getAttribute('data-admin-tab') === targetTab;
         btn.className = active
           ? 'admin-tab-btn shrink-0 w-auto lg:w-full px-4 py-3 rounded-2xl bg-rose-600 text-white text-xs font-bold flex items-center justify-between gap-3 transition-all'
           : 'admin-tab-btn shrink-0 w-auto lg:w-full px-4 py-3 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold flex items-center justify-between gap-3 transition-all';
@@ -3790,6 +3904,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     };
 
     function renderAllConsolePanels() {
+      switchAdminTab(activeAdminTabId || 'tab-home-settings');
       document.getElementById('admin-hero-title').value = siteSettings.heroTitle || '';
       document.getElementById('admin-hero-subtitle').value = siteSettings.heroSubtitle || '';
       document.getElementById('admin-btn-news-label').value = siteSettings.btnNewsLabel || 'Khám phá Bảng tin';
@@ -4463,6 +4578,9 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       renderAllViews();
       refreshNewsQuote();
       switchView(currentViewId, true, true);
+      if (currentViewId === 'view-admin-console') {
+        switchAdminTab(activeAdminTabId || 'tab-home-settings');
+      }
       setInterval(updateEventCountdowns, 1000);
 
       runMatrixEffect({
