@@ -441,7 +441,7 @@
           <span class="text-[11px] font-bold tracking-widest uppercase text-amber-600 dark:text-amber-400">Góc lưu giữ riêng tư</span>
           <h2 class="font-serif text-3xl font-bold">Secret Diary</h2>
           <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed">
-            Những trang viết ở đây được khóa riêng. Bạn nhập mã khóa được cấp để mở xem nhé.
+            Những trang viết ở đây được khóa riêng. Bạn nhập mã khóa được cấp để mở xem nhé (mã thử nghiệm: <span class="font-mono font-bold text-amber-600 dark:text-amber-400">PHELAN2026</span>).
           </p>
         </div>
 
@@ -789,7 +789,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
           <!-- TAB 4: ACCOUNT MANAGER (GUEST ACCOUNT & GUEST TỰ DO) -->
           <div id="tab-account-manager" class="admin-tab-panel hidden space-y-6">
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-              <!-- Cột 1: Guest Account (Admin tạo riêng & xóa) -->
+              <!-- Cột 1: Guest Account -->
               <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
                 <div class="space-y-1">
                   <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400">Tài khoản cố định</span>
@@ -813,7 +813,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
                 <div id="console-guest-accounts-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
               </div>
 
-              <!-- Cột 2: Guest tự do (Lịch sử khai báo bắt buộc) -->
+              <!-- Cột 2: Guest tự do -->
               <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
                 <div class="space-y-1">
                   <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300">Lưu trữ xác thực</span>
@@ -826,7 +826,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
             </div>
           </div>
 
-          <!-- TAB 5: USER REPORTS (NGƯỜI DÙNG BÁO CÁO) -->
+          <!-- TAB 5: USER REPORTS -->
           <div id="tab-user-reports" class="admin-tab-panel hidden space-y-6">
             <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 sm:p-6 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1466,10 +1466,28 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       'view-admin-console': 'Admin Console'
     };
 
-    // Key mới để làm sạch lịch sử & dữ liệu khởi tạo ban đầu
     const STORAGE_KEY = 'phelan_amity_state_v8_clean';
     const SESSION_STATE_KEY = 'phelan_amity_session_v2_clean';
-    const IDLE_TIMEOUT_MS = 60 * 60 * 1000; // 1 giờ (60 phút)
+    const IDLE_TIMEOUT_MS = 60 * 60 * 1000;
+
+    /* ==================== SAFE SANDBOXED HISTORY HELPER ==================== */
+    function isSafeForHistoryRouting() {
+      try {
+        if (window.self !== window.top) return false;
+        const proto = window.location.protocol;
+        if (proto !== 'http:' && proto !== 'https:') return false;
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function safeHistoryUpdate(method, stateObj, routePath) {
+      if (!isSafeForHistoryRouting()) return;
+      try {
+        window.history[method](stateObj, '', routePath);
+      } catch {}
+    }
 
     /* ==================== APPLICATION STATE ==================== */
     let supabaseClient = null;
@@ -1531,7 +1549,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
         tags: ['Giới thiệu', 'Nhật ký'],
         mediaUrl: '',
         createdAt: new Date().toISOString(),
-        userReactions: {}, // Map { userKey: '❤️' | '👍' | '😮' } -> Tối đa 1 emoji / người dùng
+        userReactions: {},
         comments: []
       }
     ];
@@ -1573,6 +1591,66 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     let pendingCommentAttachments = {};
     let activeReportTarget = null;
 
+    /* ==================== UTILITY HELPERS ==================== */
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatTimeAgo(isoString) {
+      if (!isoString) return 'Vừa xong';
+      const date = new Date(isoString);
+      const diffSec = Math.floor((Date.now() - date.getTime()) / 1000);
+      if (isNaN(diffSec) || diffSec < 0) return 'Vừa xong';
+      if (diffSec < 60) return 'Vừa xong';
+      const mins = Math.floor(diffSec / 60);
+      if (mins < 60) return `${mins} phút trước`;
+      const hours = Math.floor(mins / 60);
+      if (hours < 24) return `${hours} giờ trước`;
+      const days = Math.floor(hours / 24);
+      if (days < 7) return `${days} ngày trước`;
+      return date.toLocaleDateString('vi-VN');
+    }
+
+    function formatExactDateTime(isoString) {
+      if (!isoString) return '';
+      const date = new Date(isoString);
+      if (isNaN(date.getTime())) return '';
+      return date.toLocaleString('vi-VN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+    }
+
+    function copyTextToClipboard(text) {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      } catch {}
+    }
+
     /* ==================== USER KEY HELPER ==================== */
     function getCurrentActorKey() {
       if (!currentUser) return '';
@@ -1595,7 +1673,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     function restoreSessionStateOnLoad() {
       try {
         const raw = localStorage.getItem(SESSION_STATE_KEY);
-        const path = window.location.pathname || '/';
+        const path = isSafeForHistoryRouting() ? (window.location.pathname || '/') : '/';
         const viewFromUrl = ROUTE_TO_VIEW[path] || null;
 
         if (!raw) {
@@ -1608,7 +1686,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
         const parsed = JSON.parse(raw);
         const elapsed = Date.now() - (parsed.lastActivityTimestamp || 0);
 
-        // Quá 1 tiếng không tương tác -> đăng xuất thầm lặng không nhắc trước & đưa URL về Trang chủ "/"
         if (elapsed >= IDLE_TIMEOUT_MS) {
           if (parsed.currentUser && parsed.currentUser.role === 'free-guest') {
             purgeFreeGuestSessionComments(parsed.currentUser);
@@ -1617,9 +1694,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
           currentViewId = 'view-home';
           lastActivityTimestamp = Date.now();
           persistSessionState();
-          try {
-            window.history.replaceState({ viewId: 'view-home' }, '', '/');
-          } catch {}
+          safeHistoryUpdate('replaceState', { viewId: 'view-home' }, '/');
           return;
         }
 
@@ -1646,7 +1721,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
 
     function checkIdleTimeoutSilent() {
       if (Date.now() - lastActivityTimestamp >= IDLE_TIMEOUT_MS) {
-        const needsReset = Boolean(currentUser) || currentViewId !== 'view-home' || window.location.pathname !== '/';
+        const needsReset = Boolean(currentUser) || currentViewId !== 'view-home';
         if (needsReset) {
           if (currentUser && currentUser.role === 'free-guest') {
             purgeFreeGuestSessionComments(currentUser);
@@ -1660,9 +1735,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
           updateNotificationBadge();
           renderNews();
           switchView('view-home', true, true);
-          try {
-            window.history.replaceState({ viewId: 'view-home' }, '', '/');
-          } catch {}
+          safeHistoryUpdate('replaceState', { viewId: 'view-home' }, '/');
         }
       }
     }
@@ -1690,10 +1763,14 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     }
 
     function initSavedTheme() {
-      const saved = localStorage.getItem('phelan_theme');
-      if (saved === 'light') {
-        document.documentElement.classList.remove('dark');
-      } else {
+      try {
+        const saved = localStorage.getItem('phelan_theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch {
         document.documentElement.classList.add('dark');
       }
       updateCornerLogoByTheme();
@@ -1702,7 +1779,9 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     window.toggleThemeMode = function() {
       document.documentElement.classList.toggle('dark');
       const isDark = document.documentElement.classList.contains('dark');
-      localStorage.setItem('phelan_theme', isDark ? 'dark' : 'light');
+      try {
+        localStorage.setItem('phelan_theme', isDark ? 'dark' : 'light');
+      } catch {}
       updateCornerLogoByTheme();
     };
 
@@ -1784,7 +1863,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       canvas.height = window.innerHeight;
       const chars = '01アイウエオカキクケコ❖⌘⎔✪✦⚡@#&%PHELANAMITY';
       const fontSize = 14;
-      const columns = Math.floor(canvas.width / fontSize);
+      const columns = Math.max(1, Math.floor(canvas.width / fontSize));
       const drops = Array(columns).fill(1);
       const glyphs = ['❖ ⌘ ⎔ ✪ ❖', '✦ ◈ ⬡ ❂ ✦', '⚡ ⌘ ❖ ⍟ ⚡', '⎔ ✪ ❖ ⌘ ⎔'];
 
@@ -1845,16 +1924,16 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
 
       let p = 0;
       const t = setInterval(() => {
-        p += 14;
+        p += 18;
         fillEl.style.width = `${Math.min(100, p)}%`;
         if (p >= 100) {
           clearInterval(t);
           setTimeout(() => {
             overlay.classList.add('hidden');
             if (typeof onComplete === 'function') onComplete();
-          }, 160);
+          }, 140);
         }
-      }, 65);
+      }, 55);
     }
 
     function showFullscreenSyncOverlay() {
@@ -1926,8 +2005,9 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     }
 
     window.forcePushAllToSupabase = async function() {
+      persistLocalState();
       if (!supabaseClient || !isSupabaseReady) {
-        showToast('Chưa kết nối được máy chủ đồng bộ. Bạn kiểm tra lại mạng nhé!', 'error');
+        showToast('Đã lưu cục bộ (chế độ xem trước offline).', 'info');
         return;
       }
       showToast('Đang đồng bộ toàn bộ dữ liệu...', 'info');
@@ -2051,7 +2131,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       } finally {
         setTimeout(() => {
           hideFullscreenSyncOverlay();
-        }, 420);
+        }, 300);
       }
     }
 
@@ -2170,9 +2250,8 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       }
     };
 
-    /* ==================== ACTIVITY LOGGING & NOTIFICATIONS (EMPTY WHEN NOT LOGGED IN) ==================== */
+    /* ==================== ACTIVITY LOGGING & NOTIFICATIONS ==================== */
     function getGuestVisibleLogs() {
-      // Mục 5: Không login thì trống không hoàn toàn
       if (!currentUser) return [];
       const loginAt = currentUser.loggedInAt || 0;
       const guestIdentifier = currentUser.role === 'guest'
@@ -2302,7 +2381,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
             const destName = VIEW_LABELS[dest] || 'Bảng tin';
             const isRead = guestReadLogIds.includes(log.id);
             return `
-              <button type="button" onclick="guestReadLogIds.push('${log.id}');updateNotificationBadge();navigateFromNotification('${escapeHtml(dest)}')" class="w-full text-left p-3.5 rounded-2xl ${isRead ? 'bg-stone-50/60 dark:bg-neutral-800/40 opacity-75' : 'bg-stone-50 dark:bg-neutral-800/80 border-rose-500/30'} hover:bg-rose-500/10 border border-stone-200/70 dark:border-neutral-700/70 space-y-1 transition-all group">
+              <button type="button" onclick="guestReadLogIds.push('${escapeHtml(log.id)}');updateNotificationBadge();navigateFromNotification('${escapeHtml(dest)}')" class="w-full text-left p-3.5 rounded-2xl ${isRead ? 'bg-stone-50/60 dark:bg-neutral-800/40 opacity-75' : 'bg-stone-50 dark:bg-neutral-800/80 border-rose-500/30'} hover:bg-rose-500/10 border border-stone-200/70 dark:border-neutral-700/70 space-y-1 transition-all group">
                 <div class="flex items-center justify-between text-[11px] font-bold">
                   <span class="text-rose-600 dark:text-rose-400">${escapeHtml(log.actorName)}</span>
                   <span class="text-stone-400">${formatTimeAgo(log.createdAt)}</span>
@@ -2370,7 +2449,9 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
 
     window.closeAnnouncementModal = function(dontShowAgain = false) {
       if (dontShowAgain && siteSettings.announcement?.id) {
-        localStorage.setItem(ANN_DISMISSED_KEY, siteSettings.announcement.id);
+        try {
+          localStorage.setItem(ANN_DISMISSED_KEY, siteSettings.announcement.id);
+        } catch {}
       }
       document.getElementById('announcement-popup-modal').classList.add('hidden');
     };
@@ -2378,8 +2459,10 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     function maybeShowAutoAnnouncementAfterBoot() {
       const ann = siteSettings.announcement;
       if (!ann || !ann.enabled || !ann.title) return;
-      const dismissedId = localStorage.getItem(ANN_DISMISSED_KEY);
-      if (dismissedId === ann.id) return;
+      try {
+        const dismissedId = localStorage.getItem(ANN_DISMISSED_KEY);
+        if (dismissedId === ann.id) return;
+      } catch {}
       openAnnouncementModal(false);
     }
 
@@ -2417,9 +2500,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       });
 
       if (!skipPushState && VIEW_TO_ROUTE[viewId]) {
-        try {
-          window.history.pushState({ viewId }, '', VIEW_TO_ROUTE[viewId]);
-        } catch {}
+        safeHistoryUpdate('pushState', { viewId }, VIEW_TO_ROUTE[viewId]);
       }
 
       if (viewId === 'view-news') refreshNewsQuote();
@@ -2432,6 +2513,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     };
 
     window.addEventListener('popstate', () => {
+      if (!isSafeForHistoryRouting()) return;
       const path = window.location.pathname || '/';
       const matchedView = ROUTE_TO_VIEW[path] || 'view-home';
       switchView(matchedView, true, true);
@@ -2505,7 +2587,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
             '> Đang đóng phiên đăng nhập hiện tại...',
             '> Dọn dẹp dữ liệu tạm & quay về Trang chủ...'
           ],
-          durationMs: 1200,
+          durationMs: 1100,
           onComplete: () => {
             switchView('view-home');
             showToast('Bạn đã đăng xuất và quay về Trang chủ.', 'info');
@@ -2585,7 +2667,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
           `> Đang kiểm tra tài khoản "${username || 'guest'}"...`,
           '> Đối chiếu thông tin đăng nhập...'
         ],
-        durationMs: 1200,
+        durationMs: 1100,
         onComplete: () => {
           const found = guestAccounts.find(g => g.username.toLowerCase() === username && g.password === password);
           if (!found) {
@@ -2667,7 +2749,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
           `> Hoàn tất hồ sơ của "${displayName}"`
         ],
         detectedText: `Tài khoản mới: @${username}`,
-        durationMs: 1200,
+        durationMs: 1100,
         onComplete: () => {
           guestSessionClearedAt = 0;
           currentUser = {
@@ -2733,7 +2815,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       pendingFreeGuestData = null;
       document.getElementById('freeguest-compliance-modal').classList.add('hidden');
 
-      // Lưu lịch sử khai báo Guest tự do vào danh sách quản lý
       const historyRecord = {
         id: userData.sessionId,
         fullName: userData.fullName,
@@ -2755,7 +2836,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
           `> Ghi nhận khách ghé thăm "${userData.nickname}"...`
         ],
         detectedText: `Xin chào: ${userData.nickname}`,
-        durationMs: 1150,
+        durationMs: 1100,
         onComplete: () => {
           guestSessionClearedAt = 0;
           currentUser = userData;
@@ -2793,7 +2874,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
           `> Đang xác minh quyền quản trị cho "${inputUser || 'admin'}"...`,
           '> Kiểm tra khóa bảo mật...'
         ],
-        durationMs: 1250,
+        durationMs: 1150,
         onComplete: () => {
           const validUser = (adminCredentials.username || 'phelanamity').trim().toLowerCase();
           const validPass = (adminCredentials.password || '25012008phelanamity!@@!').trim();
@@ -2825,7 +2906,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     };
 
     window.copyReminderRecoveryKey = function() {
-      navigator.clipboard?.writeText(adminCredentials.recoveryKey);
+      copyTextToClipboard(adminCredentials.recoveryKey);
       showToast('Đã sao chép mã "Recovery Key" vào bộ nhớ tạm!', 'success');
     };
 
@@ -2961,11 +3042,12 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
 
       const shareCfg = siteSettings.shareConfig || { isLive: false };
       if (!shareCfg.isLive) {
-        showToast('Đang thử nghiệm', 'info');
+        showToast('Đang thử nghiệm (có thể bật trong Admin Console > Chia sẻ bài viết)', 'info');
         return;
       }
 
-      const shareUrl = `${window.location.origin}/bang-tin?post=${encodeURIComponent(post.id)}`;
+      const origin = isSafeForHistoryRouting() ? window.location.origin : 'https://phelanamity.space';
+      const shareUrl = `${origin}/bang-tin?post=${encodeURIComponent(post.id)}`;
       const previewImg = post.mediaUrl && !/\.(mp4|webm|mov|mp3|wav|ogg|m4a)(\?.*)?$/i.test(post.mediaUrl)
         ? post.mediaUrl
         : (shareCfg.defaultOgImage || siteSettings.heroImg);
@@ -3038,7 +3120,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     };
 
     window.copySharePostLink = function(url, customMsg) {
-      navigator.clipboard?.writeText(url);
+      copyTextToClipboard(url);
       showToast(customMsg || 'Đã sao chép đường dẫn bài viết!', 'success');
     };
 
@@ -3089,6 +3171,8 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     function renderNews() {
       const feed = document.getElementById('news-feed-container');
       const tagBar = document.getElementById('news-tag-filter-bar');
+      if (!feed || !tagBar) return;
+
       const keyword = (document.getElementById('news-search-input')?.value || '').trim().toLowerCase();
 
       const allTags = ['Tất cả', ...new Set(newsPosts.flatMap(p => p.tags || []))];
@@ -3136,10 +3220,9 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
 
             ${post.mediaUrl ? `<div class="pt-1">${renderMediaAttachment(post.mediaUrl)}</div>` : ''}
 
-            <!-- Interaction Bar (Real User Reactions: Max 1 per user, Heart spam allowed with 1 count) -->
+            <!-- Interaction Bar -->
             <div class="flex items-center justify-between gap-3 pt-3 border-t border-stone-200/70 dark:border-neutral-800">
               <div class="flex items-center gap-3 sm:gap-5">
-                <!-- Emoji Reaction Trigger & Quick Picker -->
                 <div class="relative group flex items-center">
                   <button type="button" onclick="handlePostHeartSpamOrToggle('${post.id}', this)" class="flex items-center gap-1.5 text-xs sm:text-sm font-bold ${myEmoji ? 'text-rose-600 dark:text-rose-400' : 'text-stone-600 dark:text-stone-300'} hover:text-rose-600 transition-colors py-1" title="Bấm thả tym (hoặc rê chuột chọn biểu tượng khác)">
                     <span class="w-6 h-6 rounded-full ${myEmoji === '👍' ? 'bg-blue-500 text-white' : myEmoji === '😮' ? 'bg-amber-400 text-neutral-950' : 'bg-rose-500 text-white'} flex items-center justify-center text-[11px] shadow-sm">
@@ -3156,19 +3239,16 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
                   </div>
                 </div>
 
-                <!-- Comment Trigger -->
                 <button type="button" onclick="focusPostCommentEditor('${post.id}')" class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition-colors py-1">
                   <i class="fa-regular fa-comment text-base"></i>
                   <span>${comments.length}</span>
                 </button>
 
-                <!-- Share Trigger -->
                 <button type="button" onclick="handleSharePostClick('${post.id}')" class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-stone-600 dark:text-stone-300 hover:text-rose-600 transition-colors py-1" title="Chia sẻ bài viết">
                   <i class="fa-solid fa-share text-base"></i>
                 </button>
               </div>
 
-              <!-- Right Summary Reaction Icons (Shows real counts) -->
               <div class="flex items-center gap-2">
                 <div class="flex items-center -space-x-1.5">
                   <button type="button" onclick="selectSinglePostReaction('${post.id}', '👍')" class="w-6 h-6 rounded-full bg-blue-500 text-white text-[11px] flex items-center justify-center ring-2 ring-white dark:ring-neutral-900 hover:scale-110 transition-transform" title="Thích (${counts['👍']})">
@@ -3242,7 +3322,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
                 }).join('')}
               </div>
 
-              <!-- Unified Single Rich Text Comment Composer (No redundant 2nd URL box) -->
+              <!-- Unified Single Rich Text Comment Composer -->
               <div class="pt-1">
                 <div class="rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 overflow-hidden focus-within:border-rose-500">
                   <div
@@ -3264,7 +3344,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
                     </div>
                   ` : ''}
 
-                  <!-- Inline Formatting & Attachment Bar -->
                   <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-stone-50/80 dark:bg-neutral-800/70 border-t border-stone-200/70 dark:border-neutral-700/70">
                     <div class="flex items-center gap-1">
                       <button type="button" onmousedown="event.preventDefault();execCommentFormat('${post.id}', 'bold')" title="In đậm" class="w-7 h-7 rounded-lg hover:bg-stone-200/80 dark:hover:bg-neutral-700 text-xs font-extrabold">
@@ -3308,7 +3387,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       if (editor) editor.focus();
     };
 
-    // Nút trái tym ❤️: cho phép bấm spam nhịp đập liên tục nhưng vẫn chỉ ghi nhận tối đa 1 tym của user
     window.handlePostHeartSpamOrToggle = async function(postId, btnEl) {
       if (!currentUser) {
         openAuthModal();
@@ -3327,7 +3405,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       }
 
       if (post.userReactions[actorKey] === '❤️') {
-        // Đã thả tym rồi -> giữ nguyên đúng 1 tym dù bấm spam liên tục
         return;
       }
 
@@ -3337,7 +3414,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       await supabaseUpsertRecord('simbu_news', post.id, post);
     };
 
-    // Chọn biểu tượng cảm xúc bất kỳ: Tối đa 1 emoji / người dùng, bấm lại biểu tượng đang chọn sẽ gỡ ra
     window.selectSinglePostReaction = async function(postId, emoji) {
       if (!currentUser) {
         openAuthModal();
@@ -3590,6 +3666,8 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     function renderPortfolio() {
       const grid = document.getElementById('portfolio-grid');
       const bar = document.getElementById('portfolio-tag-filter-bar');
+      if (!grid || !bar) return;
+
       const tags = ['Tất cả', ...new Set(portfolioItems.map(i => i.tag).filter(Boolean))];
 
       bar.innerHTML = tags.map(t => `
@@ -3636,6 +3714,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
 
     function renderDiaryEntries() {
       const grid = document.getElementById('diary-entries-grid');
+      if (!grid) return;
       grid.innerHTML = diaryEntries.map(d => `
         <div class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 shadow-sm space-y-3">
           <div class="text-[11px] font-bold text-amber-600 dark:text-amber-400">${formatTimeAgo(d.createdAt)}</div>
@@ -3684,7 +3763,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       document.getElementById('admin-console-recovery-display').textContent = adminCredentials.recoveryKey;
       document.getElementById('admin-sec-username').value = adminCredentials.username;
 
-      // Update sidebar quick stats
       const statNews = document.getElementById('stat-news-count');
       const statGuest = document.getElementById('stat-guest-count');
       const statReports = document.getElementById('stat-reports-count');
@@ -3697,7 +3775,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
         repBadge.classList.toggle('hidden', userReports.length === 0);
       }
 
-      // Populate Announcement fields
       const ann = siteSettings.announcement || {};
       const annEnabledEl = document.getElementById('admin-ann-enabled');
       if (annEnabledEl) {
@@ -3707,7 +3784,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
         document.getElementById('admin-ann-icon-type').value = ann.iconType || 'none';
       }
 
-      // Render News Inspector
       const newsListEl = document.getElementById('console-news-inspector-list');
       newsListEl.innerHTML = newsPosts.length ? newsPosts.map(p => `
         <div class="p-4 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200/70 dark:border-neutral-800 flex items-center justify-between gap-3">
@@ -3721,7 +3797,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
         </div>
       `).join('') : '<p class="text-xs text-stone-400">Hiện chưa có bài viết nào trên Bảng tin.</p>';
 
-      // Render Guest Accounts (Quản lý Account - Cột 1)
       const guestAccListEl = document.getElementById('console-guest-accounts-list');
       if (guestAccListEl) {
         guestAccListEl.innerHTML = guestAccounts.length ? guestAccounts.map(g => `
@@ -3737,7 +3812,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
         `).join('') : '<p class="text-xs text-stone-400">Chưa có Guest Account nào.</p>';
       }
 
-      // Render Free Guest Declaration History (Quản lý Account - Cột 2)
       const fgHistoryListEl = document.getElementById('console-free-guest-history-list');
       if (fgHistoryListEl) {
         fgHistoryListEl.innerHTML = freeGuestHistory.length ? freeGuestHistory.map(fg => `
@@ -3755,7 +3829,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
         `).join('') : '<p class="text-xs text-stone-400">Chưa có lịch sử khai báo Guest tự do nào.</p>';
       }
 
-      // Render User Reports (Người dùng báo cáo)
       const reportsListEl = document.getElementById('console-user-reports-list');
       if (reportsListEl) {
         reportsListEl.innerHTML = userReports.length ? userReports.map(r => `
@@ -3782,7 +3855,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
         `).join('') : '<p class="text-xs text-stone-400">Hiện chưa có báo cáo nào từ người dùng.</p>';
       }
 
-      // Render Portfolio List
       const pfListEl = document.getElementById('console-portfolio-list');
       pfListEl.innerHTML = portfolioItems.map(pf => `
         <div class="p-3 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200/70 dark:border-neutral-800 flex items-center justify-between gap-2 text-xs">
@@ -3791,7 +3863,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
         </div>
       `).join('');
 
-      // Render Diary & Keys
       document.getElementById('console-diary-list').innerHTML = diaryEntries.map(d => `
         <div class="p-3 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200/70 dark:border-neutral-800 flex items-center justify-between gap-2 text-xs">
           <span class="font-bold truncate">${escapeHtml(d.title)}</span>
@@ -3806,97 +3877,83 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
         </div>
       `).join('');
 
-      // Render Share Settings
       const shareCfg = siteSettings.shareConfig || { isLive: false, platforms: { copy: true, facebook: true, instagram: true, threads: true }, customPlatforms: [] };
-      const shareLiveEl = document.getElementById('admin-share-live-enabled');
-      if (shareLiveEl) {
-        shareLiveEl.checked = Boolean(shareCfg.isLive);
-        document.getElementById('share-opt-copy').checked = Boolean(shareCfg.platforms?.copy);
-        document.getElementById('share-opt-facebook').checked = Boolean(shareCfg.platforms?.facebook);
-        document.getElementById('share-opt-instagram').checked = Boolean(shareCfg.platforms?.instagram);
-        document.getElementById('share-opt-threads').checked = Boolean(shareCfg.platforms?.threads);
+      const liveCheckbox = document.getElementById('admin-share-live-enabled');
+      if (liveCheckbox) {
+        liveCheckbox.checked = Boolean(shareCfg.isLive);
+        document.getElementById('share-opt-copy').checked = shareCfg.platforms?.copy !== false;
+        document.getElementById('share-opt-facebook').checked = shareCfg.platforms?.facebook !== false;
+        document.getElementById('share-opt-instagram').checked = shareCfg.platforms?.instagram !== false;
+        document.getElementById('share-opt-threads').checked = shareCfg.platforms?.threads !== false;
         document.getElementById('admin-og-default-image').value = shareCfg.defaultOgImage || '';
 
-        const customShareList = document.getElementById('console-custom-share-list');
-        customShareList.innerHTML = (shareCfg.customPlatforms || []).map((cp, idx) => `
-          <div class="p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 flex items-center justify-between gap-2 text-xs">
+        const customShareEl = document.getElementById('console-custom-share-list');
+        customShareEl.innerHTML = (shareCfg.customPlatforms || []).map((cp, idx) => `
+          <div class="p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 flex items-center justify-between gap-2 text-xs">
             <span class="font-bold truncate">${escapeHtml(cp.label)}</span>
             <button type="button" onclick="adminRemoveCustomSharePlatform(${idx})" class="text-rose-600 font-bold shrink-0">Xóa</button>
           </div>
         `).join('');
       }
 
-      // Render Activity Logs
-      const logsEl = document.getElementById('console-activity-logs-list');
-      logsEl.innerHTML = activityLogs.length ? activityLogs.map(l => `
-        <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200/70 dark:border-neutral-800 text-xs space-y-1">
-          <div class="flex items-center justify-between text-[11px] font-bold">
-            <span class="${l.actorRole === 'admin' ? 'text-rose-600' : 'text-amber-600'}">${escapeHtml(l.actorName)}</span>
-            <span class="text-stone-400">${formatTimeAgo(l.createdAt)}</span>
-          </div>
-          <p class="text-stone-600 dark:text-stone-300">${escapeHtml(l.actionText)}</p>
-        </div>
-      `).join('') : '<p class="text-xs text-stone-400">Chưa có lịch sử hoạt động.</p>';
+      document.getElementById('console-activity-logs-list').innerHTML = activityLogs.length
+        ? activityLogs.map(log => `
+            <div class="p-3 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200/70 dark:border-neutral-800 text-xs space-y-1">
+              <div class="flex items-center justify-between font-bold text-[11px]">
+                <span class="${log.actorRole === 'admin' ? 'text-rose-600' : 'text-amber-600'}">[${log.actorRole === 'admin' ? 'Admin' : log.actorRole === 'guest' ? 'Guest' : 'Guest tự do'}] ${escapeHtml(log.actorName)}</span>
+                <span class="text-stone-400">${formatTimeAgo(log.createdAt)}</span>
+              </div>
+              <p class="text-stone-600 dark:text-stone-300">${escapeHtml(log.actionText)}</p>
+            </div>
+          `).join('')
+        : '<p class="text-xs text-stone-400">Chưa có log nào.</p>';
     }
 
-    /* ==================== ADMIN ACCOUNT MANAGER ACTIONS ==================== */
     window.adminCreateGuestAccount = async function() {
       const displayName = document.getElementById('admin-create-guest-name').value.trim();
       const username = document.getElementById('admin-create-guest-user').value.trim().toLowerCase().replace(/\s+/g, '');
       const email = document.getElementById('admin-create-guest-email').value.trim();
-      const password = document.getElementById('admin-create-guest-pass').value.trim();
+      const password = document.getElementById('admin-create-guest-pass').value;
 
       if (!displayName || !username || !email || !password) {
-        showToast('Bạn điền đầy đủ Họ tên, Username, Email và Mật khẩu nhé!', 'info');
+        showToast('Bạn vui lòng điền đủ 4 trường thông tin để tạo Guest Account nhé!', 'info');
         return;
       }
       if (guestAccounts.some(g => g.username.toLowerCase() === username) || username === adminCredentials.username.toLowerCase()) {
-        showToast('Username này đã tồn tại trên hệ thống!', 'error');
+        showToast('Tên đăng nhập này đã tồn tại!', 'error');
         return;
       }
 
-      const newAcc = {
+      const newGuest = {
         avatarUrl: '',
-        displayName,
         username,
+        displayName,
         email,
         password,
-        createdBy: 'Admin tạo',
+        createdBy: 'Admin cấp',
         createdAt: new Date().toISOString()
       };
-      guestAccounts.push(newAcc);
+      guestAccounts.push(newGuest);
       persistLocalState();
-      await supabaseUpsertRecord('simbu_guests', username, newAcc);
+      await supabaseUpsertRecord('simbu_guests', username, newGuest);
 
       document.getElementById('admin-create-guest-name').value = '';
       document.getElementById('admin-create-guest-user').value = '';
       document.getElementById('admin-create-guest-email').value = '';
       document.getElementById('admin-create-guest-pass').value = '';
 
-      recordActivityLog({
-        actorRole: 'admin',
-        actorName: 'Phelan Amity (Admin)',
-        targetView: 'view-admin-console',
-        actionText: `Admin đã tạo tài khoản Guest "@${username}" (${displayName}).`
-      });
       renderAllConsolePanels();
-      showToast(`Đã tạo tài khoản Guest "@${username}"!`, 'success');
+      showToast(`Đã tạo Guest Account "@${username}" thành công!`, 'success');
     };
 
     window.adminDeleteGuestAccount = function(username) {
       showCustomConfirm(
-        'Xóa tài khoản Guest',
-        `Bạn có chắc muốn xóa tài khoản Guest "@${username}" không?`,
+        'Xóa Guest Account',
+        `Bạn có chắc muốn xóa tài khoản "@${username}" không?`,
         async () => {
           guestAccounts = guestAccounts.filter(g => g.username !== username);
           persistLocalState();
           await supabaseDeleteRecord('simbu_guests', username);
-          recordActivityLog({
-            actorRole: 'admin',
-            actorName: 'Phelan Amity (Admin)',
-            targetView: 'view-admin-console',
-            actionText: `Admin đã xóa tài khoản Guest "@${username}".`
-          });
           renderAllConsolePanels();
           showToast(`Đã xóa tài khoản "@${username}".`, 'info');
         }
@@ -3908,21 +3965,21 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       persistLocalState();
       await supabaseDeleteRecord('simbu_reports', reportId);
       renderAllConsolePanels();
-      showToast('Đã xóa báo cáo.', 'info');
+      showToast('Đã xóa báo cáo khỏi danh sách.', 'info');
     };
 
     window.adminClearAllReports = function() {
       if (!userReports.length) return;
       showCustomConfirm(
         'Xóa toàn bộ báo cáo',
-        'Bạn có chắc muốn xóa sạch tất cả báo cáo vi phạm hiện có không?',
+        'Bạn có chắc muốn xóa tất cả báo cáo vi phạm trong danh sách không?',
         async () => {
-          const ids = userReports.map(r => r.id);
+          const oldIds = userReports.map(r => r.id);
           userReports = [];
           persistLocalState();
-          for (const id of ids) await supabaseDeleteRecord('simbu_reports', id);
+          for (const id of oldIds) await supabaseDeleteRecord('simbu_reports', id);
           renderAllConsolePanels();
-          showToast('Đã dọn sạch danh sách báo cáo.', 'info');
+          showToast('Đã xóa sạch danh sách báo cáo.', 'info');
         }
       );
     };
@@ -3933,11 +3990,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       const content = document.getElementById('admin-ann-content').value.trim();
       const iconType = document.getElementById('admin-ann-icon-type').value;
 
-      if (enabled && (!title || !content)) {
-        showToast('Bạn vui lòng nhập đầy đủ Tiêu đề và Nội dung thông báo trước khi bật nhé!', 'info');
-        return;
-      }
-
       siteSettings.announcement = {
         enabled,
         id: 'ann_' + Date.now(),
@@ -3945,25 +3997,18 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
         content,
         iconType
       };
-      localStorage.removeItem(ANN_DISMISSED_KEY);
+
       persistLocalState();
       applySiteSettingsToDOM();
       await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
-
-      recordActivityLog({
-        actorRole: 'admin',
-        actorName: 'Phelan Amity (Admin)',
-        targetView: 'view-home',
-        actionText: `Admin đã cập nhật thông báo toàn trang "${siteSettings.announcement.title}".`
-      });
-      showToast('Đã lưu thay đổi Announcement!', 'success');
+      showToast('Đã lưu và phát hành Announcement toàn trang!', 'success');
     };
 
     window.adminAddCustomSharePlatform = function() {
       const label = document.getElementById('share-custom-label').value.trim();
       const urlTemplate = document.getElementById('share-custom-url').value.trim();
       if (!label || !urlTemplate) {
-        showToast('Bạn điền đủ tên nút và đường dẫn URL chia sẻ nhé!', 'info');
+        showToast('Bạn nhập đủ tên nút và đường dẫn URL chia sẻ nhé!', 'info');
         return;
       }
       if (!siteSettings.shareConfig) siteSettings.shareConfig = { isLive: false, platforms: {}, customPlatforms: [] };
@@ -3972,7 +4017,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       document.getElementById('share-custom-label').value = '';
       document.getElementById('share-custom-url').value = '';
       renderAllConsolePanels();
-      showToast('Đã thêm kênh chia sẻ mới, bạn nhớ bấm Lưu thay đổi nhé!', 'info');
+      showToast('Đã thêm kênh chia sẻ mới, bấm "Lưu thay đổi chia sẻ" để áp dụng.', 'info');
     };
 
     window.adminRemoveCustomSharePlatform = function(index) {
@@ -3982,21 +4027,18 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     };
 
     window.saveShareSettings = async function() {
-      const existingCustom = siteSettings.shareConfig?.customPlatforms || [];
-      siteSettings.shareConfig = {
-        isLive: document.getElementById('admin-share-live-enabled').checked,
-        defaultOgImage: document.getElementById('admin-og-default-image').value.trim(),
-        platforms: {
-          copy: document.getElementById('share-opt-copy').checked,
-          facebook: document.getElementById('share-opt-facebook').checked,
-          instagram: document.getElementById('share-opt-instagram').checked,
-          threads: document.getElementById('share-opt-threads').checked
-        },
-        customPlatforms: existingCustom
+      if (!siteSettings.shareConfig) siteSettings.shareConfig = {};
+      siteSettings.shareConfig.isLive = document.getElementById('admin-share-live-enabled').checked;
+      siteSettings.shareConfig.defaultOgImage = document.getElementById('admin-og-default-image').value.trim();
+      siteSettings.shareConfig.platforms = {
+        copy: document.getElementById('share-opt-copy').checked,
+        facebook: document.getElementById('share-opt-facebook').checked,
+        instagram: document.getElementById('share-opt-instagram').checked,
+        threads: document.getElementById('share-opt-threads').checked
       };
       persistLocalState();
       await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
-      showToast('Đã lưu thay đổi cấu hình chia sẻ!', 'success');
+      showToast('Đã lưu cấu hình Chia sẻ bài viết!', 'success');
     };
 
     window.saveHomeAndFooterSettings = async function() {
@@ -4015,18 +4057,13 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       siteSettings.ev2Title = document.getElementById('admin-ev2-title').value.trim();
       siteSettings.ev2Date = document.getElementById('admin-ev2-date').value;
       siteSettings.ev2Desc = document.getElementById('admin-ev2-desc').value.trim();
-      siteSettings.cloudName = document.getElementById('admin-cloudinary-name').value.trim();
-      siteSettings.uploadPreset = document.getElementById('admin-cloudinary-preset').value.trim();
+
+      siteSettings.cloudName = document.getElementById('admin-cloudinary-name').value.trim() || SUPABASE_DEFAULT_CONFIG.cloudName;
+      siteSettings.uploadPreset = document.getElementById('admin-cloudinary-preset').value.trim() || SUPABASE_DEFAULT_CONFIG.uploadPreset;
 
       persistLocalState();
       applySiteSettingsToDOM();
       await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
-      recordActivityLog({
-        actorRole: 'admin',
-        actorName: 'Phelan Amity (Admin)',
-        targetView: 'view-home',
-        actionText: 'Admin đã cập nhật nội dung mục "Trang chủ".'
-      });
       showToast('Đã lưu thay đổi Trang chủ & Chân trang!', 'success');
     };
 
@@ -4037,11 +4074,11 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       const mediaUrl = document.getElementById('news-new-media-url').value.trim();
 
       if (!title || !content) {
-        showToast('Bạn điền đủ Tiêu đề và Nội dung bài viết nhé!', 'info');
+        showToast('Bạn vui lòng nhập đủ Tiêu đề và Nội dung bài viết nhé!', 'info');
         return;
       }
 
-      const tags = tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : ['Chia sẻ'];
+      const tags = tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : ['Bảng tin'];
       const newPost = {
         id: 'news_' + Date.now(),
         title,
@@ -4066,9 +4103,9 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
 
       recordActivityLog({
         actorRole: 'admin',
-        actorName: 'Phelan Amity (Admin)',
+        actorName: 'Phelan Amity',
         targetView: 'view-news',
-        actionText: `Admin đã đăng bài viết mới trên Bảng tin: "${title}"`
+        actionText: `Đã đăng bài viết mới trên Bảng tin: "${title}"`
       });
       showToast('Đã đăng bài viết mới lên Bảng tin!', 'success');
     };
@@ -4089,23 +4126,17 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     };
 
     window.clearAllNewsPostsForFreshStart = function() {
-      if (!newsPosts.length) {
-        showToast('Bảng tin hiện đang trống rồi.', 'info');
-        return;
-      }
       showCustomConfirm(
         'Xóa toàn bộ bài viết',
-        'Bạn có chắc muốn xóa sạch tất cả bài viết hiện tại trên Bảng tin không?',
+        'Bạn có chắc muốn xóa toàn bộ bài viết hiện tại trên Bảng tin không?',
         async () => {
-          const idsToDelete = newsPosts.map(p => p.id);
+          const oldIds = newsPosts.map(p => p.id);
           newsPosts = [];
           persistLocalState();
           renderNews();
           renderAllConsolePanels();
-          for (const id of idsToDelete) {
-            await supabaseDeleteRecord('simbu_news', id);
-          }
-          showToast('Đã xóa sạch toàn bộ bài viết trên Bảng tin.', 'info');
+          for (const id of oldIds) await supabaseDeleteRecord('simbu_news', id);
+          showToast('Đã xóa sạch Bảng tin.', 'info');
         }
       );
     };
@@ -4118,12 +4149,14 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       const link = document.getElementById('pf-new-link').value.trim();
 
       if (!title) {
-        showToast('Bạn nhập tên dự án trước khi lưu nhé!', 'info');
+        showToast('Bạn vui lòng nhập tên dự án nhé!', 'info');
         return;
       }
       const item = { id: 'pf_' + Date.now(), title, tag, desc, mediaUrl, link };
       portfolioItems.unshift(item);
+
       document.getElementById('pf-new-title').value = '';
+      document.getElementById('pf-new-tag').value = '';
       document.getElementById('pf-new-desc').value = '';
       document.getElementById('pf-new-media').value = '';
       document.getElementById('pf-new-link').value = '';
@@ -4132,7 +4165,14 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       renderPortfolio();
       renderAllConsolePanels();
       await supabaseUpsertRecord('simbu_portfolio', item.id, item);
-      showToast('Đã thêm dự án mới vào Portfolio!', 'success');
+
+      recordActivityLog({
+        actorRole: 'admin',
+        actorName: 'Phelan Amity',
+        targetView: 'view-portfolio',
+        actionText: `Đã cập nhật dự án mới trong Portfolio: "${title}"`
+      });
+      showToast('Đã thêm dự án vào Portfolio!', 'success');
     };
 
     window.adminDeletePortfolio = async function(id) {
@@ -4141,11 +4181,237 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       renderPortfolio();
       renderAllConsolePanels();
       await supabaseDeleteRecord('simbu_portfolio', id);
-      showToast('Đã xóa dự án.', 'info');
+      showToast('Đã xóa dự án khỏi Portfolio.', 'info');
     };
 
     window.saveAboutMeSettings = async function() {
-      siteSettings.aboutHeading = document.getElementById('admin-about-heading').value.trim();
-      siteSettings.aboutAvatar = document.getElementById('admin-about-avatar').value.trim();
+      siteSettings.aboutHeading = document.getElementById('admin-about-heading').value.trim() || 'Về Phelan Amity';
+      siteSettings.aboutAvatar = document.getElementById('admin-about-avatar').value.trim() || siteSettings.heroImg;
       siteSettings.aboutBio = document.getElementById('admin-about-bio').value.trim();
-      
+
+      persistLocalState();
+      applySiteSettingsToDOM();
+      await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
+
+      recordActivityLog({
+        actorRole: 'admin',
+        actorName: 'Phelan Amity',
+        targetView: 'view-about',
+        actionText: 'Đã cập nhật thông tin giới thiệu tại mục About me.'
+      });
+      showToast('Đã lưu thay đổi trang About me!', 'success');
+    };
+
+    window.adminAddDiaryEntry = async function() {
+      const title = document.getElementById('diary-new-title').value.trim();
+      const content = document.getElementById('diary-new-content').value.trim();
+      const mediaUrl = document.getElementById('diary-new-media').value.trim();
+
+      if (!title || !content) {
+        showToast('Bạn vui lòng nhập tiêu đề và nội dung nhật ký nhé!', 'info');
+        return;
+      }
+
+      const entry = {
+        id: 'diary_' + Date.now(),
+        title,
+        content,
+        mediaUrl,
+        createdAt: new Date().toISOString()
+      };
+      diaryEntries.unshift(entry);
+      document.getElementById('diary-new-title').value = '';
+      document.getElementById('diary-new-content').value = '';
+      document.getElementById('diary-new-media').value = '';
+
+      persistLocalState();
+      if (isDiaryUnlocked) renderDiaryEntries();
+      renderAllConsolePanels();
+      await supabaseUpsertRecord('simbu_diary', entry.id, entry);
+
+      recordActivityLog({
+        actorRole: 'admin',
+        actorName: 'Phelan Amity',
+        targetView: 'view-diary',
+        actionText: `Đã viết thêm một trang nhật ký mới trong Secret Diary: "${title}"`
+      });
+      showToast('Đã thêm trang nhật ký mới vào Secret Diary!', 'success');
+    };
+
+    window.adminDeleteDiary = async function(id) {
+      diaryEntries = diaryEntries.filter(d => d.id !== id);
+      persistLocalState();
+      if (isDiaryUnlocked) renderDiaryEntries();
+      renderAllConsolePanels();
+      await supabaseDeleteRecord('simbu_diary', id);
+      showToast('Đã xóa trang nhật ký.', 'info');
+    };
+
+    window.adminAddDiaryKey = async function() {
+      const key = document.getElementById('diary-new-key-code').value.trim();
+      if (!key) {
+        showToast('Bạn nhập mã khóa mới nhé!', 'info');
+        return;
+      }
+      if (diaryKeys.includes(key)) {
+        showToast('Mã khóa này đã tồn tại rồi!', 'info');
+        return;
+      }
+      diaryKeys.push(key);
+      document.getElementById('diary-new-key-code').value = '';
+      persistLocalState();
+      renderAllConsolePanels();
+      await supabaseUpsertRecord('simbu_meta', 'diary_keys', { keys: diaryKeys });
+      showToast(`Đã thêm mã khóa "${key}".`, 'success');
+    };
+
+    window.adminRemoveDiaryKey = async function(key) {
+      if (diaryKeys.length <= 1) {
+        showToast('Cần giữ lại ít nhất 1 mã khóa để mở Secret Diary nhé!', 'info');
+        return;
+      }
+      diaryKeys = diaryKeys.filter(k => k !== key);
+      persistLocalState();
+      renderAllConsolePanels();
+      await supabaseUpsertRecord('simbu_meta', 'diary_keys', { keys: diaryKeys });
+      showToast(`Đã xóa mã khóa "${key}".`, 'info');
+    };
+
+    window.copyRecoveryKeyFromConsole = function() {
+      copyTextToClipboard(adminCredentials.recoveryKey);
+      showToast('Đã sao chép mã Recovery Key vào bộ nhớ tạm!', 'success');
+    };
+
+    window.adminUpdateCredentials = async function() {
+      const newUser = document.getElementById('admin-sec-username').value.trim();
+      const newPass = document.getElementById('admin-sec-newpass').value.trim();
+      const confirmPass = document.getElementById('admin-sec-confirmpass').value.trim();
+
+      if (!newUser) {
+        showToast('Tên đăng nhập Admin không được để trống!', 'error');
+        return;
+      }
+
+      adminCredentials.username = newUser;
+
+      if (newPass) {
+        if (newPass.length < 6) {
+          showToast('Mật khẩu mới cần dài tối thiểu 6 ký tự!', 'error');
+          return;
+        }
+        if (newPass !== confirmPass) {
+          showToast('Mật khẩu xác nhận chưa trùng khớp!', 'error');
+          return;
+        }
+        adminCredentials.password = newPass;
+        adminCredentials.recoveryKey = generateNewRecoveryKey();
+      }
+
+      if (currentUser && currentUser.role === 'admin') {
+        currentUser.username = adminCredentials.username;
+        persistSessionState();
+        updateAuthHeaderUI();
+      }
+
+      document.getElementById('admin-sec-newpass').value = '';
+      document.getElementById('admin-sec-confirmpass').value = '';
+
+      persistLocalState();
+      renderAllConsolePanels();
+      await supabaseUpsertRecord('simbu_meta', 'admin_credentials', adminCredentials);
+      showToast(
+        newPass
+          ? 'Đã cập nhật thông tin Admin và cấp mã Recovery Key mới!'
+          : 'Đã cập nhật tên đăng nhập Admin!',
+        'success'
+      );
+    };
+
+    /* ==================== DOM APPLICATION & COUNTDOWN ENGINE ==================== */
+    function applySiteSettingsToDOM() {
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val !== undefined) el.textContent = val;
+      };
+
+      setTxt('home-hero-title', siteSettings.heroTitle);
+      setTxt('home-hero-subtitle', siteSettings.heroSubtitle);
+      setTxt('home-btn-news-label', siteSettings.btnNewsLabel);
+      setTxt('home-btn-portfolio-label', siteSettings.btnPortfolioLabel);
+      setTxt('home-btn-about-label', siteSettings.btnAboutLabel);
+      setTxt('home-hero-note', siteSettings.heroNote);
+      setTxt('footer-copyright-text', siteSettings.footerText);
+
+      const heroImgEl = document.getElementById('home-hero-img');
+      if (heroImgEl && siteSettings.heroImg) heroImgEl.src = siteSettings.heroImg;
+
+      setTxt('event-primary-title', siteSettings.ev1Title);
+      setTxt('event-primary-desc', siteSettings.ev1Desc);
+      setTxt('event-next-title', siteSettings.ev2Title);
+      setTxt('event-next-desc', siteSettings.ev2Desc);
+
+      setTxt('about-heading', siteSettings.aboutHeading);
+      setTxt('about-bio-text', siteSettings.aboutBio);
+      const aboutAvatarEl = document.getElementById('about-avatar-img');
+      if (aboutAvatarEl && siteSettings.aboutAvatar) aboutAvatarEl.src = siteSettings.aboutAvatar;
+
+      const annTitle = siteSettings.announcement?.title || 'Chào mừng bạn ghé thăm Phelan Amity';
+      setTxt('home-announcement-marquee-text-1', annTitle);
+      setTxt('home-announcement-marquee-text-2', annTitle);
+
+      updateEventCountdowns();
+    }
+
+    function formatCountdownString(targetDateStr) {
+      if (!targetDateStr) return 'Chưa đặt lịch';
+      const target = new Date(targetDateStr).getTime();
+      if (isNaN(target)) return 'Thời gian không hợp lệ';
+      const diff = target - Date.now();
+      if (diff <= 0) return 'Sự kiện đang diễn ra hoặc đã đến!';
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      return `${days} ngày : ${String(hours).padStart(2, '0')} giờ : ${String(mins).padStart(2, '0')} phút : ${String(secs).padStart(2, '0')} giây`;
+    }
+
+    function updateEventCountdowns() {
+      const ev1El = document.getElementById('event-primary-countdown');
+      const ev2El = document.getElementById('event-next-countdown');
+      if (ev1El) ev1El.textContent = formatCountdownString(siteSettings.ev1Date);
+      if (ev2El) ev2El.textContent = formatCountdownString(siteSettings.ev2Date);
+    }
+
+    function renderAllViews() {
+      applySiteSettingsToDOM();
+      renderNews();
+      renderPortfolio();
+      if (isDiaryUnlocked) renderDiaryEntries();
+      if (currentViewId === 'view-admin-console') renderAllConsolePanels();
+      updateAuthHeaderUI();
+      updateNotificationBadge();
+    }
+
+    /* ==================== INITIALIZATION BOOTSTRAP ==================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      initSavedTheme();
+      loadLocalState();
+      restoreSessionStateOnLoad();
+      setupIdleTracking();
+
+      renderAllViews();
+      refreshNewsQuote();
+      switchView(currentViewId, true, true);
+      setInterval(updateEventCountdowns, 1000);
+
+      triggerSplashLoader('Đang mở không gian cá nhân...', true, () => {
+        showFullscreenSyncOverlay();
+        initSupabase().finally(() => {
+          setTimeout(maybeShowAutoAnnouncementAfterBoot, 350);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
