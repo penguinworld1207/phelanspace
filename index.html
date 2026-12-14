@@ -24,6 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" crossorigin="anonymous"></script>
   <style>
     * { -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
@@ -444,7 +445,12 @@
         <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl">
           <i class="fa-solid fa-key"></i>
         </div>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold">Secret Diary</h2>
+        <div class="space-y-1.5">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold">Secret Diary</h2>
+          <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+            Những trang viết ở đây được khóa riêng. Bạn nhập mã khóa được cấp để mở xem nhé.
+          </p>
+        </div>
 
         <div class="space-y-3">
           <div class="relative">
@@ -1032,44 +1038,87 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
           <!-- TAB 9: ADMIN SECURITY, RECOVERY KEY & LOGS -->
           <div id="tab-security-logs" class="admin-tab-panel hidden space-y-6">
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-              <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
-                <h3 class="font-serif text-lg font-bold">Tài khoản Admin &amp; Mã khôi phục (Recovery Key)</h3>
+              <div class="space-y-6">
+                <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
+                  <h3 class="font-serif text-lg font-bold">Tài khoản Admin &amp; Mã khôi phục (Recovery Key)</h3>
 
-                <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2">
-                  <div class="text-xs font-bold text-amber-700 dark:text-amber-300">Mã Recovery Key hiện tại:</div>
-                  <div class="flex items-center justify-between gap-2">
-                    <code id="admin-console-recovery-display" class="px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-amber-500/30 font-mono text-xs font-extrabold text-rose-600 dark:text-rose-400 select-all">
-                      PHELAN-RCV-2008-AMITY
-                    </code>
-                    <button onclick="copyRecoveryKeyFromConsole()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700 shrink-0">
-                      Sao chép mã
+                  <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2">
+                    <div class="text-xs font-bold text-amber-700 dark:text-amber-300">Mã Recovery Key hiện tại:</div>
+                    <div class="flex items-center justify-between gap-2">
+                      <code id="admin-console-recovery-display" class="px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-amber-500/30 font-mono text-xs font-extrabold text-rose-600 dark:text-rose-400 select-all">
+                        PHELAN-RCV-2008-AMITY
+                      </code>
+                      <button onclick="copyRecoveryKeyFromConsole()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700 shrink-0">
+                        Sao chép mã
+                      </button>
+                    </div>
+                    <p class="text-[11px] text-stone-500 dark:text-stone-400">
+                      Khi bạn đổi mật khẩu Admin mới, mã Recovery Key cũ sẽ tự động bị hủy và hệ thống sẽ cấp một mã Recovery Key mới.
+                    </p>
+                  </div>
+
+                  <div class="space-y-2.5">
+                    <label class="text-xs font-bold">Tên đăng nhập Admin</label>
+                    <input id="admin-sec-username" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+                    <label class="text-xs font-bold">Mật khẩu mới (để trống nếu giữ nguyên)</label>
+                    <div class="relative">
+                      <input id="admin-sec-newpass" type="password" placeholder="Nhập mật khẩu Admin mới..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+                      <button type="button" onclick="toggleSecretFieldVisibility('admin-sec-newpass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200">
+                        <i class="fa-regular fa-eye text-xs"></i>
+                      </button>
+                    </div>
+                    <label class="text-xs font-bold">Xác nhận mật khẩu mới</label>
+                    <div class="relative">
+                      <input id="admin-sec-confirmpass" type="password" placeholder="Nhập lại mật khẩu Admin mới..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+                      <button type="button" onclick="toggleSecretFieldVisibility('admin-sec-confirmpass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200">
+                        <i class="fa-regular fa-eye text-xs"></i>
+                      </button>
+                    </div>
+                    <button onclick="adminUpdateCredentials()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700">
+                      Lưu thay đổi
                     </button>
                   </div>
-                  <p class="text-[11px] text-stone-500 dark:text-stone-400">
-                    Khi bạn đổi mật khẩu Admin mới, mã Recovery Key cũ sẽ tự động bị hủy và hệ thống sẽ cấp một mã Recovery Key mới.
-                  </p>
                 </div>
 
-                <div class="space-y-2.5">
-                  <label class="text-xs font-bold">Tên đăng nhập Admin</label>
-                  <input id="admin-sec-username" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
-                  <label class="text-xs font-bold">Mật khẩu mới (để trống nếu giữ nguyên)</label>
-                  <div class="relative">
-                    <input id="admin-sec-newpass" type="password" placeholder="Nhập mật khẩu Admin mới..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
-                    <button type="button" onclick="toggleSecretFieldVisibility('admin-sec-newpass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200">
-                      <i class="fa-regular fa-eye text-xs"></i>
+                <!-- EmailJS OTP Configuration Card -->
+                <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <h3 class="font-serif text-lg font-bold">Cấu hình EmailJS (Gửi OTP quên mật khẩu Guest)</h3>
+                      <p class="text-[11px] text-stone-500 mt-0.5">Tự động gửi mã OTP 6 số về email đã đăng ký khi Guest quên mật khẩu.</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-extrabold shrink-0">EmailJS</span>
+                  </div>
+
+                  <div class="space-y-2.5">
+                    <div class="space-y-1">
+                      <label class="text-xs font-bold">Public Key (Account → API Keys)</label>
+                      <input id="admin-emailjs-public-key" type="text" placeholder="Ví dụ: user_xYz123AbC..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-xs">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div class="space-y-1">
+                        <label class="text-xs font-bold">Service ID</label>
+                        <input id="admin-emailjs-service-id" type="text" placeholder="Ví dụ: service_abc123" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-xs">
+                      </div>
+                      <div class="space-y-1">
+                        <label class="text-xs font-bold">Template ID</label>
+                        <input id="admin-emailjs-template-id" type="text" placeholder="Ví dụ: template_otp99" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-xs">
+                      </div>
+                    </div>
+                    <button type="button" onclick="saveEmailJsSettings()" class="w-full py-3 rounded-2xl bg-sky-600 text-white text-xs font-extrabold hover:bg-sky-700">
+                      Lưu cấu hình EmailJS
                     </button>
                   </div>
-                  <label class="text-xs font-bold">Xác nhận mật khẩu mới</label>
-                  <div class="relative">
-                    <input id="admin-sec-confirmpass" type="password" placeholder="Nhập lại mật khẩu Admin mới..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
-                    <button type="button" onclick="toggleSecretFieldVisibility('admin-sec-confirmpass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200">
-                      <i class="fa-regular fa-eye text-xs"></i>
-                    </button>
+
+                  <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-[11px] text-stone-700 dark:text-stone-300 space-y-1.5 leading-relaxed">
+                    <div class="font-bold text-sky-700 dark:text-sky-300">Hướng dẫn 4 bước cài EmailJS miễn phí:</div>
+                    <ol class="list-decimal pl-4 space-y-1">
+                      <li>Đăng ký tài khoản miễn phí tại <strong>emailjs.com</strong> và kết nối Gmail cá nhân ở mục <strong>Email Services</strong> để lấy <code class="font-mono">Service ID</code>.</li>
+                      <li>Vào <strong>Email Templates</strong> → tạo mẫu mới, đặt ô <strong>To Email</strong> là <code class="px-1 rounded bg-white/80 dark:bg-neutral-900 font-mono">{{to_email}}</code>.</li>
+                      <li>Trong nội dung thư chèn các biến: <code class="px-1 rounded bg-white/80 dark:bg-neutral-900 font-mono">{{to_name}}</code> và mã xác nhận <code class="px-1 rounded bg-white/80 dark:bg-neutral-900 font-mono">{{otp_code}}</code> để lấy <code class="font-mono">Template ID</code>.</li>
+                      <li>Vào <strong>Account → API Keys</strong> chép <code class="font-mono">Public Key</code> dán vào 3 ô trên rồi bấm Lưu.</li>
+                    </ol>
                   </div>
-                  <button onclick="adminUpdateCredentials()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700">
-                    Lưu thay đổi
-                  </button>
                 </div>
               </div>
 
@@ -1195,6 +1244,83 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
           <button onclick="submitGuestLogin()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold hover:bg-rose-700 shadow-md">
             Đăng nhập Guest
           </button>
+          <div class="text-center pt-1">
+            <button type="button" onclick="openGuestOtpResetFlow()" class="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">
+              Quên mật khẩu? Khôi phục qua OTP Email
+            </button>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Guest OTP Password Reset Box -->
+        <div id="guest-reset-otp-box" class="hidden space-y-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-rose-600 dark:text-rose-400">Khôi phục mật khẩu qua Email</span>
+            <button type="button" onclick="closeGuestOtpResetFlow()" class="text-xs font-bold text-stone-500 hover:underline">
+              Quay lại đăng nhập
+            </button>
+          </div>
+
+          <!-- Progress Stepper -->
+          <div class="grid grid-cols-3 gap-1.5 text-[10px] font-extrabold text-center">
+            <div id="otp-step-pill-1" class="py-1.5 px-2 rounded-xl bg-rose-600 text-white">1. Tìm tài khoản</div>
+            <div id="otp-step-pill-2" class="py-1.5 px-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-stone-400">2. Nhập OTP</div>
+            <div id="otp-step-pill-3" class="py-1.5 px-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-stone-400">3. Mật khẩu mới</div>
+          </div>
+
+          <!-- Step 1: Identify Guest Account -->
+          <div id="guest-otp-step-1" class="space-y-3">
+            <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+              <strong>Bước 1:</strong> Nhập <strong>tên đăng nhập (username)</strong> hoặc <strong>email</strong> đã đăng ký trước đó. Hệ thống sẽ gửi mã OTP 6 số về mail của bạn.
+            </p>
+            <input id="guest-otp-identifier" type="text" onkeyup="if(event.key==='Enter') sendGuestPasswordResetOtp()" placeholder="Nhập username hoặc email của bạn..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
+            <p id="guest-otp-step1-error" class="hidden text-xs font-bold text-rose-600"></p>
+            <button id="guest-otp-send-btn" type="button" onclick="sendGuestPasswordResetOtp()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold hover:bg-rose-700 shadow-md">
+              Gửi mã OTP về Email
+            </button>
+          </div>
+
+          <!-- Step 2: Verify 6-Digit OTP -->
+          <div id="guest-otp-step-2" class="hidden space-y-3">
+            <div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-xs text-stone-700 dark:text-stone-200 space-y-1">
+              <div><strong>Bước 2:</strong> Mã OTP 6 số đã được gửi tới:</div>
+              <div id="guest-otp-masked-email" class="font-mono font-extrabold text-sky-600 dark:text-sky-400"></div>
+              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-1">
+                <span>Hiệu lực còn lại: <strong id="guest-otp-countdown" class="font-mono text-rose-600">05:00</strong></span>
+                <button type="button" onclick="sendGuestPasswordResetOtp(true)" class="font-bold text-rose-600 dark:text-rose-400 hover:underline">
+                  Gửi lại mã OTP
+                </button>
+              </div>
+            </div>
+            <p id="guest-otp-fallback-note" class="hidden p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-[11px] text-amber-700 dark:text-amber-300 leading-relaxed"></p>
+            <input id="guest-otp-code-input" type="text" maxlength="6" inputmode="numeric" onkeyup="if(event.key==='Enter') verifyGuestOtpCode()" placeholder="Nhập 6 chữ số OTP..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-center font-mono text-base font-extrabold tracking-[0.35em] focus:outline-none focus:border-rose-500">
+            <p id="guest-otp-step2-error" class="hidden text-xs font-bold text-rose-600"></p>
+            <button type="button" onclick="verifyGuestOtpCode()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold hover:bg-rose-700 shadow-md">
+              Xác nhận mã OTP
+            </button>
+          </div>
+
+          <!-- Step 3: Set New Password -->
+          <div id="guest-otp-step-3" class="hidden space-y-3">
+            <p class="text-xs text-emerald-600 dark:text-emerald-400 font-bold">
+              <i class="fa-solid fa-circle-check mr-1"></i>Bước 3: Xác thực thành công! Hãy đặt mật khẩu mới cho tài khoản của bạn.
+            </p>
+            <div class="relative">
+              <input id="guest-otp-new-pass" type="password" placeholder="Nhập mật khẩu mới..." class="w-full pl-4 pr-11 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
+              <button type="button" onclick="toggleSecretFieldVisibility('guest-otp-new-pass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1">
+                <i class="fa-regular fa-eye text-sm"></i>
+              </button>
+            </div>
+            <div class="relative">
+              <input id="guest-otp-confirm-pass" type="password" onkeyup="if(event.key==='Enter') completeGuestOtpPasswordReset()" placeholder="Xác nhận mật khẩu mới..." class="w-full pl-4 pr-11 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
+              <button type="button" onclick="toggleSecretFieldVisibility('guest-otp-confirm-pass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1">
+                <i class="fa-regular fa-eye text-sm"></i>
+              </button>
+            </div>
+            <p id="guest-otp-step3-error" class="hidden text-xs font-bold text-rose-600"></p>
+            <button type="button" onclick="completeGuestOtpPasswordReset()" class="w-full py-3 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold hover:bg-emerald-700 shadow-md">
+              Lưu mật khẩu mới &amp; Đăng nhập
+            </button>
+          </div>
         </div>
 
         <!-- Guest Register Form -->
@@ -1606,6 +1732,11 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       aboutBio: 'Xin chào! Mình là Phelan Amity — một người yêu thích lưu giữ những khoảnh khắc đời thường, âm nhạc, nhiếp ảnh và những dự án sáng tạo nhỏ bé.\n\nTrang web này là không gian cá nhân để mình ghi lại hành trình trưởng thành, chia sẻ những câu chuyện chưa kể trên Bảng tin và lưu trữ các kỷ niệm quý giá cùng bạn bè.',
       cloudName: SUPABASE_DEFAULT_CONFIG.cloudName,
       uploadPreset: SUPABASE_DEFAULT_CONFIG.uploadPreset,
+      emailjs: {
+        publicKey: '',
+        serviceId: '',
+        templateId: ''
+      },
       announcement: {
         enabled: true,
         id: 'ann_default_1',
@@ -1711,6 +1842,8 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     let pendingCommentAttachments = {};
     let activeReportTarget = null;
     let activeAdminTabId = 'tab-home-settings';
+    let guestOtpResetSession = null;
+    let guestOtpCountdownTimer = null;
 
     /* ==================== SECRET INPUT EYE TOGGLE & CAPSLOCK DETECTOR ==================== */
     window.toggleSecretFieldVisibility = function(inputId, btnEl) {
@@ -2790,6 +2923,7 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
 
     window.switchGuestSubTab = function(tab) {
       const isLogin = tab === 'login';
+      document.getElementById('guest-reset-otp-box').classList.add('hidden');
       document.getElementById('guest-login-box').classList.toggle('hidden', !isLogin);
       document.getElementById('guest-register-box').classList.toggle('hidden', isLogin);
       document.getElementById('guest-subtab-login').className = isLogin
@@ -2798,6 +2932,231 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       document.getElementById('guest-subtab-register').className = !isLogin
         ? 'py-2 rounded-xl bg-white dark:bg-neutral-900 text-xs font-bold shadow-sm'
         : 'py-2 rounded-xl text-xs font-bold text-stone-500';
+    };
+
+    /* ==================== GUEST PASSWORD RESET VIA EMAILJS OTP ==================== */
+    function maskEmailAddress(email) {
+      if (!email || !email.includes('@')) return email || '';
+      const [local, domain] = email.split('@');
+      if (local.length <= 2) return `${local[0] || '*'}***@${domain}`;
+      return `${local.slice(0, 2)}${'*'.repeat(Math.min(5, local.length - 2))}@${domain}`;
+    }
+
+    function setGuestOtpStepUI(stepNum) {
+      [1, 2, 3].forEach(n => {
+        const stepBox = document.getElementById(`guest-otp-step-${n}`);
+        const pill = document.getElementById(`otp-step-pill-${n}`);
+        if (stepBox) stepBox.classList.toggle('hidden', n !== stepNum);
+        if (pill) {
+          pill.className = n === stepNum
+            ? 'py-1.5 px-2 rounded-xl bg-rose-600 text-white'
+            : n < stepNum
+              ? 'py-1.5 px-2 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400'
+              : 'py-1.5 px-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-stone-400';
+        }
+      });
+    }
+
+    function startGuestOtpCountdown(expiresAt) {
+      if (guestOtpCountdownTimer) clearInterval(guestOtpCountdownTimer);
+      const tick = () => {
+        const el = document.getElementById('guest-otp-countdown');
+        if (!el) return;
+        const remainSec = Math.max(0, Math.floor((expiresAt - Date.now()) / 1000));
+        const mm = String(Math.floor(remainSec / 60)).padStart(2, '0');
+        const ss = String(remainSec % 60).padStart(2, '0');
+        el.textContent = `${mm}:${ss}`;
+        if (remainSec <= 0 && guestOtpCountdownTimer) {
+          clearInterval(guestOtpCountdownTimer);
+        }
+      };
+      tick();
+      guestOtpCountdownTimer = setInterval(tick, 1000);
+    }
+
+    window.openGuestOtpResetFlow = function() {
+      document.getElementById('guest-login-box').classList.add('hidden');
+      document.getElementById('guest-register-box').classList.add('hidden');
+      document.getElementById('guest-reset-otp-box').classList.remove('hidden');
+      document.getElementById('guest-otp-identifier').value = document.getElementById('guest-login-user').value.trim();
+      ['guest-otp-step1-error', 'guest-otp-step2-error', 'guest-otp-step3-error'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      setGuestOtpStepUI(1);
+    };
+
+    window.closeGuestOtpResetFlow = function() {
+      if (guestOtpCountdownTimer) clearInterval(guestOtpCountdownTimer);
+      guestOtpResetSession = null;
+      switchGuestSubTab('login');
+    };
+
+    window.sendGuestPasswordResetOtp = async function(isResend = false) {
+      const err1 = document.getElementById('guest-otp-step1-error');
+      const err2 = document.getElementById('guest-otp-step2-error');
+      err1.classList.add('hidden');
+      err2.classList.add('hidden');
+
+      let targetGuest = null;
+      if (isResend && guestOtpResetSession) {
+        targetGuest = guestAccounts.find(g => g.username.toLowerCase() === guestOtpResetSession.username.toLowerCase());
+      } else {
+        const identifier = document.getElementById('guest-otp-identifier').value.trim().toLowerCase();
+        if (!identifier) {
+          err1.textContent = 'Bạn vui lòng nhập username hoặc email đã đăng ký nhé!';
+          err1.classList.remove('hidden');
+          return;
+        }
+        targetGuest = guestAccounts.find(
+          g => g.username.toLowerCase() === identifier || (g.email && g.email.toLowerCase() === identifier)
+        );
+      }
+
+      if (!targetGuest) {
+        err1.textContent = 'Không tìm thấy tài khoản Guest nào khớp với thông tin bạn nhập!';
+        err1.classList.remove('hidden');
+        return;
+      }
+
+      if (!targetGuest.email) {
+        err1.textContent = 'Tài khoản này chưa có email đăng ký. Bạn liên hệ Admin để cấp lại mật khẩu nhé!';
+        err1.classList.remove('hidden');
+        return;
+      }
+
+      const otpCode = String(Math.floor(100000 + Math.random() * 900000));
+      const expiresAt = Date.now() + 5 * 60 * 1000;
+      guestOtpResetSession = {
+        username: targetGuest.username,
+        displayName: targetGuest.displayName || targetGuest.username,
+        email: targetGuest.email,
+        otpCode,
+        expiresAt,
+        verified: false
+      };
+
+      const sendBtn = document.getElementById('guest-otp-send-btn');
+      if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Đang gửi mã OTP...';
+      }
+
+      const ejs = siteSettings.emailjs || {};
+      const fallbackNote = document.getElementById('guest-otp-fallback-note');
+      fallbackNote.classList.add('hidden');
+
+      try {
+        if (window.emailjs && ejs.publicKey && ejs.serviceId && ejs.templateId) {
+          await window.emailjs.send(
+            ejs.serviceId,
+            ejs.templateId,
+            {
+              to_email: targetGuest.email,
+              to_name: targetGuest.displayName || targetGuest.username,
+              otp_code: otpCode,
+              app_name: 'Phelan Amity'
+            },
+            { publicKey: ejs.publicKey }
+          );
+          showToast(`Đã gửi mã OTP 6 số tới ${maskEmailAddress(targetGuest.email)}!`, 'success');
+        } else {
+          fallbackNote.innerHTML = `<strong>Chế độ xem trước (chưa cấu hình EmailJS trong Admin Console):</strong> Mã OTP của bạn là <code class="px-1.5 py-0.5 rounded bg-white dark:bg-neutral-900 font-mono font-extrabold text-rose-600 select-all">${otpCode}</code>. Hãy vào <em>Admin Console → Bảo mật &amp; Lịch sử logs</em> để gắn khóa EmailJS gửi mail thật nhé!`;
+          fallbackNote.classList.remove('hidden');
+          showToast('Đã tạo mã OTP xác thực!', 'info');
+        }
+      } catch (err) {
+        fallbackNote.innerHTML = `<strong>Không gửi được qua EmailJS (${escapeHtml(err?.text || err?.message || 'Lỗi cấu hình')}):</strong> Mã OTP dự phòng phiên này là <code class="px-1.5 py-0.5 rounded bg-white dark:bg-neutral-900 font-mono font-extrabold text-rose-600 select-all">${otpCode}</code>.`;
+        fallbackNote.classList.remove('hidden');
+        showToast('Có trục trặc khi gọi EmailJS, đã hiển thị mã OTP dự phòng.', 'info');
+      } finally {
+        if (sendBtn) {
+          sendBtn.disabled = false;
+          sendBtn.textContent = 'Gửi mã OTP về Email';
+        }
+      }
+
+      document.getElementById('guest-otp-masked-email').textContent = maskEmailAddress(targetGuest.email);
+      document.getElementById('guest-otp-code-input').value = '';
+      setGuestOtpStepUI(2);
+      startGuestOtpCountdown(expiresAt);
+    };
+
+    window.verifyGuestOtpCode = function() {
+      const err2 = document.getElementById('guest-otp-step2-error');
+      err2.classList.add('hidden');
+
+      if (!guestOtpResetSession) {
+        setGuestOtpStepUI(1);
+        return;
+      }
+      if (Date.now() > guestOtpResetSession.expiresAt) {
+        err2.textContent = 'Mã OTP đã hết hạn (5 phút). Bạn bấm "Gửi lại mã OTP" nhé!';
+        err2.classList.remove('hidden');
+        return;
+      }
+
+      const inputCode = document.getElementById('guest-otp-code-input').value.trim();
+      if (inputCode !== guestOtpResetSession.otpCode) {
+        err2.textContent = 'Mã OTP 6 số chưa chính xác. Bạn kiểm tra lại hộp thư nhé!';
+        err2.classList.remove('hidden');
+        return;
+      }
+
+      guestOtpResetSession.verified = true;
+      if (guestOtpCountdownTimer) clearInterval(guestOtpCountdownTimer);
+      document.getElementById('guest-otp-new-pass').value = '';
+      document.getElementById('guest-otp-confirm-pass').value = '';
+      setGuestOtpStepUI(3);
+    };
+
+    window.completeGuestOtpPasswordReset = async function() {
+      const err3 = document.getElementById('guest-otp-step3-error');
+      err3.classList.add('hidden');
+
+      if (!guestOtpResetSession || !guestOtpResetSession.verified) {
+        setGuestOtpStepUI(1);
+        return;
+      }
+
+      const newPass = document.getElementById('guest-otp-new-pass').value;
+      const confirmPass = document.getElementById('guest-otp-confirm-pass').value;
+      if (!newPass || newPass.length < 4) {
+        err3.textContent = 'Mật khẩu mới cần dài tối thiểu 4 ký tự!';
+        err3.classList.remove('hidden');
+        return;
+      }
+      if (newPass !== confirmPass) {
+        err3.textContent = 'Mật khẩu xác nhận chưa trùng khớp!';
+        err3.classList.remove('hidden');
+        return;
+      }
+
+      const targetGuest = guestAccounts.find(
+        g => g.username.toLowerCase() === guestOtpResetSession.username.toLowerCase()
+      );
+      if (!targetGuest) {
+        err3.textContent = 'Không tìm thấy tài khoản để cập nhật!';
+        err3.classList.remove('hidden');
+        return;
+      }
+
+      targetGuest.password = newPass;
+      persistLocalState();
+      await supabaseUpsertRecord('simbu_guests', targetGuest.username, targetGuest);
+
+      recordActivityLog({
+        actorRole: 'guest',
+        actorName: targetGuest.displayName || targetGuest.username,
+        targetView: 'view-home',
+        actionText: `Tài khoản Guest "@${targetGuest.username}" đã khôi phục mật khẩu thành công qua OTP Email.`
+      });
+
+      const restoredUsername = targetGuest.username;
+      closeGuestOtpResetFlow();
+      document.getElementById('guest-login-user').value = restoredUsername;
+      document.getElementById('guest-login-pass').value = '';
+      showToast('Đã đặt lại mật khẩu mới! Bạn đăng nhập ngay bằng mật khẩu mới nhé.', 'success');
     };
 
     window.submitGuestLogin = function() {
@@ -3930,6 +4289,14 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       document.getElementById('admin-console-recovery-display').textContent = adminCredentials.recoveryKey;
       document.getElementById('admin-sec-username').value = adminCredentials.username;
 
+      const ejs = siteSettings.emailjs || {};
+      const ejsPubEl = document.getElementById('admin-emailjs-public-key');
+      if (ejsPubEl) {
+        ejsPubEl.value = ejs.publicKey || '';
+        document.getElementById('admin-emailjs-service-id').value = ejs.serviceId || '';
+        document.getElementById('admin-emailjs-template-id').value = ejs.templateId || '';
+      }
+
       const statNews = document.getElementById('stat-news-count');
       const statGuest = document.getElementById('stat-guest-count');
       const statReports = document.getElementById('stat-reports-count');
@@ -4450,6 +4817,17 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     window.copyRecoveryKeyFromConsole = function() {
       copyTextToClipboard(adminCredentials.recoveryKey);
       showToast('Đã sao chép mã Recovery Key vào bộ nhớ tạm!', 'success');
+    };
+
+    window.saveEmailJsSettings = async function() {
+      siteSettings.emailjs = {
+        publicKey: document.getElementById('admin-emailjs-public-key').value.trim(),
+        serviceId: document.getElementById('admin-emailjs-service-id').value.trim(),
+        templateId: document.getElementById('admin-emailjs-template-id').value.trim()
+      };
+      persistLocalState();
+      await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
+      showToast('Đã lưu cấu hình EmailJS gửi OTP thành công!', 'success');
     };
 
     window.adminUpdateCredentials = async function() {
