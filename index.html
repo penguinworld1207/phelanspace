@@ -2257,6 +2257,64 @@
         }
       });
     };
+    window.submitGuestRegister = function() {
+      const displayName = document.getElementById('guest-reg-name').value.trim();
+      const username = document.getElementById('guest-reg-user').value.trim().toLowerCase().replace(/\s+/g, '');
+      const email = document.getElementById('guest-reg-email').value.trim();
+      const password = document.getElementById('guest-reg-pass').value;
+      const confirmPass = document.getElementById('guest-reg-confirm-pass').value;
+      const avatarUrl = document.getElementById('guest-reg-avatar').value.trim();
+      const errEl = document.getElementById('guest-reg-error');
+
+      if (!displayName || !username || !email || !password || !confirmPass) {
+        errEl.textContent = 'Vui lòng điền đầy đủ các thông tin có dấu *.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!/^[a-z0-9_.-]{3,30}$/.test(username)) {
+        errEl.textContent = 'Username chỉ gồm chữ thường, số, dấu . _ - (từ 3–30 ký tự).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errEl.textContent = 'Địa chỉ email chưa hợp lệ.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (password !== confirmPass) {
+        errEl.textContent = 'Mật khẩu xác nhận chưa khớp.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (guestAccounts.some(g => g.username.toLowerCase() === username)) {
+        errEl.textContent = 'Username này đã tồn tại, bạn chọn tên khác nhé.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (guestAccounts.some(g => (g.email || '').toLowerCase() === email.toLowerCase())) {
+        errEl.textContent = 'Email này đã được đăng ký trước đó.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      const pendingPayload = {
+        displayName,
+        username,
+        email,
+        password,
+        avatarUrl,
+        createdAt: new Date().toISOString()
+      };
+      try {
+        localStorage.setItem(PENDING_REG_KEY, JSON.stringify(pendingPayload));
+      } catch {}
+
+      redirectToSendOtp('register', {
+        user: username,
+        email
+      });
+    };
     window.confirmFreeGuestCompliance = function() {
       if (!document.getElementById('fg-compliance-checkbox').checked) {
         showToast('Vui lòng đồng ý cam kết quy định trước khi tiếp tục.', 'error');
