@@ -1275,11 +1275,80 @@
     function updateNotifBadge() {
       const badge = document.getElementById('notif-unread-badge');
       if (!badge) return;
-      const readList = currentUser?.role === 'admin' ? adminReadLogIds : guestReadLogIds;
+      if (!currentUser) {
+        badge.classList.add('hidden');
+        badge.textContent = '0';
+        return;
+      }
+      const readList = currentUser.role === 'admin' ? adminReadLogIds : guestReadLogIds;
       const unreadCount = activityLogs.filter(l => !readList.includes(l.id)).length;
       badge.textContent = unreadCount > 99 ? '99+' : String(unreadCount);
       badge.classList.toggle('hidden', unreadCount === 0);
     }
+    window.openNotificationModal = function() {
+      const modal = document.getElementById('notification-modal');
+      const titleEl = document.getElementById('notif-modal-title');
+      const actionsEl = document.getElementById('notif-guest-actions');
+      const listEl = document.getElementById('notif-modal-list');
+      if (!modal || !listEl) return;
+
+      if (!currentUser) {
+        if (titleEl) titleEl.textContent = 'Thông báo chung';
+        actionsEl?.classList.add('hidden');
+        const ann = siteSettings.announcement || {};
+        listEl.innerHTML = ann.title
+          ? `<div class="p-4 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 border border-stone-200 dark:border-neutral-700 text-xs space-y-1.5">
+              <div class="font-bold text-rose-600 dark:text-rose-400">${escapeHtml(ann.title)}</div>
+              <div class="text-stone-600 dark:text-stone-300 leading-relaxed whitespace-pre-line">${escapeHtml(ann.content || '')}</div>
+              <div class="pt-1 text-[11px] text-stone-400">Đăng nhập để xem lịch sử hoạt động cá nhân của bạn.</div>
+            </div>`
+          : `<div class="text-xs text-stone-400 text-center py-6">Chưa có thông báo mới nào.</div>`;
+      } else {
+        const isAdmin = currentUser.role === 'admin';
+        if (titleEl) titleEl.textContent = isAdmin ? 'Lịch sử hoạt động (Admin)' : 'Thông báo của bạn';
+        actionsEl?.classList.remove('hidden');
+        const readList = isAdmin ? adminReadLogIds : guestReadLogIds;
+        listEl.innerHTML = activityLogs.map(l => {
+          const isUnread = !readList.includes(l.id);
+          return `
+            <div class="p-3 rounded-2xl border text-xs flex items-start justify-between gap-2 ${isUnread ? 'bg-rose-500/10 border-rose-500/30' : 'bg-stone-50 dark:bg-neutral-800/60 border-stone-200 dark:border-neutral-700 opacity-80'}">
+              <div class="min-w-0">
+                <div class="font-bold truncate">${escapeHtml(l.who)}: <span class="font-normal">${escapeHtml(l.action)}</span></div>
+                <div class="text-[10px] text-stone-400 mt-0.5">${escapeHtml(formatExactDateTime(l.createdAt))}</div>
+              </div>
+              <span class="text-[10px] text-stone-400 shrink-0">${formatTimeAgo(l.createdAt)}</span>
+            </div>`;
+        }).join('') || `<div class="text-xs text-stone-400 text-center py-6">Chưa có thông báo nào.</div>`;
+      }
+
+      modal.classList.remove('hidden');
+    };
+    window.closeNotificationModal = function() {
+      document.getElementById('notification-modal')?.classList.add('hidden');
+    };
+    window.markAllNotificationsRead = function() {
+      if (!currentUser) return;
+      if (currentUser.role === 'admin') {
+        adminMarkAllLogsRead();
+      } else {
+        guestReadLogIds = activityLogs.map(l => l.id);
+        try { localStorage.setItem('phelan_guest_read_logs_v1', JSON.stringify(guestReadLogIds)); } catch {}
+        updateNotifBadge();
+      }
+      openNotificationModal();
+    };
+    window.clearAllGuestNotifications = function() {
+      if (!currentUser) return;
+      if (currentUser.role === 'admin') {
+        adminClearActivityLogs();
+      } else {
+        guestReadLogIds = activityLogs.map(l => l.id);
+        try { localStorage.setItem('phelan_guest_read_logs_v1', JSON.stringify(guestReadLogIds)); } catch {}
+        updateNotifBadge();
+        showToast('Đã ẩn toàn bộ thông báo cũ.', 'info');
+      }
+      openNotificationModal();
+    };
     function updateReportBadges() {
       const count = userReports.length;
       const statEl = document.getElementById('stat-reports-count');
