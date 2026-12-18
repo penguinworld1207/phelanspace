@@ -3380,17 +3380,16 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       guestOtpCountdownTimer = setInterval(tick, 1000);
     }
 
-    window.openGuestOtpResetFlow = function() {
-      document.getElementById('guest-login-box').classList.add('hidden');
-      document.getElementById('guest-register-box').classList.add('hidden');
-      document.getElementById('guest-reset-otp-box').classList.remove('hidden');
-      document.getElementById('guest-otp-identifier').value = document.getElementById('guest-login-user').value.trim();
-      ['guest-otp-step1-error', 'guest-otp-step2-error', 'guest-otp-step3-error'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('hidden');
-      });
-      setGuestOtpStepUI(1);
-    };
+   window.openGuestOtpResetFlow = function () {
+  const prefillUser = (document.getElementById('guest-login-user')?.value || '').trim();
+  const params = new URLSearchParams({
+    mode: 'reset',
+    user: prefillUser,
+    returnUrl: './index.html'
+  });
+  window.location.href = `./send-otp.html?${params.toString()}`;
+};
+
 
     window.closeGuestOtpResetFlow = function() {
       if (guestOtpCountdownTimer) clearInterval(guestOtpCountdownTimer);
@@ -3623,78 +3622,18 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       }
     };
 
-    window.submitGuestRegister = async function() {
-      const avatarUrl = document.getElementById('guest-reg-avatar').value.trim();
-      const displayName = document.getElementById('guest-reg-name').value.trim();
-      const username = document.getElementById('guest-reg-user').value.trim().toLowerCase().replace(/\s+/g, '');
-      const email = document.getElementById('guest-reg-email').value.trim();
-      const password = document.getElementById('guest-reg-pass').value;
-      const confirmPass = document.getElementById('guest-reg-confirm-pass').value;
-      const errEl = document.getElementById('guest-reg-error');
-      errEl.classList.add('hidden');
+    sessionStorage.setItem('phelan_pending_guest_reg', JSON.stringify({
+  avatarUrl, displayName, username, email, password
+}));
+const params = new URLSearchParams({
+  mode: 'register',
+  email,
+  user: username,
+  name: displayName,
+  returnUrl: './index.html'
+});
+window.location.href = `./send-otp.html?${params.toString()}`;
 
-      if (!displayName || !username || !email || !password || !confirmPass) {
-        errEl.textContent = 'Bạn vui lòng điền đủ Họ tên, Tên đăng nhập, Email và Mật khẩu nhé!';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      if (password !== confirmPass) {
-        errEl.textContent = 'Mật khẩu xác nhận chưa trùng khớp!';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      if (guestAccounts.some(g => g.username.toLowerCase() === username) || username === adminCredentials.username.toLowerCase()) {
-        errEl.textContent = 'Tên đăng nhập này đã có người dùng, bạn chọn tên khác nhé!';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      const bannedCheck = getActivePunishmentForUser(username);
-      if (bannedCheck && bannedCheck.level === 'perm_ban') {
-        errEl.textContent = 'Tên đăng nhập này đã bị khoá vĩnh viễn, không thể đăng ký lại.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      const newGuest = {
-        avatarUrl,
-        username,
-        displayName,
-        email,
-        password,
-        createdBy: 'Tự đăng ký',
-        createdAt: new Date().toISOString()
-      };
-      guestAccounts.push(newGuest);
-      persistLocalState();
-      await supabaseUpsertRecord('simbu_guests', username, newGuest);
-
-      closeAuthModal();
-      runMatrixEffect({
-        modeBadge: 'USER QUERY // REGISTER',
-        titleLine: 'CREATING GUEST PROFILE...',
-        logLines: [
-          `> Đang tạo tài khoản "@${username}"...`,
-          `> Hoàn tất hồ sơ của "${displayName}"`
-        ],
-        detectedText: `Tài khoản mới: @${username}`,
-        durationMs: 1100,
-        onComplete: () => {
-          guestSessionClearedAt = 0;
-          currentUser = {
-            role: 'guest',
-            username,
-            displayName,
-            avatarUrl,
-            loggedInAt: Date.now()
-          };
-          persistSessionState();
-          updateAuthHeaderUI();
-          updateNotificationBadge();
-          renderNews();
-          showToast(`Đăng ký xong rồi! Xin chào "${displayName}".`, 'success');
-        }
-      });
-    };
 
     window.submitFreeGuestDeclaration = function() {
       const fullName = document.getElementById('fg-fullname').value.trim();
@@ -5554,6 +5493,21 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
         }
       });
     });
+const otpParams = new URLSearchParams(window.location.search);
+if (otpParams.get('otp_verified') === '1') {
+  const mode = otpParams.get('mode');
+  const user = otpParams.get('user') || '';
+  showToast(
+    mode === 'register'
+      ? `Đã xác thực OTP & tạo tài khoản "@${user}" thành công!`
+      : `Đã đặt lại mật khẩu mới cho "@${user}". Mời bạn đăng nhập!`,
+    'success'
+  );
+  openAuthModal();
+  selectAuthRole('guest');
+  if (user) document.getElementById('guest-login-user').value = user;
+}
+
   </script>
 </body>
 </html>
