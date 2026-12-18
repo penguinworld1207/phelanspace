@@ -137,6 +137,16 @@
         <h3 id="sync-overlay-title" class="font-serif text-xl sm:text-2xl font-bold">Đang tạo không gian riêng...</h3>
         <p id="sync-overlay-subtext" class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">Chờ một chút để trang tải đầy đủ nội dung nhé.</p>
       </div>
+      <div class="space-y-2 pt-1 text-left">
+        <div class="flex items-center justify-between text-[11px] font-bold">
+          <span id="sync-overlay-net-label" class="text-stone-400">Đang kiểm tra tốc độ đường truyền...</span>
+          <span id="sync-overlay-percent" class="text-rose-600 dark:text-rose-400 font-mono">0%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-stone-200 dark:bg-neutral-800 overflow-hidden">
+          <div id="sync-overlay-bar" class="h-full w-0 bg-gradient-to-r from-rose-500 via-amber-500 to-emerald-500 transition-all duration-100"></div>
+        </div>
+      </div>
+      <p id="sync-overlay-quote" class="text-xs italic text-stone-500 dark:text-stone-400 leading-relaxed pt-1 border-t border-stone-200/70 dark:border-neutral-800"></p>
     </div>
   </div>
 
@@ -587,10 +597,30 @@
                 <input id="news-new-title" type="text" placeholder="Tiêu đề bài viết..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
                 <input id="news-new-tags" type="text" placeholder="Thẻ (cách nhau bằng dấu phẩy)" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
               </div>
-              <textarea id="news-new-content" rows="4" placeholder="Nội dung bài viết (hỗ trợ gắn link http/https tự động)..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm"></textarea>
+              <div class="flex flex-wrap items-center gap-1.5 p-2 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700">
+                <button type="button" onclick="execRichCmd('bold')" title="In đậm" class="w-8 h-8 rounded-lg hover:bg-stone-100 dark:hover:bg-neutral-800 text-xs font-bold"><i class="fa-solid fa-bold"></i></button>
+                <button type="button" onclick="execRichCmd('italic')" title="Chữ nghiêng" class="w-8 h-8 rounded-lg hover:bg-stone-100 dark:hover:bg-neutral-800 text-xs"><i class="fa-solid fa-italic"></i></button>
+                <span class="w-px h-5 bg-stone-200 dark:bg-neutral-700 mx-0.5"></span>
+                <button type="button" onclick="execRichCmd('justifyLeft')" title="Căn trái" class="w-8 h-8 rounded-lg hover:bg-stone-100 dark:hover:bg-neutral-800 text-xs"><i class="fa-solid fa-align-left"></i></button>
+                <button type="button" onclick="execRichCmd('justifyCenter')" title="Căn giữa" class="w-8 h-8 rounded-lg hover:bg-stone-100 dark:hover:bg-neutral-800 text-xs"><i class="fa-solid fa-align-center"></i></button>
+                <button type="button" onclick="execRichCmd('justifyRight')" title="Căn phải" class="w-8 h-8 rounded-lg hover:bg-stone-100 dark:hover:bg-neutral-800 text-xs"><i class="fa-solid fa-align-right"></i></button>
+                <button type="button" onclick="execRichCmd('justifyFull')" title="Căn đều đoạn" class="w-8 h-8 rounded-lg hover:bg-stone-100 dark:hover:bg-neutral-800 text-xs"><i class="fa-solid fa-align-justify"></i></button>
+                <span class="w-px h-5 bg-stone-200 dark:bg-neutral-700 mx-0.5"></span>
+                <label title="Màu chữ" class="inline-flex items-center gap-1 px-2 h-8 rounded-lg hover:bg-stone-100 dark:hover:bg-neutral-800 text-xs cursor-pointer">
+                  <i class="fa-solid fa-palette text-rose-500"></i>
+                  <input type="color" value="#e11d48" onchange="execRichCmd('foreColor', this.value)" class="w-5 h-5 border-0 bg-transparent cursor-pointer">
+                </label>
+                <button type="button" onclick="toggleAdminLinkBox()" title="Chèn URL" class="px-2.5 h-8 rounded-lg hover:bg-stone-100 dark:hover:bg-neutral-800 text-xs font-bold flex items-center gap-1"><i class="fa-solid fa-link text-sky-500"></i><span>URL</span></button>
+              </div>
+              <div id="admin-news-link-box" class="hidden flex flex-col sm:flex-row gap-2 p-3 rounded-2xl bg-sky-500/10 border border-sky-500/25">
+                <input id="admin-news-link-text" type="text" placeholder="Văn bản hiển thị (tuỳ chọn)..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+                <input id="admin-news-link-url" type="url" placeholder="https://..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+                <button type="button" onclick="insertAdminNewsLink()" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold shrink-0">Chèn link</button>
+              </div>
+              <div id="news-new-content-editor" contenteditable="true" data-placeholder="Nội dung bài viết (hỗ trợ in đậm, nghiêng, căn lề, màu chữ, chèn URL)..." class="news-rich-body w-full min-h-[120px] px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500"></div>
               <label class="px-4 py-2.5 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-bold cursor-pointer inline-flex items-center gap-2">
-                <i class="fa-solid fa-upload"></i><span>Chọn nhiều tệp (Ảnh / Video / Âm thanh)</span>
-                <input type="file" accept="image/*,video/*,audio/*" multiple class="hidden" onchange="handleMultiMediaUpload(event, 'news')">
+                <i class="fa-solid fa-upload"></i><span>Chọn nhiều tệp (Ảnh / Video / Âm nhạc / Mọi định dạng)</span>
+                <input type="file" multiple class="hidden" onchange="handleMultiMediaUpload(event, 'news')">
               </label>
               <div id="news-media-preview-list" class="space-y-2"></div>
               <div class="flex justify-end"><button onclick="adminCreateNewsPost()" class="px-6 py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold hover:bg-rose-700">Lưu thay đổi &amp; Đăng bài</button></div>
@@ -708,7 +738,7 @@
                 <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 cursor-pointer"><input type="checkbox" id="share-opt-copy" class="accent-rose-600"><span>Sao chép link</span></label>
                 <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 cursor-pointer"><input type="checkbox" id="share-opt-facebook" class="accent-rose-600"><span>Facebook</span></label>
                 <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 cursor-pointer"><input type="checkbox" id="share-opt-instagram" class="accent-rose-600"><span>Instagram</span></label>
-                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 cursor-pointer"><input type="checkbox" id="share-opt-threads" class="accent-rose-600"><span>Threads / X</span></label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 cursor-pointer"><input type="checkbox" id="share-opt-threads" class="accent-rose-600"><span>Thread</span></label>
               </div>
               <div class="flex flex-col sm:flex-row gap-2">
                 <input id="share-custom-label" type="text" placeholder="Tên nút nền tảng..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
@@ -1121,9 +1151,12 @@
     const IDLE_TIMEOUT_MS = 60 * 60 * 1000;
 
     const LOADING_QUOTES = [
-      '“Hành trình vạn dặm bắt đầu từ một bước chân.” — Lão Tử',
-      '“Có công mài sắt, có ngày nên kim.” — Tục ngữ Việt Nam',
-      '“Điều quan trọng nhất không phải là đích đến mà là những cảm xúc trên đường đi.”'
+      '“Hãy nhìn sâu vào thiên nhiên, rồi bạn sẽ hiểu mọi thứ rõ ràng hơn.” — Albert Einstein',
+      '“Thiên nhiên không vội vàng, nhưng mọi thứ đều được hoàn thành.” — Lão Tử',
+      '“Trong từng bước dạo giữa thiên nhiên, con người nhận lại nhiều hơn điều mình tìm kiếm.” — John Muir',
+      '“Thiên nhiên luôn mang sắc màu của tâm hồn.” — Ralph Waldo Emerson',
+      '“Trái đất có đủ cho nhu cầu của mọi người, nhưng không đủ cho lòng tham của tất cả.” — Mahatma Gandhi',
+      '“Hãy yêu lấy thiên nhiên như chính nhịp thở của con người.” — Victor Hugo'
     ];
     const QUICK_REPORT_REASONS = ['Ngôn từ công kích', 'Spam quảng cáo', 'Thông tin sai sự thật', 'Không phù hợp'];
     const POST_REACTIONS_CONFIG = [
@@ -1913,81 +1946,112 @@
     function renderMediaGalleryHtml(items, groupId) {
       if (!Array.isArray(items) || !items.length) return '';
       const encoded = encodeURIComponent(JSON.stringify(items));
-      return `<div class="grid ${items.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-2.5 pt-2">` + items.map((m, i) => {
-        if (m.type === 'audio') {
-          return `<div class="col-span-full p-3 rounded-2xl bg-stone-100 dark:bg-neutral-800"><audio controls src="${escapeHtml(m.url)}" class="w-full"></audio></div>`;
-        }
-        if (m.type === 'video') {
-          return `<button type="button" onclick="openLightboxFromEncoded('${encoded}', ${i})" class="relative rounded-2xl overflow-hidden bg-black aspect-video group"><video src="${escapeHtml(m.url)}" class="w-full h-full object-cover opacity-80"></video><span class="absolute inset-0 flex items-center justify-center"><span class="w-11 h-11 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg"><i class="fa-solid fa-play"></i></span></span></button>`;
-        }
-        return `<button type="button" onclick="openLightboxFromEncoded('${encoded}', ${i})" class="rounded-2xl overflow-hidden bg-stone-200 dark:bg-neutral-800 aspect-video"><img src="${escapeHtml(m.url)}" alt="${escapeHtml(m.name || '')}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"></button>`;
-      }).join('') + `</div>`;
-    }
-    window.openLightboxFromEncoded = function(encoded, index) {
-      try {
-        lightboxState = { items: JSON.parse(decodeURIComponent(encoded)), index: index || 0, zoom: 1 };
-        renderLightboxItem();
-        document.getElementById('lightbox-modal').classList.remove('hidden');
-      } catch {}
-    };
-    function renderLightboxItem() {
-      const item = lightboxState.items[lightboxState.index];
-      if (!item) return;
-      document.getElementById('lightbox-counter').textContent = `${lightboxState.index + 1} / ${lightboxState.items.length}`;
-      document.getElementById('lightbox-caption').textContent = item.name || 'Xem trước';
-      document.getElementById('lightbox-zoom-label').textContent = `${Math.round(lightboxState.zoom * 100)}%`;
-      document.getElementById('lightbox-prev-btn').classList.toggle('hidden', lightboxState.items.length <= 1);
-      document.getElementById('lightbox-next-btn').classList.toggle('hidden', lightboxState.items.length <= 1);
-      const container = document.getElementById('lightbox-media-container');
-      const vidCtrl = document.getElementById('lightbox-video-controls');
-      container.style.transform = `scale(${lightboxState.zoom})`;
-      if (item.type === 'video') {
-        vidCtrl.classList.remove('hidden');
-        container.innerHTML = `<video id="lb-active-video" src="${escapeHtml(item.url)}" class="max-h-[75vh] max-w-[90vw] rounded-xl" playsinline></video>`;
-        const v = document.getElementById('lb-active-video');
-        v.ontimeupdate = () => {
-          document.getElementById('lb-vid-cur-time').textContent = formatDurationSec(v.currentTime);
-          document.getElementById('lb-vid-dur-time').textContent = formatDurationSec(v.duration);
-          if (v.duration) document.getElementById('lb-vid-seek').value = (v.currentTime / v.duration) * 100;
-        };
-        v.onplay = () => { document.getElementById('lb-vid-play-btn').innerHTML = '<i class="fa-solid fa-pause"></i>'; };
-        v.onpause = () => { document.getElementById('lb-vid-play-btn').innerHTML = '<i class="fa-solid fa-play"></i>'; };
-      } else {
-        vidCtrl.classList.add('hidden');
-        container.innerHTML = `<img src="${escapeHtml(item.url)}" class="max-h-[80vh] max-w-[90vw] rounded-xl object-contain">`;
+      const visualItems = items.map((m, i) => ({ m, i })).filter(x => x.m.type === 'image' || x.m.type === 'video');
+      const otherItems = items.filter(m => m.type !== 'image' && m.type !== 'video');
+      const extraCount = Math.max(0, visualItems.length - 5);
+      const visibleVisual = visualItems.slice(0, 5);
+
+      let html = '';
+      if (visibleVisual.length) {
+        const gridCols = visibleVisual.length === 1 ? 'grid-cols-1' : 'grid-cols-2';
+        html += `<div class="grid ${gridCols} gap-2.5 pt-2">` + visibleVisual.map(({ m, i }, pos) => {
+          const isLastWithMore = pos === 4 && extraCount > 0;
+          const moreOverlay = isLastWithMore
+            ? `<span class="absolute inset-0 bg-black/65 text-white font-extrabold text-sm sm:text-base flex items-center justify-center backdrop-blur-[1px]">+${extraCount} ảnh khác</span>`
+            : '';
+          if (m.type === 'video') {
+            return `<button type="button" onclick="openLightboxFromEncoded('${encoded}', ${i})" class="relative rounded-2xl overflow-hidden bg-black aspect-video group"><video src="${escapeHtml(m.url)}" class="w-full h-full object-cover opacity-80"></video><span class="absolute inset-0 flex items-center justify-center"><span class="w-11 h-11 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg"><i class="fa-solid fa-play"></i></span></span>${moreOverlay}</button>`;
+          }
+          return `<button type="button" onclick="openLightboxFromEncoded('${encoded}', ${i})" class="relative rounded-2xl overflow-hidden bg-stone-200 dark:bg-neutral-800 aspect-video"><img src="${escapeHtml(m.url)}" alt="${escapeHtml(m.name || '')}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">${moreOverlay}</button>`;
+        }).join('') + `</div>`;
       }
+      if (otherItems.length) {
+        html += `<div class="space-y-2 pt-2">` + otherItems.map(m => {
+          if (m.type === 'audio') {
+            return `<div class="p-3 rounded-2xl bg-stone-100 dark:bg-neutral-800"><audio controls src="${escapeHtml(m.url)}" class="w-full"></audio></div>`;
+          }
+          return `<a href="${escapeHtml(m.url)}" target="_blank" rel="noopener" class="flex items-center gap-2.5 p-3 rounded-2xl bg-stone-100 dark:bg-neutral-800 hover:bg-stone-200 dark:hover:bg-neutral-700 text-xs font-bold"><i class="fa-solid fa-paperclip text-rose-500"></i><span class="truncate">${escapeHtml(m.name || 'Tệp đính kèm')}</span></a>`;
+        }).join('') + `</div>`;
+      }
+      return html;
     }
-    window.closeLightbox = function() {
-      document.getElementById('lb-active-video')?.pause();
-      document.getElementById('lightbox-modal').classList.add('hidden');
+    /* ==================== RICH TEXT & SHARE HELPERS ==================== */
+    let pendingCommentMedia = {};
+    window.execRichCmd = function(cmd, value = null) {
+      try { document.execCommand(cmd, false, value); } catch {}
     };
-    window.lightboxNavigate = function(delta) {
-      lightboxState.index = (lightboxState.index + delta + lightboxState.items.length) % lightboxState.items.length;
-      lightboxState.zoom = 1;
-      renderLightboxItem();
+    window.toggleAdminLinkBox = function() {
+      document.getElementById('admin-news-link-box')?.classList.toggle('hidden');
     };
-    window.lightboxAdjustZoom = function(delta) {
-      lightboxState.zoom = Math.max(0.5, Math.min(3, +(lightboxState.zoom + delta).toFixed(2)));
-      document.getElementById('lightbox-media-container').style.transform = `scale(${lightboxState.zoom})`;
-      document.getElementById('lightbox-zoom-label').textContent = `${Math.round(lightboxState.zoom * 100)}%`;
+    window.insertAdminNewsLink = function() {
+      const url = document.getElementById('admin-news-link-url')?.value.trim();
+      const text = document.getElementById('admin-news-link-text')?.value.trim() || url;
+      if (!url) { showToast('Vui lòng nhập URL hợp lệ.', 'error'); return; }
+      const editor = document.getElementById('news-new-content-editor');
+      if (editor) {
+        editor.focus();
+        const safeUrl = escapeHtml(url);
+        const safeText = escapeHtml(text);
+        document.execCommand('insertHTML', false, `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeText}</a>&nbsp;`);
+      }
+      document.getElementById('admin-news-link-url').value = '';
+      document.getElementById('admin-news-link-text').value = '';
+      document.getElementById('admin-news-link-box')?.classList.add('hidden');
     };
-    window.lightboxResetZoom = function() { lightboxState.zoom = 1; lightboxAdjustZoom(0); };
-    window.lightboxToggleVideoPlay = function() {
-      const v = document.getElementById('lb-active-video');
-      if (!v) return;
-      if (v.paused) v.play(); else v.pause();
+    window.handleCommentMediaUpload = async function(event, postId) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      if (!pendingCommentMedia[postId]) pendingCommentMedia[postId] = [];
+      for (const file of files) {
+        if (!file.type.startsWith('image/') && !file.type.startsWith('video/')) {
+          showToast('Bình luận chỉ hỗ trợ tệp ảnh hoặc video.', 'error');
+          continue;
+        }
+        const url = await uploadFileToCloudinary(file);
+        pendingCommentMedia[postId].push({
+          type: file.type.startsWith('video/') ? 'video' : 'image',
+          url,
+          name: file.name
+        });
+      }
+      event.target.value = '';
+      renderNews();
     };
-    window.lightboxSeekVideo = function(pct) {
-      const v = document.getElementById('lb-active-video');
-      if (v && v.duration) v.currentTime = (Number(pct) / 100) * v.duration;
+    window.openSharePostModal = function(postId) {
+      const post = newsPosts.find(p => p.id === postId);
+      if (!post) return;
+      const sc = siteSettings.shareConfig || {};
+      const shareUrl = `${window.location.origin}${window.location.pathname}?post=${encodeURIComponent(postId)}`;
+      const title = post.title || 'Phelan Amity';
+      document.getElementById('share-modal-post-title').textContent = 'Chia sẻ bài viết';
+      document.getElementById('share-modal-og-title').textContent = title;
+      document.getElementById('share-modal-og-url').textContent = shareUrl;
+      const firstImg = (post.mediaItems || []).find(m => m.type === 'image')?.url;
+      document.getElementById('share-modal-preview-img').src = firstImg || sc.defaultOgImage || siteSettings.heroImg;
+
+      const btns = [];
+      const pf = sc.platforms || {};
+      if (pf.copy !== false) {
+        btns.push(`<button type="button" onclick="copyTextToClipboard('${escapeHtml(shareUrl)}');showToast('Đã sao chép liên kết bài viết!','success');closeSharePostModal()" class="w-full py-2.5 px-4 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-bold flex items-center justify-center gap-2"><i class="fa-regular fa-copy"></i><span>Sao chép liên kết</span></button>`);
+      }
+      if (pf.facebook) {
+        btns.push(`<a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-2"><i class="fa-brands fa-facebook"></i><span>Facebook</span></a>`);
+      }
+      if (pf.instagram) {
+        btns.push(`<button type="button" onclick="copyTextToClipboard('${escapeHtml(shareUrl)}');showToast('Đã sao chép link để dán lên Instagram!','info');closeSharePostModal()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-fuchsia-600 to-amber-500 text-white text-xs font-bold flex items-center justify-center gap-2"><i class="fa-brands fa-instagram"></i><span>Instagram</span></button>`);
+      }
+      if (pf.threads) {
+        btns.push(`<a href="https://www.threads.net/intent/post?text=${encodeURIComponent(title + ' ' + shareUrl)}" target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-xl bg-neutral-900 dark:bg-neutral-800 border border-neutral-700 text-white text-xs font-bold flex items-center justify-center gap-2"><i class="fa-brands fa-threads"></i><span>Thread</span></a>`);
+      }
+      (sc.customPlatforms || []).forEach(cp => {
+        const target = (cp.url || '').replace('{url}', encodeURIComponent(shareUrl)).replace('{title}', encodeURIComponent(title));
+        btns.push(`<a href="${escapeHtml(target)}" target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 text-white text-xs font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-share-nodes"></i><span>${escapeHtml(cp.label)}</span></a>`);
+      });
+      document.getElementById('share-modal-buttons-grid').innerHTML = btns.join('');
+      document.getElementById('share-post-modal').classList.remove('hidden');
     };
-    window.lightboxSetVideoVolume = function(val) {
-      const v = document.getElementById('lb-active-video');
-      if (v) v.volume = Number(val);
-    };
-    window.lightboxSetVideoSpeed = function(val) {
-      const v = document.getElementById('lb-active-video');
-      if (v) v.playbackRate = Number(val);
+    window.closeSharePostModal = function() {
+      document.getElementById('share-post-modal')?.classList.add('hidden');
     };
 
     /* ==================== NEWS (BẢNG TIN) ==================== */
@@ -2006,13 +2070,18 @@
       await supabaseUpsertRecord('simbu_news', post.id, post);
       renderNews();
     };
+    window.focusNewsCommentBox = function(postId) {
+      document.getElementById(`comment-editor-${postId}`)?.focus();
+    };
     window.submitNewsComment = async function(postId) {
       if (!currentUser) { openAuthModal(); return; }
       const pun = getActivePunishment(getCurrentActorKey());
       if (pun) { showToast('Bạn đang bị cấm chat hoặc khoá tài khoản.', 'error'); return; }
-      const inp = document.getElementById(`comment-input-${postId}`);
-      const text = inp?.value.trim();
-      if (!text) return;
+      const editor = document.getElementById(`comment-editor-${postId}`);
+      const htmlContent = editor?.innerHTML?.trim() || '';
+      const plainText = editor?.textContent?.trim() || '';
+      const mediaItems = pendingCommentMedia[postId] || [];
+      if (!plainText && !mediaItems.length) return;
       const post = newsPosts.find(p => p.id === postId);
       if (!post) return;
       if (!Array.isArray(post.comments)) post.comments = [];
@@ -2021,10 +2090,13 @@
         actorKey: getCurrentActorKey(),
         authorName: currentUser.displayName || currentUser.nickname || currentUser.username,
         role: currentUser.role,
-        text,
+        text: plainText,
+        html: htmlContent,
+        mediaItems: [...mediaItems],
         createdAt: new Date().toISOString()
       });
-      inp.value = '';
+      if (editor) editor.innerHTML = '';
+      pendingCommentMedia[postId] = [];
       persistLocalState();
       await supabaseUpsertRecord('simbu_news', post.id, post);
       addActivityLog(`Bình luận trên "${post.title}"`);
@@ -2062,44 +2134,78 @@
       const myActor = getCurrentActorKey();
       container.innerHTML = filtered.map(post => {
         const counts = {};
-        Object.values(post.userReactions || {}).forEach(em => { counts[em] = (counts[em] || 0) + 1; });
+        const entries = Object.values(post.userReactions || {});
+        entries.forEach(em => { counts[em] = (counts[em] || 0) + 1; });
+        const totalReactions = entries.length;
         const myEmoji = myActor ? (post.userReactions || {})[myActor] : '';
+        const topEmojis = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(e => e[0]);
         const comments = post.comments || [];
+        const pendingFiles = pendingCommentMedia[post.id] || [];
+        const bodyHtml = post.htmlContent ? post.htmlContent : formatRichText(post.content);
+
         return `
           <article class="rounded-[2rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-5 sm:p-7 shadow-sm space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap gap-1.5">${(post.tags || []).map(t => `<span class="px-2.5 py-0.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[11px] font-bold">#${escapeHtml(t)}</span>`).join('')}</div>
-              <div class="flex items-center gap-2 text-xs text-stone-400">
-                <span>${formatTimeAgo(post.createdAt)}</span>
-                <button onclick="openSharePostModal('${post.id}')" class="px-2.5 py-1 rounded-xl bg-stone-100 dark:bg-neutral-800 text-stone-600 dark:text-stone-300 font-bold hover:text-rose-600"><i class="fa-solid fa-share-nodes mr-1"></i>Chia sẻ</button>
-              </div>
+              <span class="text-xs text-stone-400">${formatTimeAgo(post.createdAt)}</span>
             </div>
             <h3 class="font-serif text-xl sm:text-2xl font-bold">${escapeHtml(post.title)}</h3>
-            <div class="news-rich-body text-sm text-stone-700 dark:text-stone-300 leading-relaxed">${formatRichText(post.content)}</div>
+            <div class="news-rich-body text-sm text-stone-700 dark:text-stone-300 leading-relaxed">${bodyHtml}</div>
             ${renderMediaGalleryHtml(post.mediaItems || [], post.id)}
-            <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-stone-200/70 dark:border-neutral-800">
-              ${POST_REACTIONS_CONFIG.map(r => {
-                const active = myEmoji === r.emoji;
-                const c = counts[r.emoji] || 0;
-                return `<button onclick="toggleNewsReaction('${post.id}', '${r.emoji}')" title="${escapeHtml(r.label)}" class="px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 transition-all ${active ? r.bgClass + ' shadow-sm heart-spam-pop' : 'bg-stone-100 dark:bg-neutral-800 hover:bg-stone-200 dark:hover:bg-neutral-700'}"><span>${r.emoji}</span>${c ? `<span>${c}</span>` : ''}</button>`;
-              }).join('')}
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-stone-200/70 dark:border-neutral-800">
+              <div class="flex items-center gap-1.5">
+                <div class="relative group">
+                  <button type="button" onclick="toggleNewsReaction('${post.id}', '${myEmoji || '👍'}')" title="Thả biểu tượng" class="w-10 h-10 rounded-xl flex items-center justify-center text-base transition-all ${myEmoji ? 'bg-rose-500/15 text-rose-600 heart-spam-pop' : 'bg-stone-100 dark:bg-neutral-800 hover:bg-stone-200 dark:hover:bg-neutral-700'}">
+                    ${myEmoji ? `<span>${myEmoji}</span>` : `<i class="fa-regular fa-thumbs-up"></i>`}
+                  </button>
+                  <div class="hidden group-hover:flex group-focus-within:flex items-center gap-1 p-1.5 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 shadow-2xl absolute bottom-full left-0 mb-2 z-20">
+                    ${POST_REACTIONS_CONFIG.map(r => `<button type="button" onclick="toggleNewsReaction('${post.id}', '${r.emoji}')" title="${escapeHtml(r.label)}" class="w-9 h-9 rounded-xl hover:scale-125 transition-transform flex items-center justify-center text-lg ${myEmoji === r.emoji ? 'bg-rose-500/20' : ''}">${r.emoji}</button>`).join('')}
+                  </div>
+                </div>
+                <button type="button" onclick="focusNewsCommentBox('${post.id}')" class="px-3.5 h-10 rounded-xl bg-stone-100 dark:bg-neutral-800 hover:bg-stone-200 dark:hover:bg-neutral-700 text-xs font-bold flex items-center gap-1.5">
+                  <i class="fa-regular fa-comment"></i><span>Comment</span>
+                </button>
+                <button type="button" onclick="openSharePostModal('${post.id}')" class="px-3.5 h-10 rounded-xl bg-stone-100 dark:bg-neutral-800 hover:bg-stone-200 dark:hover:bg-neutral-700 text-xs font-bold flex items-center gap-1.5">
+                  <i class="fa-solid fa-share-nodes"></i><span>Chia sẻ</span>
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5 text-xs font-bold text-stone-500 dark:text-stone-400">
+                <span class="flex items-center -space-x-1">${topEmojis.map(em => `<span class="text-sm">${em}</span>`).join('')}</span>
+                <span>${totalReactions > 0 ? `${totalReactions} lượt thả` : '0 lượt thả'}</span>
+              </div>
             </div>
-            <div class="space-y-2.5 pt-2">
+            <div class="space-y-2.5 pt-1">
               <div class="text-xs font-bold text-stone-500">${comments.length} bình luận</div>
               <div class="space-y-2">${comments.map(c => `
                 <div class="p-3 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 flex items-start justify-between gap-2 text-xs">
-                  <div class="min-w-0">
+                  <div class="min-w-0 flex-1 space-y-1">
                     <div class="font-bold flex items-center gap-1.5"><span>${escapeHtml(c.authorName)}</span><span class="text-[10px] font-normal text-stone-400">${formatTimeAgo(c.createdAt)}</span></div>
-                    <p class="text-stone-700 dark:text-stone-300 mt-0.5 break-words">${escapeHtml(c.text)}</p>
+                    <div class="news-rich-body text-stone-700 dark:text-stone-300 break-words">${c.html ? c.html : escapeHtml(c.text)}</div>
+                    ${c.mediaItems?.length ? renderMediaGalleryHtml(c.mediaItems, c.id) : ''}
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     ${currentUser && currentUser.role !== 'admin' ? `<button onclick="openReportCommentModal('${post.id}','${c.id}')" class="text-stone-400 hover:text-rose-600" title="Báo cáo"><i class="fa-solid fa-flag"></i></button>` : ''}
                     ${currentUser && (currentUser.role === 'admin' || c.actorKey === myActor) ? `<button onclick="deleteNewsComment('${post.id}','${c.id}')" class="text-stone-400 hover:text-rose-600" title="Xóa"><i class="fa-regular fa-trash-can"></i></button>` : ''}
                   </div>
                 </div>`).join('')}</div>
-              <div class="flex gap-2">
-                <input id="comment-input-${post.id}" type="text" onkeyup="if(event.key==='Enter') submitNewsComment('${post.id}')" placeholder="${currentUser ? 'Viết bình luận...' : 'Đăng nhập để bình luận...'}" class="flex-1 px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500/40">
-                <button onclick="submitNewsComment('${post.id}')" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">Gửi</button>
+              <div class="rounded-2xl bg-stone-100 dark:bg-neutral-800 p-2 space-y-2">
+                <div class="flex flex-wrap items-center gap-1 border-b border-stone-200 dark:border-neutral-700 pb-1.5">
+                  <button type="button" onclick="execRichCmd('bold')" title="In đậm" class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-neutral-700 text-[11px] font-bold"><i class="fa-solid fa-bold"></i></button>
+                  <button type="button" onclick="execRichCmd('italic')" title="Chữ nghiêng" class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-neutral-700 text-[11px]"><i class="fa-solid fa-italic"></i></button>
+                  <button type="button" onclick="execRichCmd('justifyLeft')" title="Căn trái" class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-neutral-700 text-[11px]"><i class="fa-solid fa-align-left"></i></button>
+                  <button type="button" onclick="execRichCmd('justifyCenter')" title="Căn giữa" class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-neutral-700 text-[11px]"><i class="fa-solid fa-align-center"></i></button>
+                  <button type="button" onclick="execRichCmd('justifyRight')" title="Căn phải" class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-neutral-700 text-[11px]"><i class="fa-solid fa-align-right"></i></button>
+                  <button type="button" onclick="execRichCmd('justifyFull')" title="Căn đều đoạn" class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-neutral-700 text-[11px]"><i class="fa-solid fa-align-justify"></i></button>
+                  <label title="Đính kèm ảnh / video" class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-neutral-700 text-[11px] flex items-center justify-center cursor-pointer text-rose-500">
+                    <i class="fa-solid fa-paperclip"></i>
+                    <input type="file" accept="image/*,video/*" multiple class="hidden" onchange="handleCommentMediaUpload(event, '${post.id}')">
+                  </label>
+                </div>
+                ${pendingFiles.length ? `<div class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 px-1">Đã đính kèm ${pendingFiles.length} tệp ảnh/video</div>` : ''}
+                <div class="flex gap-2 items-end">
+                  <div id="comment-editor-${post.id}" contenteditable="true" data-placeholder="${currentUser ? 'Viết bình luận...' : 'Đăng nhập để bình luận...'}" class="news-rich-body flex-1 min-h-[38px] max-h-32 overflow-y-auto px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500/40"></div>
+                  <button onclick="submitNewsComment('${post.id}')" class="px-4 h-9 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 shrink-0">Gửi</button>
+                </div>
               </div>
             </div>
           </article>`;
@@ -2159,19 +2265,60 @@
     }
 
     /* ==================== AUTH PORTAL & OTP REDIRECT ==================== */
-    function showFullscreenSyncOverlay(title, subtext, badgeText = 'ĐANG ĐỒNG BỘ') {
+    let syncOverlayAnimId = null;
+    function getAdaptiveSyncDurationMs() {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (!conn) return { durationMs: 1450, label: 'Đang đồng bộ theo tốc độ mạng...' };
+      const type = conn.effectiveType || '4g';
+      const rtt = Number(conn.rtt) || 0;
+      if (type === 'slow-2g' || type === '2g' || rtt > 350) return { durationMs: 2600, label: `Mạng chậm (${type.toUpperCase()}) • Đang đồng bộ...` };
+      if (type === '3g' || rtt > 150) return { durationMs: 1900, label: `Mạng trung bình (${type.toUpperCase()}) • Đang đồng bộ...` };
+      return { durationMs: 1250, label: `Mạng ổn định (${type.toUpperCase()}) • Đang đồng bộ...` };
+    }
+
+    function showFullscreenSyncOverlay(title, subtext, badgeText = 'ĐANG ĐỒNG BỘ', onComplete = null) {
       const overlay = document.getElementById('fullscreen-sync-overlay');
-      if (!overlay) return;
+      if (!overlay) { onComplete?.(); return; }
       const badgeEl = document.getElementById('sync-overlay-badge');
       const titleEl = document.getElementById('sync-overlay-title');
       const subEl = document.getElementById('sync-overlay-subtext');
+      const netEl = document.getElementById('sync-overlay-net-label');
+      const pctEl = document.getElementById('sync-overlay-percent');
+      const barEl = document.getElementById('sync-overlay-bar');
+      const quoteEl = document.getElementById('sync-overlay-quote');
+
       if (badgeEl) badgeEl.textContent = badgeText;
       if (titleEl) titleEl.textContent = title;
       if (subEl) subEl.textContent = subtext;
+      if (quoteEl) quoteEl.textContent = LOADING_QUOTES[Math.floor(Math.random() * LOADING_QUOTES.length)];
+
+      const { durationMs, label } = getAdaptiveSyncDurationMs();
+      if (netEl) netEl.textContent = label;
+      if (pctEl) pctEl.textContent = '0%';
+      if (barEl) barEl.style.width = '0%';
       overlay.classList.remove('hidden');
+
+      if (syncOverlayAnimId) cancelAnimationFrame(syncOverlayAnimId);
+      const start = performance.now();
+      const step = (now) => {
+        const raw = Math.min(1, (now - start) / durationMs);
+        // Smooth ease with slight realistic pause around 70–85%
+        const eased = raw < 0.8 ? raw * 1.05 : 0.84 + ((raw - 0.8) / 0.2) * 0.16;
+        const pct = Math.min(100, Math.round(eased * 100));
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (barEl) barEl.style.width = `${pct}%`;
+        if (raw < 1) {
+          syncOverlayAnimId = requestAnimationFrame(step);
+        } else {
+          syncOverlayAnimId = null;
+          setTimeout(() => onComplete?.(), 260);
+        }
+      };
+      syncOverlayAnimId = requestAnimationFrame(step);
     }
 
     function hideFullscreenSyncOverlay() {
+      if (syncOverlayAnimId) { cancelAnimationFrame(syncOverlayAnimId); syncOverlayAnimId = null; }
       document.getElementById('fullscreen-sync-overlay')?.classList.add('hidden');
     }
 
@@ -2351,12 +2498,15 @@
     window.adminCreateNewsPost = async function() {
       const title = document.getElementById('news-new-title').value.trim();
       const tagsRaw = document.getElementById('news-new-tags').value.trim();
-      const content = document.getElementById('news-new-content').value.trim();
+      const editor = document.getElementById('news-new-content-editor');
+      const htmlContent = editor?.innerHTML?.trim() || '';
+      const content = editor?.textContent?.trim() || '';
       if (!title || !content) { showToast('Nhập tiêu đề và nội dung bài viết.', 'error'); return; }
       const post = {
         id: 'news_' + Date.now(),
         title,
         content,
+        htmlContent,
         tags: tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : ['Cập nhật'],
         mediaItems: [...pendingUploadMedia.news],
         createdAt: new Date().toISOString(),
@@ -2367,7 +2517,7 @@
       pendingUploadMedia.news = [];
       document.getElementById('news-new-title').value = '';
       document.getElementById('news-new-tags').value = '';
-      document.getElementById('news-new-content').value = '';
+      if (editor) editor.innerHTML = '';
       renderPendingMediaPreview('news');
       persistLocalState();
       await supabaseUpsertRecord('simbu_news', post.id, post);
