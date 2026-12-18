@@ -123,18 +123,18 @@
   </div>
 
   <!-- ==================== 2. FULLSCREEN SUPABASE SYNC OVERLAY ==================== -->
-  <div id="fullscreen-sync-overlay" class="fixed inset-0 z-[110] bg-stone-50/95 dark:bg-neutral-950/95 backdrop-blur-xl flex items-center justify-center p-5 hidden">
-    <div class="w-full max-w-md rounded-[2.25rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-7 sm:p-9 text-center shadow-2xl space-y-5">
+  <div id="fullscreen-sync-overlay" class="fixed inset-0 z-[121] bg-stone-50/95 dark:bg-neutral-950/95 backdrop-blur-xl flex items-center justify-center p-5 hidden">
+    <div class="w-full max-w-md rounded-[2.25rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-7 sm:p-9 text-center shadow-2xl space-y-5 fade-in-up">
       <div class="w-52 h-20 mx-auto rounded-2xl bg-stone-100 dark:bg-neutral-800/80 flex items-center justify-center px-4 py-2.5">
         <img src="./P with logo and text (Transparent).png" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" alt="Phelan Amity" class="max-h-full max-w-full object-contain">
-        <span class="hidden font-serif text-xl font-bold text-rose-600">Phelan Amity</span>
+        <span class="hidden font-serif text-2xl font-extrabold tracking-tight text-rose-600 dark:text-rose-500">Phelan Amity</span>
       </div>
       <div class="space-y-1.5">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
           <i class="fa-solid fa-rotate fa-spin"></i>
-          <span>ĐANG ĐỒNG BỘ</span>
+          <span id="sync-overlay-badge">ĐANG ĐỒNG BỘ</span>
         </div>
-        <h3 class="font-serif text-xl sm:text-2xl font-bold">Đang cập nhật dữ liệu mới...</h3>
+        <h3 id="sync-overlay-title" class="font-serif text-xl sm:text-2xl font-bold">Đang tạo không gian riêng...</h3>
         <p id="sync-overlay-subtext" class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">Chờ một chút để trang tải đầy đủ nội dung nhé.</p>
       </div>
     </div>
@@ -2159,6 +2159,22 @@
     }
 
     /* ==================== AUTH PORTAL & OTP REDIRECT ==================== */
+    function showFullscreenSyncOverlay(title, subtext, badgeText = 'ĐANG ĐỒNG BỘ') {
+      const overlay = document.getElementById('fullscreen-sync-overlay');
+      if (!overlay) return;
+      const badgeEl = document.getElementById('sync-overlay-badge');
+      const titleEl = document.getElementById('sync-overlay-title');
+      const subEl = document.getElementById('sync-overlay-subtext');
+      if (badgeEl) badgeEl.textContent = badgeText;
+      if (titleEl) titleEl.textContent = title;
+      if (subEl) subEl.textContent = subtext;
+      overlay.classList.remove('hidden');
+    }
+
+    function hideFullscreenSyncOverlay() {
+      document.getElementById('fullscreen-sync-overlay')?.classList.add('hidden');
+    }
+
     function buildSendOtpUrl(mode, extraParams = {}) {
       const returnUrl = isSafeForHistoryRouting() ? (window.location.pathname || './index.html') : './index.html';
       return `./send-otp.html?${new URLSearchParams({ mode, returnUrl, ...extraParams }).toString()}`;
@@ -2167,93 +2183,23 @@
       persistLocalState();
       persistSessionState();
       const targetUrl = buildSendOtpUrl(mode, extraParams);
+      const isRegister = mode === 'register';
       runMatrixBootSequence({
-        modeBadge: 'OTP RELAY // PREPARING',
-        title: 'Đang mở trang xác thực OTP...',
-        logs: ['> Đang chuẩn bị dữ liệu xác thực...', '> Chuyển hướng an toàn tới send-otp.html...'],
-        durationMs: 650,
-        onComplete: () => { window.location.href = targetUrl; }
-      });
-    };
-    window.handleHeaderAuthClick = function() {
-      if (currentUser) {
-        const prevLabel = currentUser.displayName || currentUser.username;
-        showCustomConfirm('Xác nhận đăng xuất', `Đăng xuất khỏi "${prevLabel}"?`, () => {
-          runMatrixBootSequence({
-            modeBadge: 'SESSION // SIGNING OUT',
-            title: 'Đang đăng xuất khỏi phiên...',
-            logs: [
-              `> Đang ngắt kết nối phiên của ${prevLabel}...`,
-              '> Đang dọn dẹp trạng thái tạm thời...',
-              '> Đã đăng xuất.'
-            ],
-            detectedText: `USER: ${prevLabel}`,
-            durationMs: 700,
-            onComplete: () => {
-              currentUser = null;
-              persistSessionState();
-              updateAuthHeaderUI();
-              switchView('view-home');
-              showToast('Đã đăng xuất.', 'info');
-            }
-          });
-        });
-      } else openAuthModal();
-    };
-    function updateAuthHeaderUI() {
-      const label = document.getElementById('header-auth-label');
-      const adminBtn = document.getElementById('header-admin-console-btn');
-      if (!currentUser) { label.textContent = 'Login'; adminBtn.classList.add('hidden'); adminBtn.classList.remove('flex'); }
-      else if (currentUser.role === 'admin') { label.textContent = `Admin (${currentUser.username})`; adminBtn.classList.remove('hidden'); adminBtn.classList.add('flex'); }
-      else if (currentUser.role === 'guest') { label.textContent = `@${currentUser.username}`; adminBtn.classList.add('hidden'); }
-      else { label.textContent = `${currentUser.nickname} (Tự do)`; adminBtn.classList.add('hidden'); }
-    }
-    window.openAuthModal = function() { backToRoleChooser(); document.getElementById('auth-modal').classList.remove('hidden'); };
-    window.closeAuthModal = function() { document.getElementById('auth-modal').classList.add('hidden'); };
-    window.backToRoleChooser = function() {
-      ['auth-guest-panel','auth-freeguest-panel','auth-admin-panel'].forEach(id => document.getElementById(id).classList.add('hidden'));
-      document.getElementById('auth-role-chooser').classList.remove('hidden');
-    };
-    window.selectAuthRole = function(role) {
-      document.getElementById('auth-role-chooser').classList.add('hidden');
-      document.getElementById('auth-guest-panel').classList.toggle('hidden', role !== 'guest');
-      document.getElementById('auth-freeguest-panel').classList.toggle('hidden', role !== 'free-guest');
-      document.getElementById('auth-admin-panel').classList.toggle('hidden', role !== 'admin');
-    };
-    window.switchGuestSubTab = function(tab) {
-      const isLogin = tab === 'login';
-      document.getElementById('guest-login-box').classList.toggle('hidden', !isLogin);
-      document.getElementById('guest-register-box').classList.toggle('hidden', isLogin);
-      document.getElementById('guest-subtab-login').className = isLogin ? 'py-2 rounded-xl bg-white dark:bg-neutral-900 text-xs font-bold shadow-sm' : 'py-2 rounded-xl text-xs font-bold text-stone-500';
-      document.getElementById('guest-subtab-register').className = !isLogin ? 'py-2 rounded-xl bg-white dark:bg-neutral-900 text-xs font-bold shadow-sm' : 'py-2 rounded-xl text-xs font-bold text-stone-500';
-    };
-    window.submitGuestLogin = function() {
-      const username = document.getElementById('guest-login-user').value.trim().toLowerCase();
-      const password = document.getElementById('guest-login-pass').value;
-      const errEl = document.getElementById('guest-auth-error');
-      const found = guestAccounts.find(g => g.username.toLowerCase() === username && g.password === password);
-      if (!found) { errEl.textContent = 'Tên đăng nhập hoặc mật khẩu chưa đúng!'; errEl.classList.remove('hidden'); return; }
-      const pun = getActivePunishment('guest:' + found.username);
-      if (pun && pun.level !== 'mute') { errEl.textContent = 'Tài khoản này đang bị khoá!'; errEl.classList.remove('hidden'); return; }
-      errEl.classList.add('hidden');
-      currentUser = { role: 'guest', username: found.username, displayName: found.displayName || found.username, avatarUrl: found.avatarUrl || '', loggedInAt: Date.now() };
-      persistSessionState();
-      closeAuthModal();
-      updateAuthHeaderUI();
-      renderNews();
-      addActivityLog(`Guest @${found.username} đăng nhập`);
-      runMatrixBootSequence({
-        modeBadge: 'AUTH // GUEST VERIFIED',
-        title: 'Đang mở không gian Guest...',
-        logs: [
-          `> Đang xác thực tài khoản @${found.username}...`,
-          '> Đang đồng bộ bình luận và cảm xúc...',
-          '> Truy cập thành công.'
-        ],
-        detectedText: `GUEST: @${found.username}`,
-        durationMs: 750,
+        modeBadge: isRegister ? 'SPACE SETUP // PREPARING' : 'OTP RELAY // PREPARING',
+        title: isRegister ? 'Đang tạo không gian riêng...' : 'Đang mở trang xác thực OTP...',
+        logs: isRegister
+          ? ['> Đang khởi tạo hồ sơ Guest mới...', '> Đang kết nối cổng xác thực Email OTP...', '> Chuyển sang bước xác nhận...']
+          : ['> Đang chuẩn bị dữ liệu xác thực...', '> Chuyển hướng an toàn tới send-otp.html...'],
+        durationMs: 900,
         onComplete: () => {
-          showToast(`Chào mừng "${currentUser.displayName}"!`, 'success');
+          showFullscreenSyncOverlay(
+            isRegister ? 'Đang tạo không gian riêng...' : 'Đang mở cổng xác thực OTP...',
+            isRegister
+              ? 'Vui lòng chờ một chút, hệ thống đang chuyển bạn sang bước xác thực Email.'
+              : 'Chờ một chút để trang send-otp.html tải đầy đủ dữ liệu nhé.',
+            isRegister ? 'KHỞI TẠO KHÔNG GIAN' : 'ĐANG CHUYỂN HƯỚNG'
+          );
+          setTimeout(() => { window.location.href = targetUrl; }, 1350);
         }
       });
     };
@@ -2349,9 +2295,17 @@
           '> Sẵn sàng.'
         ],
         detectedText: `NICKNAME: ${currentUser.nickname}`,
-        durationMs: 650,
+        durationMs: 750,
         onComplete: () => {
-          showToast(`Chào ${currentUser.nickname}!`, 'success');
+          showFullscreenSyncOverlay(
+            'Đang tạo không gian riêng...',
+            `Chào ${currentUser.nickname}, đang chuẩn bị giao diện cho bạn nhé.`,
+            'CHÀO MỪNG BẠN'
+          );
+          setTimeout(() => {
+            hideFullscreenSyncOverlay();
+            showToast(`Chào ${currentUser.nickname}!`, 'success');
+          }, 950);
         }
       });
     };
@@ -2377,8 +2331,16 @@
           detectedText: `ADMIN: ${adminCredentials.username}`,
           durationMs: 850,
           onComplete: () => {
-            openAdminConsole();
-            showToast('Chào mừng Admin quay trở lại!', 'success');
+            showFullscreenSyncOverlay(
+              'Đang tạo không gian riêng...',
+              'Đang đồng bộ Admin Console của Phelan Amity.',
+              'QUYỀN QUẢN TRỊ'
+            );
+            setTimeout(() => {
+              hideFullscreenSyncOverlay();
+              openAdminConsole();
+              showToast('Chào mừng Admin quay trở lại!', 'success');
+            }, 950);
           }
         });
       } else {
@@ -2571,6 +2533,19 @@
     window.copyRecoveryKeyFromConsole = function() {
       copyTextToClipboard(adminCredentials.recoveryKey);
       showToast('Đã sao chép Recovery Key!', 'success');
+    };
+    window.saveEmailJsSettings = async function() {
+      siteSettings.emailjs = {
+        publicKey: document.getElementById('admin-emailjs-public-key').value.trim(),
+        serviceId: document.getElementById('admin-emailjs-service-id').value.trim(),
+        templateId: document.getElementById('admin-emailjs-template-id').value.trim(),
+        registerOtpMinutes: Math.max(1, Math.min(1440, Number(document.getElementById('admin-otp-register-ttl').value) || 60)),
+        resetOtpMinutes: Math.max(1, Math.min(1440, Number(document.getElementById('admin-otp-reset-ttl').value) || 30))
+      };
+      persistLocalState();
+      await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
+      addActivityLog('Cập nhật cấu hình EmailJS & thời hạn OTP');
+      showToast('Đã lưu cấu hình EmailJS & OTP!', 'success');
     };
     window.adminUpdateCredentials = async function() {
       const u = document.getElementById('admin-sec-username').value.trim();
@@ -2822,6 +2797,103 @@
       }).join('') || `<div class="text-xs text-stone-400 text-center py-4">${adminLogsFilterMode === 'unread' ? 'Không còn log chưa đọc.' : 'Chưa có log nào.'}</div>`;
     }
 
+    /* ==================== AUTH HEADER & MODAL HELPERS ==================== */
+    function updateAuthHeaderUI() {
+      const labelEl = document.getElementById('header-auth-label');
+      const adminBtn = document.getElementById('header-admin-console-btn');
+      if (labelEl) {
+        if (currentUser) {
+          labelEl.textContent = currentUser.displayName || currentUser.nickname || currentUser.username || 'Account';
+        } else {
+          labelEl.textContent = 'Login';
+        }
+      }
+      if (adminBtn) {
+        const isAdmin = currentUser?.role === 'admin';
+        adminBtn.classList.toggle('hidden', !isAdmin);
+        adminBtn.classList.toggle('inline-flex', isAdmin);
+      }
+    }
+
+    window.handleHeaderAuthClick = function() {
+      if (!currentUser) {
+        openAuthModal();
+        return;
+      }
+      showCustomConfirm(
+        'Đăng xuất tài khoản',
+        `Bạn muốn đăng xuất khỏi "${currentUser.displayName || currentUser.nickname || currentUser.username}"?`,
+        () => {
+          const prevName = currentUser.displayName || currentUser.nickname || currentUser.username;
+          const wasAdmin = currentUser.role === 'admin';
+          addActivityLog(`${prevName} đã đăng xuất`);
+          currentUser = null;
+          persistSessionState();
+          updateAuthHeaderUI();
+          updateNotifBadge();
+          runMatrixBootSequence({
+            modeBadge: 'AUTH // LOGOUT',
+            title: 'Đang đăng xuất tài khoản...',
+            logs: [
+              '> Đang đóng phiên làm việc hiện tại...',
+              '> Đang làm mới trạng thái giao diện...',
+              '> Đã đăng xuất an toàn.'
+            ],
+            durationMs: 700,
+            onComplete: () => {
+              if (wasAdmin && currentViewId === 'view-admin-console') {
+                switchView('view-home');
+              } else {
+                renderNews();
+              }
+              showToast('Đã đăng xuất thành công.', 'info');
+            }
+          });
+        }
+      );
+    };
+
+    window.openAuthModal = function() {
+      document.getElementById('auth-modal')?.classList.remove('hidden');
+      backToRoleChooser();
+    };
+    window.closeAuthModal = function() {
+      document.getElementById('auth-modal')?.classList.add('hidden');
+    };
+    window.backToRoleChooser = function() {
+      document.getElementById('auth-role-chooser')?.classList.remove('hidden');
+      document.getElementById('auth-guest-panel')?.classList.add('hidden');
+      document.getElementById('auth-freeguest-panel')?.classList.add('hidden');
+      document.getElementById('auth-admin-panel')?.classList.add('hidden');
+    };
+    window.selectAuthRole = function(role) {
+      document.getElementById('auth-role-chooser')?.classList.add('hidden');
+      document.getElementById('auth-guest-panel')?.classList.toggle('hidden', role !== 'guest');
+      document.getElementById('auth-freeguest-panel')?.classList.toggle('hidden', role !== 'free-guest');
+      document.getElementById('auth-admin-panel')?.classList.toggle('hidden', role !== 'admin');
+    };
+    window.switchGuestSubTab = function(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('guest-login-box')?.classList.toggle('hidden', !isLogin);
+      document.getElementById('guest-register-box')?.classList.toggle('hidden', isLogin);
+      const loginBtn = document.getElementById('guest-subtab-login');
+      const regBtn = document.getElementById('guest-subtab-register');
+      if (loginBtn) {
+        loginBtn.className = isLogin
+          ? 'py-2 rounded-xl bg-white dark:bg-neutral-900 text-xs font-bold shadow-sm transition-all'
+          : 'py-2 rounded-xl text-xs font-bold text-stone-500 transition-all';
+      }
+      if (regBtn) {
+        regBtn.className = !isLogin
+          ? 'py-2 rounded-xl bg-white dark:bg-neutral-900 text-xs font-bold shadow-sm transition-all'
+          : 'py-2 rounded-xl text-xs font-bold text-stone-500 transition-all';
+      }
+    };
+    window.toggleAdminRecoveryForm = function(show) {
+      document.getElementById('admin-login-subform')?.classList.toggle('hidden', !!show);
+      document.getElementById('admin-recovery-subform')?.classList.toggle('hidden', !show);
+    };
+
     function renderAllViews() {
       applySiteSettingsToDOM();
       updateAuthHeaderUI();
@@ -2871,10 +2943,18 @@
         runMatrixBootSequence({
           modeBadge: isReload ? 'SYSTEM RELOAD // F5' : 'SYSTEM BOOT // INITIALIZING',
           title: isReload ? 'ĐANG TẢI LẠI KHÔNG GIAN...' : 'SYSTEM IS INITIALIZING...',
-          durationMs: isReload ? 800 : 1150,
+          durationMs: isReload ? 850 : 1150,
           onComplete: () => {
-            handleOtpReturnQuery();
-            openAnnouncementModal(false);
+            showFullscreenSyncOverlay(
+              'Đang tạo không gian riêng...',
+              'Chờ một chút để trang tải đầy đủ nội dung nhé.',
+              'PHELAN AMITY'
+            );
+            setTimeout(() => {
+              hideFullscreenSyncOverlay();
+              handleOtpReturnQuery();
+              openAnnouncementModal(false);
+            }, 950);
           }
         });
       }
