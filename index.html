@@ -2512,6 +2512,190 @@
         email
       });
     };
+    window.submitGuestLogin = function() {
+      const username = (document.getElementById('guest-login-user')?.value || '').trim().toLowerCase();
+      const password = document.getElementById('guest-login-pass')?.value || '';
+      const errEl = document.getElementById('guest-auth-error');
+      errEl?.classList.add('hidden');
+
+      if (!username || !password) {
+        if (errEl) {
+          errEl.textContent = 'Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const found = guestAccounts.find(g => (g.username || '').toLowerCase() === username || (g.email || '').toLowerCase() === username);
+      if (!found || found.password !== password) {
+        if (errEl) {
+          errEl.textContent = 'Tên đăng nhập hoặc mật khẩu không chính xác.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const actorKey = 'guest:' + found.username;
+      const pun = getActivePunishment(actorKey);
+      if (pun && (pun.level === 'temp_ban' || pun.level === 'perm_ban')) {
+        if (errEl) {
+          errEl.textContent = pun.level === 'perm_ban'
+            ? 'Tài khoản này đã bị khoá vĩnh viễn.'
+            : `Tài khoản đang bị tạm khoá đến ${formatExactDateTime(new Date(pun.expiresAt).toISOString())}.`;
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      currentUser = {
+        role: 'guest',
+        username: found.username,
+        displayName: found.displayName || found.username,
+        email: found.email || '',
+        avatarUrl: found.avatarUrl || '',
+        loggedInAt: Date.now()
+      };
+      lastActivityTimestamp = Date.now();
+      persistSessionState();
+      closeAuthModal();
+      updateAuthHeaderUI();
+      updateNotifBadge();
+      addActivityLog(`Guest "${currentUser.displayName}" đã đăng nhập`);
+
+      runMatrixBootSequence({
+        modeBadge: 'AUTH // GUEST LOGIN',
+        title: `Chào mừng ${currentUser.displayName}!`,
+        logs: [
+          '> Đang xác thực thông tin Guest...',
+          '> Đang đồng bộ không gian cá nhân...',
+          '> Đăng nhập thành công.'
+        ],
+        durationMs: 750,
+        onComplete: () => {
+          renderNews();
+          showToast(`Đăng nhập thành công! Chào mừng ${currentUser.displayName}.`, 'success');
+        }
+      });
+    };
+
+    window.submitAdminLogin = function() {
+      const username = (document.getElementById('admin-login-user')?.value || '').trim();
+      const password = document.getElementById('admin-login-pass')?.value || '';
+      const errEl = document.getElementById('admin-login-error');
+      errEl?.classList.add('hidden');
+
+      if (!username || !password) {
+        if (errEl) {
+          errEl.textContent = 'Vui lòng nhập tên đăng nhập và mật khẩu Admin.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (username !== adminCredentials.username || password !== adminCredentials.password) {
+        if (errEl) {
+          errEl.textContent = 'Sai tên đăng nhập hoặc mật khẩu Admin.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      currentUser = {
+        role: 'admin',
+        username: adminCredentials.username,
+        displayName: 'Phelan Amity',
+        loggedInAt: Date.now()
+      };
+      lastActivityTimestamp = Date.now();
+      persistSessionState();
+      closeAuthModal();
+      updateAuthHeaderUI();
+      updateNotifBadge();
+      addActivityLog('Admin đã đăng nhập vào hệ thống');
+
+      runMatrixBootSequence({
+        modeBadge: 'AUTH // ADMIN LOGIN',
+        title: 'Đang mở Admin Console...',
+        logs: [
+          '> Xác thực quyền quản trị thành công...',
+          '> Đang tải 9 bảng điều khiển Admin...',
+          '> Sẵn sàng.'
+        ],
+        durationMs: 800,
+        onComplete: () => {
+          switchView('view-admin-console');
+          showToast('Đăng nhập Admin thành công!', 'success');
+        }
+      });
+    };
+
+    window.submitAdminRecoveryReset = async function() {
+      const rcvKey = (document.getElementById('admin-rcv-key-input')?.value || '').trim();
+      const newPass = document.getElementById('admin-rcv-newpass')?.value || '';
+      const confirmPass = document.getElementById('admin-rcv-confirmpass')?.value || '';
+      const errEl = document.getElementById('admin-rcv-error');
+      errEl?.classList.add('hidden');
+
+      if (!rcvKey || rcvKey !== adminCredentials.recoveryKey) {
+        if (errEl) {
+          errEl.textContent = 'Mã Recovery Key không chính xác.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+      if (!newPass || newPass.length < 4 || newPass !== confirmPass) {
+        if (errEl) {
+          errEl.textContent = 'Mật khẩu mới tối thiểu 4 ký tự và phải trùng khớp.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      adminCredentials.password = newPass;
+      persistLocalState();
+      await supabaseUpsertRecord('simbu_meta', 'admin_credentials', adminCredentials);
+      document.getElementById('admin-rcv-key-input').value = '';
+      document.getElementById('admin-rcv-newpass').value = '';
+      document.getElementById('admin-rcv-confirmpass').value = '';
+      toggleAdminRecoveryForm(false);
+      showToast('Đã đặt lại mật khẩu Admin mới! Bạn có thể đăng nhập ngay.', 'success');
+    };
+
+    window.submitFreeGuestDeclaration = function() {
+      const fullName = (document.getElementById('fg-fullname')?.value || '').trim();
+      const nickname = (document.getElementById('fg-nickname')?.value || '').trim();
+      const email = (document.getElementById('fg-email')?.value || '').trim();
+      const phone = (document.getElementById('fg-phone')?.value || '').trim();
+      const citizenId = (document.getElementById('fg-citizen-id')?.value || '').trim();
+      const errEl = document.getElementById('fg-error');
+      errEl?.classList.add('hidden');
+
+      if (!fullName || !nickname || !email || !phone || !citizenId) {
+        if (errEl) {
+          errEl.textContent = 'Vui lòng điền đầy đủ tất cả các thông tin bắt buộc (*).';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (errEl) {
+          errEl.textContent = 'Địa chỉ email chưa hợp lệ.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      pendingFreeGuestData = { fullName, nickname, email, phone, citizenId };
+      const checkbox = document.getElementById('fg-compliance-checkbox');
+      if (checkbox) checkbox.checked = false;
+      document.getElementById('freeguest-compliance-modal')?.classList.remove('hidden');
+    };
+
+    window.cancelFreeGuestCompliance = function() {
+      pendingFreeGuestData = null;
+      document.getElementById('freeguest-compliance-modal')?.classList.add('hidden');
+    };
+
     window.confirmFreeGuestCompliance = function() {
       if (!document.getElementById('fg-compliance-checkbox').checked) {
         showToast('Vui lòng đồng ý cam kết quy định trước khi tiếp tục.', 'error');
