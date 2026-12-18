@@ -1083,6 +1083,20 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
                         <input id="admin-emailjs-template-id" type="text" placeholder="Ví dụ: template_otp99" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-xs">
                       </div>
                     </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      <div class="space-y-1">
+                        <label class="text-xs font-bold">OTP đăng ký (phút)</label>
+                        <input id="admin-emailjs-reg-expiry" type="number" min="1" value="60" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-xs">
+                      </div>
+                      <div class="space-y-1">
+                        <label class="text-xs font-bold">OTP reset MK (phút)</label>
+                        <input id="admin-emailjs-reset-expiry" type="number" min="1" value="30" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-xs">
+                      </div>
+                      <div class="space-y-1">
+                        <label class="text-xs font-bold">Gửi lại tối đa (lần)</label>
+                        <input id="admin-emailjs-max-resend" type="number" min="1" value="3" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 font-mono text-xs">
+                      </div>
+                    </div>
                     <button type="button" onclick="saveEmailJsSettings()" class="w-full py-3 rounded-2xl bg-sky-600 text-white text-xs font-extrabold hover:bg-sky-700">
                       Lưu cấu hình EmailJS
                     </button>
@@ -1847,9 +1861,12 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       cloudName: SUPABASE_DEFAULT_CONFIG.cloudName,
       uploadPreset: SUPABASE_DEFAULT_CONFIG.uploadPreset,
       emailjs: {
-        publicKey: '',
-        serviceId: '',
-        templateId: ''
+        publicKey: 'HMuL3aPjXWcMyQKv5',
+        serviceId: 'service_hzlson7',
+        templateId: 'template_je4dm7f',
+        registerExpiryMinutes: 60,
+        resetExpiryMinutes: 30,
+        maxResendBeforeFallback: 3
       },
       announcement: {
         enabled: true,
@@ -2458,7 +2475,15 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
               ...siteSettings,
               ...row.data,
               cloudName: row.data.cloudName || SUPABASE_DEFAULT_CONFIG.cloudName,
-              uploadPreset: row.data.uploadPreset || SUPABASE_DEFAULT_CONFIG.uploadPreset
+              uploadPreset: row.data.uploadPreset || SUPABASE_DEFAULT_CONFIG.uploadPreset,
+              emailjs: {
+                publicKey: row.data.emailjs?.publicKey || 'HMuL3aPjXWcMyQKv5',
+                serviceId: row.data.emailjs?.serviceId || 'service_hzlson7',
+                templateId: row.data.emailjs?.templateId || 'template_je4dm7f',
+                registerExpiryMinutes: Number(row.data.emailjs?.registerExpiryMinutes) || 60,
+                resetExpiryMinutes: Number(row.data.emailjs?.resetExpiryMinutes) || 30,
+                maxResendBeforeFallback: Number(row.data.emailjs?.maxResendBeforeFallback) || 3
+              }
             };
           } else if (row.item_id === 'admin_credentials') {
             adminCredentials = { ...adminCredentials, ...row.data };
@@ -3442,14 +3467,19 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
         return;
       }
 
+      const ejs = siteSettings.emailjs || {};
+      const resetMinutes = Number(ejs.resetExpiryMinutes) || 30;
+      const maxResend = Number(ejs.maxResendBeforeFallback) || 3;
+      const resendCount = (isResend && guestOtpResetSession ? (guestOtpResetSession.resendCount || 0) : 0) + 1;
       const otpCode = String(Math.floor(100000 + Math.random() * 900000));
-      const expiresAt = Date.now() + 5 * 60 * 1000;
+      const expiresAt = Date.now() + resetMinutes * 60 * 1000;
       guestOtpResetSession = {
         username: targetGuest.username,
         displayName: targetGuest.displayName || targetGuest.username,
         email: targetGuest.email,
         otpCode,
         expiresAt,
+        resendCount,
         verified: false
       };
 
@@ -3459,7 +3489,6 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
         sendBtn.textContent = 'Đang gửi mã OTP...';
       }
 
-      const ejs = siteSettings.emailjs || {};
       const fallbackNote = document.getElementById('guest-otp-fallback-note');
       fallbackNote.classList.add('hidden');
 
@@ -3507,8 +3536,9 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
         setGuestOtpStepUI(1);
         return;
       }
+      const resetMinutes = Number(siteSettings.emailjs?.resetExpiryMinutes) || 30;
       if (Date.now() > guestOtpResetSession.expiresAt) {
-        err2.textContent = 'Mã OTP đã hết hạn (5 phút). Bạn bấm "Gửi lại mã OTP" nhé!';
+        err2.textContent = `Mã OTP đã hết hạn (${resetMinutes} phút). Bạn bấm "Gửi lại mã OTP" nhé!`;
         err2.classList.remove('hidden');
         return;
       }
@@ -5022,9 +5052,15 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
       const ejs = siteSettings.emailjs || {};
       const ejsPub = document.getElementById('admin-emailjs-public-key');
       if (ejsPub) {
-        ejsPub.value = ejs.publicKey || '';
-        document.getElementById('admin-emailjs-service-id').value = ejs.serviceId || '';
-        document.getElementById('admin-emailjs-template-id').value = ejs.templateId || '';
+        ejsPub.value = ejs.publicKey || 'HMuL3aPjXWcMyQKv5';
+        document.getElementById('admin-emailjs-service-id').value = ejs.serviceId || 'service_hzlson7';
+        document.getElementById('admin-emailjs-template-id').value = ejs.templateId || 'template_je4dm7f';
+        const regExpEl = document.getElementById('admin-emailjs-reg-expiry');
+        const resetExpEl = document.getElementById('admin-emailjs-reset-expiry');
+        const maxResendEl = document.getElementById('admin-emailjs-max-resend');
+        if (regExpEl) regExpEl.value = ejs.registerExpiryMinutes || 60;
+        if (resetExpEl) resetExpEl.value = ejs.resetExpiryMinutes || 30;
+        if (maxResendEl) maxResendEl.value = ejs.maxResendBeforeFallback || 3;
       }
 
       const logsEl = document.getElementById('console-activity-logs-list');
@@ -5373,14 +5409,29 @@ Trang web này là không gian cá nhân để mình ghi lại hành trình trư
     };
 
     window.saveEmailJsSettings = async function() {
+      const publicKey = document.getElementById('admin-emailjs-public-key').value.trim();
+      const serviceId = document.getElementById('admin-emailjs-service-id').value.trim();
+      const templateId = document.getElementById('admin-emailjs-template-id').value.trim();
+      const registerExpiryMinutes = Math.max(1, Number(document.getElementById('admin-emailjs-reg-expiry')?.value) || 60);
+      const resetExpiryMinutes = Math.max(1, Number(document.getElementById('admin-emailjs-reset-expiry')?.value) || 30);
+      const maxResendBeforeFallback = Math.max(1, Number(document.getElementById('admin-emailjs-max-resend')?.value) || 3);
+
       siteSettings.emailjs = {
-        publicKey: document.getElementById('admin-emailjs-public-key').value.trim(),
-        serviceId: document.getElementById('admin-emailjs-service-id').value.trim(),
-        templateId: document.getElementById('admin-emailjs-template-id').value.trim()
+        publicKey: publicKey || 'HMuL3aPjXWcMyQKv5',
+        serviceId: serviceId || 'service_hzlson7',
+        templateId: templateId || 'template_je4dm7f',
+        registerExpiryMinutes,
+        resetExpiryMinutes,
+        maxResendBeforeFallback
       };
+
+      try {
+        localStorage.setItem('phelan_emailjs_config', JSON.stringify(siteSettings.emailjs));
+      } catch {}
+
       persistLocalState();
       await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
-      showToast('Đã lưu cấu hình EmailJS gửi OTP quên mật khẩu Guest!', 'success');
+      showToast('Đã lưu cấu hình EmailJS & thời hạn OTP (đồng bộ cả trang send-otp)!', 'success');
     };
 
     window.adminUpdateCredentials = async function() {
