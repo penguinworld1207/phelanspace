@@ -907,9 +907,9 @@
         </div>
 
         <div id="guest-login-box" class="space-y-3">
-          <input id="guest-login-user" type="text" autocomplete="username" onkeyup="if(event.key==='Enter') document.getElementById('guest-login-pass').focus()" placeholder="Tên đăng nhập (username)..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
+          <input id="guest-login-user" type="text" autocomplete="off" data-login-autocomplete="username" onkeyup="if(event.key==='Enter') document.getElementById('guest-login-pass').focus()" placeholder="Tên đăng nhập (username)..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
           <div class="relative">
-            <input id="guest-login-pass" type="password" autocomplete="current-password" onkeyup="handlePasswordKeyEvents(event, 'guest-login-caps', submitGuestLogin)" placeholder="Mật khẩu..." class="w-full pl-4 pr-11 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
+            <input id="guest-login-pass" type="text" autocomplete="off" data-login-type="password" data-login-autocomplete="current-password" onkeyup="handlePasswordKeyEvents(event, 'guest-login-caps', submitGuestLogin)" placeholder="Mật khẩu..." class="w-full pl-4 pr-11 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
             <button type="button" onclick="toggleSecretFieldVisibility('guest-login-pass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 p-1"><i class="fa-regular fa-eye text-sm"></i></button>
           </div>
           <p id="guest-login-caps" class="hidden text-[11px] font-bold text-amber-600 dark:text-amber-400"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Đang bật phím Caps Lock</p>
@@ -937,11 +937,11 @@
           <input id="guest-reg-user" type="text" placeholder="Tên đăng nhập (username, viết liền không dấu) *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
           <input id="guest-reg-email" type="email" placeholder="Email *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
           <div class="relative">
-            <input id="guest-reg-pass" type="password" onkeyup="handlePasswordKeyEvents(event, 'guest-reg-caps')" placeholder="Mật khẩu *" class="w-full pl-4 pr-11 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+            <input id="guest-reg-pass" type="text" autocomplete="off" data-login-type="password" data-login-autocomplete="new-password" onkeyup="handlePasswordKeyEvents(event, 'guest-reg-caps')" placeholder="Mật khẩu *" class="w-full pl-4 pr-11 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
             <button type="button" onclick="toggleSecretFieldVisibility('guest-reg-pass', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 p-1"><i class="fa-regular fa-eye text-sm"></i></button>
           </div>
           <div class="relative">
-            <input id="guest-reg-confirm-pass" type="password" onkeyup="handlePasswordKeyEvents(event, 'guest-reg-caps', submitGuestRegister)" placeholder="Xác nhận mật khẩu *" class="w-full pl-4 pr-11 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+            <input id="guest-reg-confirm-pass" type="text" autocomplete="off" data-login-type="password" data-login-autocomplete="new-password" onkeyup="handlePasswordKeyEvents(event, 'guest-reg-caps', submitGuestRegister)" placeholder="Xác nhận mật khẩu *" class="w-full pl-4 pr-11 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
             <button type="button" onclick="toggleSecretFieldVisibility('guest-reg-confirm-pass', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 p-1"><i class="fa-regular fa-eye text-sm"></i></button>
           </div>
           <p id="guest-reg-caps" class="hidden text-[11px] font-bold text-amber-600 dark:text-amber-400"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Đang bật phím Caps Lock</p>
@@ -972,9 +972,9 @@
           <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Quản trị viên</span>
         </div>
         <div id="admin-login-subform" class="space-y-3">
-          <input id="admin-login-user" type="text" autocomplete="username" onkeyup="if(event.key==='Enter') document.getElementById('admin-login-pass').focus()" placeholder="Tên đăng nhập Admin..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+          <input id="admin-login-user" type="text" autocomplete="off" data-login-autocomplete="username" onkeyup="if(event.key==='Enter') document.getElementById('admin-login-pass').focus()" placeholder="Tên đăng nhập Admin..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
           <div class="relative">
-            <input id="admin-login-pass" type="password" autocomplete="current-password" onkeyup="handlePasswordKeyEvents(event, 'admin-login-caps', submitAdminLogin)" placeholder="Mật khẩu Admin..." class="w-full pl-4 pr-11 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+            <input id="admin-login-pass" type="text" autocomplete="off" data-login-type="password" data-login-autocomplete="current-password" onkeyup="handlePasswordKeyEvents(event, 'admin-login-caps', submitAdminLogin)" placeholder="Mật khẩu Admin..." class="w-full pl-4 pr-11 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
             <button type="button" onclick="toggleSecretFieldVisibility('admin-login-pass', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 p-1"><i class="fa-regular fa-eye text-sm"></i></button>
           </div>
           <p id="admin-login-caps" class="hidden text-[11px] font-bold text-amber-600 dark:text-amber-400"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Đang bật phím Caps Lock</p>
@@ -3304,8 +3304,29 @@
     };
 
     window.openAuthModal = function() {
-      document.getElementById('auth-modal')?.classList.remove('hidden');
+      const modal = document.getElementById('auth-modal');
+      if (!modal) return;
+      // Chỉ bật type="password" và autocomplete khi người dùng thực sự mở cổng Login
+      modal.querySelectorAll('[data-login-type="password"]').forEach(el => {
+        el.type = 'password';
+      });
+      modal.querySelectorAll('[data-login-autocomplete]').forEach(el => {
+        el.setAttribute('autocomplete', el.getAttribute('data-login-autocomplete'));
+      });
+      modal.classList.remove('hidden');
       backToRoleChooser();
+    };
+    window.closeAuthModal = function() {
+      const modal = document.getElementById('auth-modal');
+      if (!modal) return;
+      // Tắt type="password" và autocomplete khi đóng cổng Login để trình duyệt không popup hỏi lưu mật khẩu
+      modal.querySelectorAll('[data-login-type="password"]').forEach(el => {
+        el.type = 'text';
+      });
+      modal.querySelectorAll('[data-login-autocomplete]').forEach(el => {
+        el.setAttribute('autocomplete', 'off');
+      });
+      modal.classList.add('hidden');
     };
     window.closeAuthModal = function() {
       document.getElementById('auth-modal')?.classList.add('hidden');
