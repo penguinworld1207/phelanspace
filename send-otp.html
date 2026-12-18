@@ -107,7 +107,7 @@
           <div id="masked-email-display" class="font-mono text-sm font-extrabold text-sky-600 dark:text-sky-400"></div>
           <div class="flex items-center justify-between pt-1 text-[11px] text-stone-500">
             <span>Hiệu lực: <strong id="otp-countdown-timer" class="font-mono text-rose-600">60:00</strong></span>
-            <button type="button" onclick="handleSendOtpClick(true)" class="font-bold text-rose-600 dark:text-rose-400 hover:underline">Gửi lại mã OTP</button>
+            <button id="resend-otp-btn" type="button" onclick="handleSendOtpClick(true)" class="font-bold text-rose-600 dark:text-rose-400 hover:underline disabled:opacity-50 disabled:cursor-not-allowed">Gửi lại mã OTP</button>
           </div>
         </div>
         <div id="otp-fallback-box" class="hidden p-3 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-[11px] text-amber-700 dark:text-amber-300 leading-relaxed"></div>
@@ -176,6 +176,9 @@
     let supabaseClient = null, isSupabaseReady = false;
     let appState = { siteSettings: { emailjs: { ...EMAILJS_DEFAULT_CONFIG } }, guestAccounts: [] };
     let pendingRegData = null, otpSession = null, countdownTimer = null;
+    let otpFailCount = 0;
+    let otpCooldown = 0;
+    let otpCooldownTimer = null;
 
     function getOtpValidityMinutes(mode) {
       const ejs = { ...EMAILJS_DEFAULT_CONFIG, ...(appState.siteSettings?.emailjs || {}) };
@@ -228,7 +231,7 @@
         }
       } catch {}
       try {
-        const regRaw = sessionStorage.getItem(PENDING_REG_KEY);
+        const regRaw = localStorage.getItem(PENDING_REG_KEY) || sessionStorage.getItem(PENDING_REG_KEY);
         if (regRaw) pendingRegData = JSON.parse(regRaw);
       } catch {}
     }
@@ -335,7 +338,30 @@
       countdownTimer = setInterval(tick, 1000);
     }
 
+    function startOtpCooldown(seconds = 30) {
+      const btn = document.getElementById('resend-otp-btn');
+      if (!btn) return;
+      otpCooldown = seconds;
+      if (otpCooldownTimer) clearInterval(otpCooldownTimer);
+      btn.disabled = true;
+      btn.textContent = `Gửi lại sau ${otpCooldown}s`;
+      otpCooldownTimer = setInterval(() => {
+        otpCooldown--;
+        if (otpCooldown > 0) {
+          btn.disabled = true;
+          btn.textContent = `Gửi lại sau ${otpCooldown}s`;
+        } else {
+          clearInterval(otpCooldownTimer);
+          otpCooldownTimer = null;
+          btn.disabled = false;
+          btn.textContent = 'Gửi lại mã OTP';
+        }
+      }, 1000);
+    }
+
     window.handleSendOtpClick = async function(isResend = false) {
+      if (isResend && otpCooldown > 0) return;
+
       const err1 = document.getElementById('step1-error');
       err1.classList.add('hidden');
       const rawInput = (isResend && otpSession ? otpSession.email : document.getElementById('otp-identifier-input').value).trim();
@@ -372,23 +398,32 @@
             to_email: targetEmail,
             to_name: targetName,
             otp_code: otpCode,
-            ttl_minutes: ttlMin,
-            app_name: 'Phelan Amity',
-            purpose_title: currentMode === 'register' ? 'Xác thực đăng ký tài khoản Guest' : 'Khôi phục mật khẩu tài khoản Guest'
+            expires_in: `${ttlMin} phút`,
+            purpose: currentMode === 'register' ? 'xác thực đăng ký tài khoản Guest' : 'khôi phục mật khẩu tài khoản Guest'
           },
           { publicKey: ejs.publicKey }
         );
+        otpFailCount = 0;
         showToast(`Đã gửi OTP (hiệu lực ${ttlMin} phút) tới ${maskEmail(targetEmail)}!`, 'success');
       } catch (err) {
-        fallbackBox.innerHTML = `<strong>Không gửi được qua EmailJS (${err?.text || err?.message || 'Lỗi cấu hình'}):</strong> Mã OTP dự phòng: <code class="font-mono font-extrabold text-rose-600 select-all">${otpCode}</code>.`;
-        fallbackBox.classList.remove('hidden');
-        showToast('Đã tạo mã OTP dự phòng.', 'info');
+        otpFailCount++;
+        const reason = err?.text || err?.message || 'Lỗi cấu hình EmailJS';
+        if (otpFailCount >= 3) {
+          fallbackBox.innerHTML = `⚠️ <strong>Không thể gửi email sau ${otpFailCount} lần thử (${reason}).</strong><br>Mã OTP dự phòng của bạn là: <code class="font-mono text-sm font-extrabold text-rose-600 select-all">${otpCode}</code>`;
+          fallbackBox.classList.remove('hidden');
+          showToast('Đã hiển thị mã OTP dự phòng sau 3 lần gửi lỗi.', 'info');
+        } else {
+          fallbackBox.innerHTML = `<strong>Không gửi được qua EmailJS (lần ${otpFailCount}/3 — ${reason}).</strong> Vui lòng chờ 30 giây rồi bấm <em>Gửi lại mã OTP</em>. Sau 3 lần lỗi hệ thống sẽ cấp mã dự phòng.`;
+          fallbackBox.classList.remove('hidden');
+          showToast(`Gửi OTP thất bại (${otpFailCount}/3). Vui lòng thử lại sau 30s.`, 'error');
+        }
       }
 
       document.getElementById('masked-email-display').textContent = maskEmail(targetEmail);
       document.querySelectorAll('.otp-box').forEach(b => b.value = '');
       setStepUI(2);
       startCountdown(expiresAt);
+      startOtpCooldown(30);
     };
 
     window.verifyEnteredOtp = async function() {
@@ -424,7 +459,10 @@
             saveLocal();
             await upsertGuestToSupabase(newGuest);
           }
-          try { sessionStorage.removeItem(PENDING_REG_KEY); } catch {}
+          try {
+            localStorage.removeItem(PENDING_REG_KEY);
+            sessionStorage.removeItem(PENDING_REG_KEY);
+          } catch {}
         }
         const redirectHref = `${returnUrl}?otp_verified=1&mode=register&user=${encodeURIComponent(otpSession.username)}`;
         document.getElementById('done-title').textContent = 'Đăng ký thành công!';
