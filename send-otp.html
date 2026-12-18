@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Phelan Amity • Xác thực OTP</title>
+  <title>Xác thực OTP • Phelan Amity</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -20,282 +20,242 @@
     };
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" crossorigin="anonymous"></script>
   <style>
     * { -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+    .otp-digit {
+      width: 100%;
+      aspect-ratio: 1 / 1.18;
+      max-width: 54px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 800;
+      border-radius: 0.9rem;
+      transition: all 0.15s ease;
     }
-    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(14px); }
+    .otp-digit:focus {
+      outline: none;
+      transform: translateY(-2px);
+      border-color: #e11d48;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.22);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .fade-in-up { animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .otp-box:focus {
-      outline: none;
-      border-color: #e11d48;
-      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2);
-    }
+    .fade-up { animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   </style>
 </head>
-<body class="bg-stone-50 text-stone-900 dark:bg-neutral-950 dark:text-stone-100 min-h-screen flex flex-col selection:bg-rose-500 selection:text-white">
+<body class="bg-stone-50 text-stone-900 dark:bg-neutral-950 dark:text-stone-100 min-h-screen flex flex-col justify-between p-4 sm:p-6 selection:bg-rose-500 selection:text-white">
 
-  <!-- Background Soft Glow -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-    <div class="absolute -top-32 -left-32 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-rose-500/15 blur-3xl"></div>
-    <div class="absolute -bottom-32 -right-32 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-amber-500/15 blur-3xl"></div>
-  </div>
+  <!-- Top Bar -->
+  <header class="w-full max-w-4xl mx-auto flex items-center justify-between py-2">
+    <a href="index.html" class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 text-xs font-bold hover:border-rose-500/60 transition-all shadow-sm">
+      <i class="fa-solid fa-arrow-left text-rose-600 dark:text-rose-400"></i>
+      <span>Quay về Trang chủ</span>
+    </a>
 
-  <!-- Header -->
-  <header class="sticky top-0 z-40 backdrop-blur-xl bg-stone-50/85 dark:bg-neutral-950/85 border-b border-stone-200/70 dark:border-neutral-800/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <a id="header-back-link" href="./index.html" class="flex items-center gap-3 group shrink-0">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
-          <img id="header-corner-logo" src="./P (Red No Transparent).png" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" alt="P" class="w-full h-full object-contain">
-          <span class="hidden font-serif text-xl font-extrabold text-rose-600 dark:text-rose-500">P</span>
-        </div>
-        <div class="hidden sm:block">
-          <div class="font-serif font-bold text-base sm:text-lg tracking-tight leading-none text-stone-900 dark:text-white">PHELAN AMITY</div>
-          <div class="text-[10px] font-bold tracking-[0.2em] uppercase text-stone-400 mt-1">PERSONAL SPACE</div>
-        </div>
-      </a>
-
-      <div class="flex items-center gap-2 sm:gap-2.5">
-        <a id="btn-back-home" href="./index.html" class="px-3.5 sm:px-4 py-2 rounded-full bg-stone-200/70 dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 text-xs font-bold hover:border-rose-500/50 transition-all flex items-center gap-1.5">
-          <i class="fa-solid fa-arrow-left text-[11px]"></i>
-          <span>Quay lại trang chủ</span>
-        </a>
-        <button type="button" onclick="toggleThemeMode()" title="Đổi giao diện Sáng / Tối" class="w-10 h-10 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/25 flex items-center justify-center transition-all">
-          <i id="theme-toggle-icon" class="fa-solid fa-sun text-sm"></i>
-        </button>
-      </div>
-    </div>
+    <button onclick="toggleThemeMode()" title="Đổi giao diện Sáng / Tối" class="w-10 h-10 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/25 flex items-center justify-center transition-all">
+      <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+    </button>
   </header>
 
-  <!-- Main Centered Card -->
-  <main class="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
-    <div class="w-full max-w-md rounded-[2.25rem] bg-white/95 dark:bg-neutral-900/95 border border-stone-200/80 dark:border-neutral-800 p-6 sm:p-8 shadow-2xl space-y-6 fade-in-up">
+  <!-- Main Card -->
+  <main class="flex-1 flex items-center justify-center py-6">
+    <div class="w-full max-w-md sm:max-w-lg rounded-[2rem] sm:rounded-[2.5rem] bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-6 sm:p-9 shadow-2xl space-y-6 fade-up relative overflow-hidden">
+      <!-- Accent Bar -->
+      <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-rose-500 via-amber-500 to-sky-500"></div>
 
-      <!-- Mode Title -->
-      <div class="text-center space-y-2">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-rose-500/15 to-amber-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20 flex items-center justify-center text-2xl">
-          <i id="mode-hero-icon" class="fa-solid fa-envelope-circle-check"></i>
+      <!-- Brand & Heading -->
+      <div class="text-center space-y-2.5">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-rose-600 to-amber-500 text-white flex items-center justify-center text-2xl shadow-lg">
+          <i id="mode-icon" class="fa-solid fa-shield-halved"></i>
         </div>
-        <h1 id="mode-title" class="font-serif text-2xl sm:text-3xl font-bold tracking-tight">Xác thực OTP Email</h1>
-        <p id="mode-subtitle" class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed">
-          Bảo vệ tài khoản Guest bằng mã xác nhận 6 chữ số gửi qua email.
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[10px] font-extrabold uppercase tracking-widest">
+          <span>Phelan Amity</span>
+          <span>•</span>
+          <span id="mode-badge">Cổng xác thực OTP</span>
+        </div>
+        <h1 id="page-title" class="font-serif text-2xl sm:text-3xl font-bold">Xác thực mã OTP</h1>
+        <p id="page-subtitle" class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed">
+          Hệ thống sẽ gửi mã xác nhận gồm 6 chữ số về địa chỉ email đã đăng ký của bạn.
         </p>
       </div>
 
-      <!-- Mode Switcher Tabs -->
-      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-stone-100 dark:bg-neutral-800">
-        <button id="tab-mode-register" type="button" onclick="switchOtpMode('register')" class="py-2.5 rounded-xl text-xs font-bold transition-all">
-          Đăng ký tài khoản
-        </button>
-        <button id="tab-mode-reset" type="button" onclick="switchOtpMode('reset')" class="py-2.5 rounded-xl text-xs font-bold transition-all">
-          Quên mật khẩu
-        </button>
+      <!-- Stepper -->
+      <div class="grid grid-cols-3 gap-2 text-[10px] sm:text-[11px] font-extrabold text-center">
+        <div id="pill-1" class="py-2 px-2 rounded-xl bg-rose-600 text-white transition-all">1. Xác nhận</div>
+        <div id="pill-2" class="py-2 px-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-stone-400 transition-all">2. Nhập OTP</div>
+        <div id="pill-3" class="py-2 px-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-stone-400 transition-all">3. Hoàn tất</div>
       </div>
 
-      <!-- 3-Step Indicator -->
-      <div class="grid grid-cols-3 gap-1.5 text-[10px] sm:text-[11px] font-extrabold text-center">
-        <div id="step-pill-1" class="py-1.5 px-2 rounded-xl bg-rose-600 text-white transition-all">1. Tài khoản</div>
-        <div id="step-pill-2" class="py-1.5 px-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-stone-400 transition-all">2. Nhập OTP</div>
-        <div id="step-pill-3" class="py-1.5 px-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-stone-400 transition-all">3. Hoàn tất</div>
-      </div>
+      <!-- Alert Banner -->
+      <div id="alert-box" class="hidden p-3.5 rounded-2xl text-xs font-semibold leading-relaxed"></div>
 
-      <!-- STEP 1: Identify Account / Email -->
-      <div id="step-panel-1" class="space-y-3.5">
-        <div id="register-info-preview" class="hidden p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-stone-700 dark:text-stone-200 space-y-1">
-          <div class="font-bold text-emerald-700 dark:text-emerald-300">Thông tin đăng ký đã nhận từ trang chủ:</div>
-          <div>Họ tên: <strong id="reg-preview-name">—</strong> • User: <strong id="reg-preview-user" class="font-mono">—</strong></div>
+      <!-- ==================== STEP 1: IDENTIFY / SEND ==================== -->
+      <section id="step-1" class="space-y-4">
+        <!-- Reset Mode Input -->
+        <div id="reset-input-wrap" class="space-y-1.5">
+          <label class="text-xs font-bold text-stone-700 dark:text-stone-200">Username hoặc Email đã đăng ký</label>
+          <input id="reset-identifier" type="text" onkeyup="if(event.key==='Enter') handleSendOtp(false)" placeholder="Ví dụ: phelan_guest hoặc abc@gmail.com" class="w-full px-4 py-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
         </div>
 
-        <div class="space-y-1.5">
-          <label id="step1-input-label" for="otp-identifier-input" class="text-xs font-bold text-stone-600 dark:text-stone-300">
-            Username hoặc Email đã đăng ký
-          </label>
-          <input id="otp-identifier-input" type="text" onkeyup="if(event.key==='Enter') handleSendOtpClick()" placeholder="Nhập username hoặc email..." class="w-full px-4 py-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
+        <!-- Register Mode Preview -->
+        <div id="register-info-wrap" class="hidden p-4 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 border border-stone-200/80 dark:border-neutral-700 space-y-2 text-xs">
+          <div class="font-bold text-stone-700 dark:text-stone-200">Thông tin đăng ký cần xác thực:</div>
+          <div class="flex justify-between gap-2"><span class="text-stone-400">Họ tên:</span><strong id="reg-preview-name" class="truncate"></strong></div>
+          <div class="flex justify-between gap-2"><span class="text-stone-400">Username:</span><strong id="reg-preview-user" class="font-mono text-rose-600 dark:text-rose-400 truncate"></strong></div>
+          <div class="flex justify-between gap-2"><span class="text-stone-400">Email nhận OTP:</span><strong id="reg-preview-email" class="font-mono text-sky-600 dark:text-sky-400 truncate"></strong></div>
         </div>
 
-        <p id="step1-error" class="hidden text-xs font-bold text-rose-600"></p>
-
-        <button id="btn-send-otp" type="button" onclick="handleSendOtpClick()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-500 text-white text-xs sm:text-sm font-extrabold shadow-lg hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
-          <i class="fa-solid fa-paper-plane text-xs"></i>
-          <span>Gửi mã OTP về Email</span>
+        <button id="btn-send-otp" type="button" onclick="handleSendOtp(false)" class="w-full py-3.5 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold shadow-lg hover:bg-rose-700 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+          <i class="fa-regular fa-paper-plane"></i>
+          <span>Gửi mã OTP 6 số về Email</span>
         </button>
-      </div>
+      </section>
 
-      <!-- STEP 2: 6-Box OTP Input & Countdown -->
-      <div id="step-panel-2" class="hidden space-y-4">
-        <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-xs text-stone-700 dark:text-stone-200 space-y-1.5">
-          <div>Mã xác thực 6 chữ số đã được gửi tới:</div>
-          <div id="masked-email-display" class="font-mono text-sm font-extrabold text-sky-600 dark:text-sky-400"></div>
+      <!-- ==================== STEP 2: ENTER 6-DIGIT OTP ==================== -->
+      <section id="step-2" class="hidden space-y-4">
+        <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-xs space-y-1">
+          <div class="text-stone-700 dark:text-stone-200">Mã xác thực đã được gửi tới:</div>
+          <div id="masked-email-display" class="font-mono font-extrabold text-sky-600 dark:text-sky-400 text-sm"></div>
           <div class="flex items-center justify-between pt-1 text-[11px] text-stone-500">
-            <span>Hiệu lực: <strong id="otp-countdown-timer" class="font-mono text-rose-600">05:00</strong></span>
-            <button type="button" onclick="handleSendOtpClick(true)" class="font-bold text-rose-600 dark:text-rose-400 hover:underline">
+            <span>Hết hạn sau: <strong id="countdown-text" class="font-mono text-rose-600">05:00</strong></span>
+            <button id="btn-resend" type="button" onclick="handleSendOtp(true)" class="font-bold text-rose-600 dark:text-rose-400 hover:underline">
               Gửi lại mã OTP
             </button>
           </div>
         </div>
 
-        <!-- Fallback preview when EmailJS keys are not configured -->
-        <div id="otp-fallback-box" class="hidden p-3 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-[11px] text-amber-700 dark:text-amber-300 leading-relaxed"></div>
+        <div id="fallback-preview-note" class="hidden p-3 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed"></div>
 
-        <!-- 6 Individual OTP Boxes -->
-        <div class="grid grid-cols-6 gap-2 sm:gap-2.5" id="otp-boxes-wrapper">
-          <input type="text" maxlength="1" inputmode="numeric" class="otp-box w-full h-12 sm:h-14 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-center font-mono text-lg sm:text-xl font-extrabold">
-          <input type="text" maxlength="1" inputmode="numeric" class="otp-box w-full h-12 sm:h-14 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-center font-mono text-lg sm:text-xl font-extrabold">
-          <input type="text" maxlength="1" inputmode="numeric" class="otp-box w-full h-12 sm:h-14 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-center font-mono text-lg sm:text-xl font-extrabold">
-          <input type="text" maxlength="1" inputmode="numeric" class="otp-box w-full h-12 sm:h-14 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-center font-mono text-lg sm:text-xl font-extrabold">
-          <input type="text" maxlength="1" inputmode="numeric" class="otp-box w-full h-12 sm:h-14 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-center font-mono text-lg sm:text-xl font-extrabold">
-          <input type="text" maxlength="1" inputmode="numeric" class="otp-box w-full h-12 sm:h-14 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-center font-mono text-lg sm:text-xl font-extrabold">
+        <!-- 6 OTP Boxes -->
+        <div class="flex items-center justify-center gap-2 sm:gap-2.5" id="otp-boxes">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700">
         </div>
 
-        <p id="step2-error" class="hidden text-xs font-bold text-rose-600 text-center"></p>
-
-        <div class="flex flex-col gap-2">
-          <button type="button" onclick="verifyEnteredOtp()" class="w-full py-3.5 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold shadow-md hover:bg-rose-700 transition-all">
-            Xác nhận mã OTP
-          </button>
-          <button type="button" onclick="setStepUI(1)" class="w-full py-2.5 rounded-2xl text-xs font-bold text-stone-500 hover:text-stone-800 dark:hover:text-stone-200">
-            ← Đổi email / tài khoản khác
-          </button>
-        </div>
-      </div>
-
-      <!-- STEP 3A: Reset Password Form -->
-      <div id="step-panel-3-reset" class="hidden space-y-3.5">
-        <p class="text-xs font-bold text-emerald-600 dark:text-emerald-400 text-center">
-          <i class="fa-solid fa-circle-check mr-1"></i>Xác thực thành công! Hãy đặt mật khẩu mới cho tài khoản của bạn.
-        </p>
-
-        <div class="relative">
-          <input id="new-pass-input" type="password" onkeyup="handlePasswordKey(event, 'reset-caps-warn')" placeholder="Nhập mật khẩu mới (tối thiểu 4 ký tự)..." class="w-full pl-4 pr-11 py-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
-          <button type="button" onclick="toggleEye('new-pass-input', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1">
-            <i class="fa-regular fa-eye text-sm"></i>
-          </button>
-        </div>
-
-        <div class="relative">
-          <input id="confirm-pass-input" type="password" onkeyup="handlePasswordKey(event, 'reset-caps-warn', saveNewGuestPassword)" placeholder="Xác nhận mật khẩu mới..." class="w-full pl-4 pr-11 py-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
-          <button type="button" onclick="toggleEye('confirm-pass-input', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1">
-            <i class="fa-regular fa-eye text-sm"></i>
-          </button>
-        </div>
-
-        <p id="reset-caps-warn" class="hidden text-[11px] font-bold text-amber-600 dark:text-amber-400">
-          <i class="fa-solid fa-triangle-exclamation mr-1"></i>Đang bật phím Caps Lock
-        </p>
-        <p id="step3-error" class="hidden text-xs font-bold text-rose-600"></p>
-
-        <button type="button" onclick="saveNewGuestPassword()" class="w-full py-3.5 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-lg hover:bg-emerald-700 transition-all">
-          Lưu mật khẩu mới &amp; Quay lại
+        <button type="button" onclick="handleVerifyOtp()" class="w-full py-3.5 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold shadow-lg hover:bg-rose-700 active:scale-[0.99] transition-all">
+          Xác nhận mã OTP
         </button>
-      </div>
 
-      <!-- STEP 3B: Success Panel (Register or Reset Complete) -->
-      <div id="step-panel-3-done" class="hidden text-center space-y-4 py-2">
-        <div class="w-16 h-16 mx-auto rounded-3xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-3xl">
-          <i class="fa-solid fa-circle-check"></i>
-        </div>
-        <div class="space-y-1">
-          <h2 id="done-title" class="font-serif text-2xl font-bold">Xác thực thành công!</h2>
-          <p id="done-desc" class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed">
-            Đang chuyển bạn quay lại trang chủ...
-          </p>
-        </div>
-        <a id="done-return-btn" href="./index.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs sm:text-sm font-extrabold hover:opacity-90">
-          <span>Quay lại Phelan Amity ngay</span>
-          <i class="fa-solid fa-arrow-right text-xs"></i>
-        </a>
-      </div>
+        <button type="button" onclick="goToStep(1)" class="w-full py-2 text-xs font-bold text-stone-500 hover:text-stone-900 dark:hover:text-white">
+          Đổi email / Quay lại Bước 1
+        </button>
+      </section>
 
+      <!-- ==================== STEP 3: NEW PASSWORD (RESET) OR SUCCESS (REGISTER) ==================== -->
+      <section id="step-3" class="hidden space-y-4">
+        <!-- Reset Password Form -->
+        <div id="step3-reset-form" class="hidden space-y-3.5">
+          <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+            <i class="fa-solid fa-circle-check mr-1"></i>Xác thực thành công! Hãy nhập mật khẩu mới cho tài khoản của bạn.
+          </div>
+          <div class="relative">
+            <input id="new-pass" type="password" placeholder="Mật khẩu mới (tối thiểu 4 ký tự)..." class="w-full pl-4 pr-11 py-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-emerald-500">
+            <button type="button" onclick="togglePass('new-pass', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 p-1">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <div class="relative">
+            <input id="confirm-pass" type="password" onkeyup="if(event.key==='Enter') handleCompleteReset()" placeholder="Xác nhận mật khẩu mới..." class="w-full pl-4 pr-11 py-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-emerald-500">
+            <button type="button" onclick="togglePass('confirm-pass', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 p-1">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <button type="button" onclick="handleCompleteReset()" class="w-full py-3.5 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-lg hover:bg-emerald-700">
+            Lưu mật khẩu mới &amp; Về trang đăng nhập
+          </button>
+        </div>
+
+        <!-- Register Success State -->
+        <div id="step3-register-done" class="hidden text-center space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-3xl">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <div class="space-y-1">
+            <h2 class="font-serif text-xl font-bold">Xác thực thành công!</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400">
+              Tài khoản Guest của bạn đã được kích hoạt và đồng bộ. Bấm nút bên dưới để quay lại không gian chính nhé.
+            </p>
+          </div>
+          <a href="index.html" class="inline-flex items-center justify-center w-full py-3.5 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-lg hover:bg-emerald-700">
+            Quay về Phelan Amity
+          </a>
+        </div>
+      </section>
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-stone-200/70 dark:border-neutral-800/80 py-5 px-4 text-center">
-    <div class="text-xs text-stone-500 dark:text-stone-400">
-      © 2026 Phelan Amity | Non-commercial and created by AI.
-    </div>
+  <footer class="text-center text-[11px] text-stone-400 py-2">
+    © 2026 Phelan Amity | Cổng xác thực bảo mật OTP
   </footer>
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs pointer-events-none"></div>
-
   <script>
-    /* ==================== CONFIG (DÙNG CHUNG VỚI INDEX.HTML) ==================== */
-    const STORAGE_KEY = 'phelan_amity_state_v1';
-    const PENDING_REG_KEY = 'phelan_pending_guest_reg';
     const SUPABASE_CONFIG = {
       url: 'https://qkqangmvvipnegrevcca.supabase.co',
       anonKey: 'sb_publishable_7nYXZED4vyddaij_FUXIuA_KG-H44Em'
     };
+    const STORAGE_KEY = 'phelan_amity_state_v1';
+    const PENDING_REG_KEY = 'phelan_pending_guest_register_v1';
+    const SESSION_KEY = 'phelan_amity_session_v1';
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const returnUrl = urlParams.get('returnUrl') || './index.html';
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get('mode') === 'register' ? 'register' : 'reset';
 
-    let currentMode = urlParams.get('mode') === 'register' ? 'register' : 'reset';
     let supabaseClient = null;
-    let isSupabaseReady = false;
-    let appState = { siteSettings: { emailjs: {} }, guestAccounts: [] };
-    let pendingRegData = null;
+    let siteSettings = { emailjs: { publicKey: '', serviceId: '', templateId: '' } };
+    let guestAccounts = [];
+    let pendingRegisterData = null;
     let otpSession = null;
     let countdownTimer = null;
 
-    /* ==================== THEME ==================== */
     function initTheme() {
-      try {
-        const saved = localStorage.getItem('phelan_theme');
-        if (saved === 'light') document.documentElement.classList.remove('dark');
-        else document.documentElement.classList.add('dark');
-      } catch {
-        document.documentElement.classList.add('dark');
-      }
-      updateThemeUI();
+      const saved = localStorage.getItem('phelan_theme');
+      if (saved === 'light') document.documentElement.classList.remove('dark');
+      else document.documentElement.classList.add('dark');
+      updateThemeIcon();
     }
-
-    function updateThemeUI() {
+    function updateThemeIcon() {
       const isDark = document.documentElement.classList.contains('dark');
-      const icon = document.getElementById('theme-toggle-icon');
-      const logo = document.getElementById('header-corner-logo');
-      if (icon) icon.className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
-      if (logo) logo.src = isDark ? './P (Red No Transparent).png' : './P (Black No Transparent).png';
+      document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
     }
-
     window.toggleThemeMode = function() {
       document.documentElement.classList.toggle('dark');
-      try {
-        localStorage.setItem('phelan_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-      } catch {}
-      updateThemeUI();
+      localStorage.setItem('phelan_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      updateThemeIcon();
     };
 
-    /* ==================== HELPERS ==================== */
-    function showToast(msg, type = 'info') {
-      const wrap = document.getElementById('toast-container');
-      const colors = {
-        success: 'bg-emerald-600 text-white',
-        error: 'bg-rose-600 text-white',
-        info: 'bg-stone-900 text-white dark:bg-white dark:text-neutral-950'
+    window.togglePass = function(id, btn) {
+      const el = document.getElementById(id);
+      const isPwd = el.type === 'password';
+      el.type = isPwd ? 'text' : 'password';
+      btn.querySelector('i').className = isPwd ? 'fa-regular fa-eye-slash text-rose-500' : 'fa-regular fa-eye';
+    };
+
+    function showAlert(msg, type = 'error') {
+      const box = document.getElementById('alert-box');
+      const styles = {
+        error: 'bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400',
+        success: 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300',
+        info: 'bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-sky-300'
       };
-      const el = document.createElement('div');
-      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs font-bold fade-in-up ${colors[type] || colors.info}`;
-      el.textContent = msg;
-      wrap.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.25s';
-        setTimeout(() => el.remove(), 260);
-      }, 3200);
+      box.className = `p-3.5 rounded-2xl text-xs font-semibold leading-relaxed ${styles[type] || styles.info}`;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+    function hideAlert() {
+      document.getElementById('alert-box').classList.add('hidden');
     }
 
     function maskEmail(email) {
@@ -305,222 +265,112 @@
       return `${local.slice(0, 2)}${'*'.repeat(Math.min(5, local.length - 2))}@${domain}`;
     }
 
-    window.toggleEye = function(id, btn) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const isPass = el.type === 'password';
-      el.type = isPass ? 'text' : 'password';
-      const ic = btn.querySelector('i');
-      if (ic) ic.className = isPass ? 'fa-regular fa-eye-slash text-sm text-rose-500' : 'fa-regular fa-eye text-sm';
-    };
-
-    window.handlePasswordKey = function(e, warnId, onEnter) {
-      const warn = document.getElementById(warnId);
-      if (warn && typeof e.getModifierState === 'function') {
-        warn.classList.toggle('hidden', !e.getModifierState('CapsLock'));
-      }
-      if (e.key === 'Enter' && typeof onEnter === 'function') onEnter();
-    };
-
-    /* ==================== STATE & SUPABASE SYNC ==================== */
-    function loadLocal() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed.siteSettings) appState.siteSettings = parsed.siteSettings;
-          if (Array.isArray(parsed.guestAccounts)) appState.guestAccounts = parsed.guestAccounts;
-        }
-      } catch {}
-      try {
-        const regRaw = sessionStorage.getItem(PENDING_REG_KEY);
-        if (regRaw) pendingRegData = JSON.parse(regRaw);
-      } catch {}
-    }
-
-    function saveLocal() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const full = raw ? JSON.parse(raw) : {};
-        full.guestAccounts = appState.guestAccounts;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(full));
-      } catch {}
-    }
-
-    async function initSupabase() {
-      try {
-        if (!window.supabase) return;
-        supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
-        const { data, error } = await supabaseClient.from('simbu_store').select('*');
-        if (error || !data) return;
-        isSupabaseReady = true;
-
-        const guests = [];
-        data.forEach(row => {
-          if (row.collection === 'simbu_meta' && row.item_id === 'site_settings' && row.data) {
-            appState.siteSettings = { ...appState.siteSettings, ...row.data };
-          } else if (row.collection === 'simbu_guests' && row.data) {
-            guests.push(row.data);
-          }
-        });
-        if (guests.length) appState.guestAccounts = guests;
-      } catch {}
-    }
-
-    async function upsertGuestToSupabase(guestObj) {
-      if (!supabaseClient || !isSupabaseReady) return;
-      try {
-        await supabaseClient.from('simbu_store').upsert({
-          id: `simbu_guests_${guestObj.username}`,
-          collection: 'simbu_guests',
-          item_id: String(guestObj.username),
-          data: guestObj,
-          updated_at: new Date().toISOString()
-        });
-      } catch {}
-    }
-
-    /* ==================== UI & MODE SWITCHER ==================== */
-    window.switchOtpMode = function(mode) {
-      currentMode = mode === 'register' ? 'register' : 'reset';
-      const isReg = currentMode === 'register';
-
-      document.getElementById('tab-mode-register').className = isReg
-        ? 'py-2.5 rounded-xl bg-white dark:bg-neutral-900 text-xs font-bold shadow-sm transition-all'
-        : 'py-2.5 rounded-xl text-xs font-bold text-stone-500 transition-all';
-      document.getElementById('tab-mode-reset').className = !isReg
-        ? 'py-2.5 rounded-xl bg-white dark:bg-neutral-900 text-xs font-bold shadow-sm transition-all'
-        : 'py-2.5 rounded-xl text-xs font-bold text-stone-500 transition-all';
-
-      document.getElementById('mode-title').textContent = isReg ? 'Xác thực đăng ký Guest' : 'Quên mật khẩu Guest';
-      document.getElementById('mode-subtitle').textContent = isReg
-        ? 'Nhập mã OTP 6 số gửi về email để kích hoạt tài khoản mới của bạn.'
-        : 'Nhập username hoặc email đã đăng ký để nhận mã OTP đặt lại mật khẩu.';
-      document.getElementById('step1-input-label').textContent = isReg
-        ? 'Email xác thực tài khoản mới'
-        : 'Username hoặc Email đã đăng ký';
-      document.getElementById('otp-identifier-input').placeholder = isReg
-        ? 'Ví dụ: tenban@gmail.com'
-        : 'Nhập username hoặc email...';
-
-      const regPreview = document.getElementById('register-info-preview');
-      if (isReg && (pendingRegData || urlParams.get('email'))) {
-        const name = pendingRegData?.displayName || urlParams.get('name') || 'Thành viên mới';
-        const user = pendingRegData?.username || urlParams.get('user') || 'guest';
-        document.getElementById('reg-preview-name').textContent = name;
-        document.getElementById('reg-preview-user').textContent = '@' + user;
-        regPreview.classList.remove('hidden');
-        document.getElementById('otp-identifier-input').value = pendingRegData?.email || urlParams.get('email') || '';
-      } else {
-        regPreview.classList.add('hidden');
-        if (!isReg && urlParams.get('user')) {
-          document.getElementById('otp-identifier-input').value = urlParams.get('user');
-        }
-      }
-
-      setStepUI(1);
-    };
-
-    function setStepUI(step, doneMode = false) {
-      document.getElementById('step-panel-1').classList.toggle('hidden', step !== 1);
-      document.getElementById('step-panel-2').classList.toggle('hidden', step !== 2);
-      document.getElementById('step-panel-3-reset').classList.toggle('hidden', !(step === 3 && !doneMode));
-      document.getElementById('step-panel-3-done').classList.toggle('hidden', !(step === 3 && doneMode));
-
+    function goToStep(step) {
+      hideAlert();
       [1, 2, 3].forEach(n => {
-        const pill = document.getElementById(`step-pill-${n}`);
+        document.getElementById(`step-${n}`).classList.toggle('hidden', n !== step);
+        const pill = document.getElementById(`pill-${n}`);
         pill.className = n === step
-          ? 'py-1.5 px-2 rounded-xl bg-rose-600 text-white transition-all'
+          ? 'py-2 px-2 rounded-xl bg-rose-600 text-white transition-all'
           : n < step
-            ? 'py-1.5 px-2 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 transition-all'
-            : 'py-1.5 px-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-stone-400 transition-all';
+            ? 'py-2 px-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 transition-all'
+            : 'py-2 px-2 rounded-xl bg-stone-100 dark:bg-neutral-800 text-stone-400 transition-all';
       });
-    }
-
-    /* ==================== 6 OTP BOXES AUTO-ADVANCE & PASTE ==================== */
-    function initOtpBoxes() {
-      const boxes = [...document.querySelectorAll('.otp-box')];
-      boxes.forEach((box, idx) => {
-        box.addEventListener('input', () => {
-          box.value = box.value.replace(/\D/g, '').slice(0, 1);
-          if (box.value && idx < boxes.length - 1) boxes[idx + 1].focus();
-        });
-        box.addEventListener('keydown', (e) => {
-          if (e.key === 'Backspace' && !box.value && idx > 0) {
-            boxes[idx - 1].focus();
-          } else if (e.key === 'Enter') {
-            verifyEnteredOtp();
-          }
-        });
-        box.addEventListener('paste', (e) => {
-          e.preventDefault();
-          const digits = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
-          digits.split('').forEach((d, i) => {
-            if (boxes[i]) boxes[i].value = d;
-          });
-          const nextIdx = Math.min(digits.length, boxes.length - 1);
-          if (boxes[nextIdx]) boxes[nextIdx].focus();
-        });
-      });
-    }
-
-    function clearOtpBoxes() {
-      document.querySelectorAll('.otp-box').forEach(b => { b.value = ''; });
-      const first = document.querySelector('.otp-box');
-      if (first) setTimeout(() => first.focus(), 100);
     }
 
     function startCountdown(expiresAt) {
       if (countdownTimer) clearInterval(countdownTimer);
       const tick = () => {
-        const el = document.getElementById('otp-countdown-timer');
         const remain = Math.max(0, Math.floor((expiresAt - Date.now()) / 1000));
-        el.textContent = `${String(Math.floor(remain / 60)).padStart(2, '0')}:${String(remain % 60).padStart(2, '0')}`;
-        if (remain <= 0 && countdownTimer) clearInterval(countdownTimer);
+        const mm = String(Math.floor(remain / 60)).padStart(2, '0');
+        const ss = String(remain % 60).padStart(2, '0');
+        document.getElementById('countdown-text').textContent = `${mm}:${ss}`;
+        if (remain <= 0) clearInterval(countdownTimer);
       };
       tick();
       countdownTimer = setInterval(tick, 1000);
     }
 
-    /* ==================== SEND & VERIFY OTP ==================== */
-    window.handleSendOtpClick = async function(isResend = false) {
-      const err1 = document.getElementById('step1-error');
-      const err2 = document.getElementById('step2-error');
-      err1.classList.add('hidden');
-      err2.classList.add('hidden');
+    function loadLocalData() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        if (raw.siteSettings) siteSettings = { ...siteSettings, ...raw.siteSettings };
+        if (Array.isArray(raw.guestAccounts)) guestAccounts = raw.guestAccounts;
+      } catch {}
+    }
 
-      const rawInput = (isResend && otpSession ? otpSession.email : document.getElementById('otp-identifier-input').value).trim();
-      if (!rawInput) {
-        err1.textContent = 'Vui lòng nhập đầy đủ thông tin trước khi gửi mã OTP!';
-        err1.classList.remove('hidden');
-        return;
+    async function syncFromSupabase() {
+      try {
+        if (!window.supabase) return;
+        supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+        const { data } = await supabaseClient.from('simbu_store').select('*');
+        if (!Array.isArray(data)) return;
+        const guests = [];
+        data.forEach(row => {
+          if (row.collection === 'simbu_meta' && row.item_id === 'site_settings' && row.data) {
+            siteSettings = { ...siteSettings, ...row.data };
+          } else if (row.collection === 'simbu_guests' && row.data) {
+            guests.push(row.data);
+          }
+        });
+        if (guests.length) guestAccounts = guests;
+      } catch (e) {
+        console.warn('Supabase sync warning:', e);
       }
+    }
 
+    function setupOtpInputs() {
+      const inputs = Array.from(document.querySelectorAll('.otp-digit'));
+      inputs.forEach((input, idx) => {
+        input.addEventListener('input', (e) => {
+          input.value = input.value.replace(/\D/g, '').slice(0, 1);
+          if (input.value && idx < inputs.length - 1) inputs[idx + 1].focus();
+        });
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !input.value && idx > 0) inputs[idx - 1].focus();
+          if (e.key === 'Enter') handleVerifyOtp();
+        });
+        input.addEventListener('paste', (e) => {
+          const text = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+          if (!text) return;
+          e.preventDefault();
+          text.split('').forEach((ch, i) => { if (inputs[i]) inputs[i].value = ch; });
+          inputs[Math.min(5, text.length - 1)].focus();
+        });
+      });
+    }
+
+    window.handleSendOtp = async function(isResend = false) {
+      hideAlert();
       let targetEmail = '';
-      let targetName = 'Bạn';
+      let targetName = '';
       let targetUsername = '';
 
-      if (currentMode === 'register') {
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawInput)) {
-          err1.textContent = 'Địa chỉ email chưa đúng định dạng!';
-          err1.classList.remove('hidden');
+      if (mode === 'register') {
+        if (!pendingRegisterData) {
+          showAlert('Không tìm thấy thông tin đăng ký. Vui lòng quay lại Trang chủ thực hiện lại!');
           return;
         }
-        targetEmail = rawInput;
-        targetName = pendingRegData?.displayName || urlParams.get('name') || 'Thành viên mới';
-        targetUsername = pendingRegData?.username || urlParams.get('user') || rawInput.split('@')[0];
+        targetEmail = pendingRegisterData.email;
+        targetName = pendingRegisterData.displayName;
+        targetUsername = pendingRegisterData.username;
       } else {
-        const found = appState.guestAccounts.find(
-          g => g.username?.toLowerCase() === rawInput.toLowerCase() || g.email?.toLowerCase() === rawInput.toLowerCase()
+        const identifier = isResend && otpSession
+          ? otpSession.username
+          : document.getElementById('reset-identifier').value.trim().toLowerCase();
+        if (!identifier) {
+          showAlert('Bạn vui lòng nhập username hoặc email đã đăng ký nhé!');
+          return;
+        }
+        const found = guestAccounts.find(
+          g => (g.username || '').toLowerCase() === identifier || (g.email || '').toLowerCase() === identifier
         );
         if (!found) {
-          err1.textContent = 'Không tìm thấy tài khoản Guest nào khớp với username/email này!';
-          err1.classList.remove('hidden');
+          showAlert('Không tìm thấy tài khoản Guest nào khớp với thông tin bạn nhập!');
           return;
         }
         if (!found.email) {
-          err1.textContent = 'Tài khoản này chưa có email đăng ký. Hãy liên hệ Admin để hỗ trợ!';
-          err1.classList.remove('hidden');
+          showAlert('Tài khoản này chưa có email đăng ký. Vui lòng liên hệ Admin!');
           return;
         }
         targetEmail = found.email;
@@ -530,15 +380,15 @@
 
       const otpCode = String(Math.floor(100000 + Math.random() * 900000));
       const expiresAt = Date.now() + 5 * 60 * 1000;
-      otpSession = { email: targetEmail, name: targetName, username: targetUsername, otpCode, expiresAt };
+      otpSession = { targetEmail, targetName, username: targetUsername, otpCode, expiresAt, verified: false };
 
       const btn = document.getElementById('btn-send-otp');
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xs"></i><span>Đang gửi mã OTP...</span>';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang gửi mã OTP...</span>';
 
-      const ejs = appState.siteSettings?.emailjs || {};
-      const fallbackBox = document.getElementById('otp-fallback-box');
-      fallbackBox.classList.add('hidden');
+      const ejs = siteSettings.emailjs || {};
+      const fallback = document.getElementById('fallback-preview-note');
+      fallback.classList.add('hidden');
 
       try {
         if (window.emailjs && ejs.publicKey && ejs.serviceId && ejs.templateId) {
@@ -549,137 +399,163 @@
               to_email: targetEmail,
               to_name: targetName,
               otp_code: otpCode,
-              app_name: 'Phelan Amity',
-              purpose_title: currentMode === 'register'
-                ? 'Xác thực đăng ký tài khoản Guest'
-                : 'Khôi phục mật khẩu tài khoản Guest'
+              purpose: mode === 'register' ? 'Xác thực đăng ký tài khoản Guest' : 'Khôi phục mật khẩu Guest',
+              app_name: 'Phelan Amity'
             },
             { publicKey: ejs.publicKey }
           );
-          showToast(`Đã gửi mã OTP 6 số tới ${maskEmail(targetEmail)}!`, 'success');
+          showAlert(`Đã gửi mã OTP 6 số tới ${maskEmail(targetEmail)}. Bạn kiểm tra cả hộp thư Spam nhé!`, 'success');
         } else {
-          fallbackBox.innerHTML = `<strong>Chế độ xem trước (chưa cấu hình EmailJS trong Admin Console):</strong> Mã OTP của bạn là <code class="px-1.5 py-0.5 rounded bg-white dark:bg-neutral-900 font-mono font-extrabold text-rose-600 select-all">${otpCode}</code>.`;
-          fallbackBox.classList.remove('hidden');
-          showToast('Đã tạo mã OTP xác thực!', 'info');
+          fallback.innerHTML = `<strong>Chế độ xem trước (chưa cài EmailJS):</strong> Mã OTP của bạn là <code class="px-1.5 py-0.5 rounded bg-white dark:bg-neutral-900 font-mono font-extrabold text-rose-600 select-all">${otpCode}</code>.`;
+          fallback.classList.remove('hidden');
         }
       } catch (err) {
-        fallbackBox.innerHTML = `<strong>Không gửi được qua EmailJS:</strong> Mã OTP dự phòng phiên này là <code class="px-1.5 py-0.5 rounded bg-white dark:bg-neutral-900 font-mono font-extrabold text-rose-600 select-all">${otpCode}</code>.`;
-        fallbackBox.classList.remove('hidden');
-        showToast('Có lỗi khi gọi EmailJS, đã hiển thị mã OTP dự phòng.', 'info');
+        fallback.innerHTML = `<strong>Lỗi EmailJS (${err?.text || err?.message || 'Kiểm tra lại cấu hình'}):</strong> Mã OTP dự phòng là <code class="px-1.5 py-0.5 rounded bg-white dark:bg-neutral-900 font-mono font-extrabold text-rose-600 select-all">${otpCode}</code>.`;
+        fallback.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-paper-plane text-xs"></i><span>Gửi mã OTP về Email</span>';
+        btn.innerHTML = '<i class="fa-regular fa-paper-plane"></i><span>Gửi mã OTP 6 số về Email</span>';
       }
 
       document.getElementById('masked-email-display').textContent = maskEmail(targetEmail);
-      clearOtpBoxes();
-      setStepUI(2);
+      document.querySelectorAll('.otp-digit').forEach(i => { i.value = ''; });
+      goToStep(2);
       startCountdown(expiresAt);
+      const firstBox = document.querySelector('.otp-digit');
+      if (firstBox) firstBox.focus();
     };
 
-    window.verifyEnteredOtp = async function() {
-      const err2 = document.getElementById('step2-error');
-      err2.classList.add('hidden');
-      if (!otpSession) { setStepUI(1); return; }
-
+    window.handleVerifyOtp = async function() {
+      hideAlert();
+      if (!otpSession) { goToStep(1); return; }
       if (Date.now() > otpSession.expiresAt) {
-        err2.textContent = 'Mã OTP đã hết hạn (5 phút). Bạn bấm "Gửi lại mã OTP" nhé!';
-        err2.classList.remove('hidden');
+        showAlert('Mã OTP đã hết hạn (5 phút). Bạn bấm "Gửi lại mã OTP" nhé!');
         return;
       }
-
-      const code = [...document.querySelectorAll('.otp-box')].map(b => b.value.trim()).join('');
+      const code = Array.from(document.querySelectorAll('.otp-digit')).map(i => i.value.trim()).join('');
       if (code.length < 6) {
-        err2.textContent = 'Bạn vui lòng nhập đủ 6 chữ số OTP!';
-        err2.classList.remove('hidden');
+        showAlert('Bạn vui lòng nhập đủ 6 chữ số OTP nhé!');
         return;
       }
       if (code !== otpSession.otpCode) {
-        err2.textContent = 'Mã OTP chưa chính xác. Bạn kiểm tra lại hộp thư nhé!';
-        err2.classList.remove('hidden');
+        showAlert('Mã OTP chưa chính xác. Bạn kiểm tra lại email nhé!');
         return;
       }
 
+      otpSession.verified = true;
       if (countdownTimer) clearInterval(countdownTimer);
 
-      if (currentMode === 'register') {
-        if (pendingRegData) {
-          const newGuest = {
-            avatarUrl: pendingRegData.avatarUrl || '',
-            username: pendingRegData.username,
-            displayName: pendingRegData.displayName,
-            email: otpSession.email,
-            password: pendingRegData.password,
-            createdBy: 'Tự đăng ký (Đã xác thực OTP)',
-            createdAt: new Date().toISOString()
-          };
-          const exists = appState.guestAccounts.some(g => g.username.toLowerCase() === newGuest.username.toLowerCase());
-          if (!exists) {
-            appState.guestAccounts.push(newGuest);
-            saveLocal();
-            await upsertGuestToSupabase(newGuest);
-          }
-          try { sessionStorage.removeItem(PENDING_REG_KEY); } catch {}
+      if (mode === 'register') {
+        const newGuest = { ...pendingRegisterData, createdAt: new Date().toISOString() };
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        raw.guestAccounts = Array.isArray(raw.guestAccounts) ? raw.guestAccounts : [];
+        raw.guestAccounts.push(newGuest);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(raw));
+
+        if (supabaseClient) {
+          await supabaseClient.from('simbu_store').upsert({
+            id: `simbu_guests_${newGuest.username}`,
+            collection: 'simbu_guests',
+            item_id: newGuest.username,
+            data: newGuest,
+            updated_at: new Date().toISOString()
+          });
         }
 
-        const redirectHref = `${returnUrl}?otp_verified=1&mode=register&user=${encodeURIComponent(otpSession.username)}`;
-        document.getElementById('done-title').textContent = 'Đăng ký thành công!';
-        document.getElementById('done-desc').textContent = 'Email của bạn đã được xác thực. Đang đưa bạn quay lại Phelan Amity...';
-        document.getElementById('done-return-btn').href = redirectHref;
-        setStepUI(3, true);
-        showToast('Xác thực đăng ký thành công!', 'success');
-        setTimeout(() => { window.location.href = redirectHref; }, 1800);
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
+          currentUser: {
+            role: 'guest',
+            username: newGuest.username,
+            displayName: newGuest.displayName,
+            avatarUrl: newGuest.avatarUrl || '',
+            loggedInAt: Date.now()
+          },
+          currentViewId: 'view-home',
+          lastActivityTimestamp: Date.now()
+        }));
+        localStorage.removeItem(PENDING_REG_KEY);
+
+        document.getElementById('step3-reset-form').classList.add('hidden');
+        document.getElementById('step3-register-done').classList.remove('hidden');
+        goToStep(3);
       } else {
-        setStepUI(3, false);
+        document.getElementById('step3-reset-form').classList.remove('hidden');
+        document.getElementById('step3-register-done').classList.add('hidden');
+        goToStep(3);
       }
     };
 
-    window.saveNewGuestPassword = async function() {
-      const err3 = document.getElementById('step3-error');
-      err3.classList.add('hidden');
-      const newPass = document.getElementById('new-pass-input').value;
-      const confirmPass = document.getElementById('confirm-pass-input').value;
-
-      if (!newPass || newPass.length < 4) {
-        err3.textContent = 'Mật khẩu mới cần dài tối thiểu 4 ký tự!';
-        err3.classList.remove('hidden');
+    window.handleCompleteReset = async function() {
+      hideAlert();
+      const p1 = document.getElementById('new-pass').value;
+      const p2 = document.getElementById('confirm-pass').value;
+      if (!p1 || p1.length < 4) {
+        showAlert('Mật khẩu mới cần dài tối thiểu 4 ký tự!');
         return;
       }
-      if (newPass !== confirmPass) {
-        err3.textContent = 'Mật khẩu xác nhận chưa trùng khớp!';
-        err3.classList.remove('hidden');
+      if (p1 !== p2) {
+        showAlert('Mật khẩu xác nhận chưa trùng khớp!');
         return;
       }
-
-      const target = appState.guestAccounts.find(g => g.username.toLowerCase() === otpSession.username.toLowerCase());
+      const target = guestAccounts.find(g => g.username.toLowerCase() === otpSession.username.toLowerCase());
       if (!target) {
-        err3.textContent = 'Không tìm thấy tài khoản Guest để cập nhật!';
-        err3.classList.remove('hidden');
+        showAlert('Không tìm thấy tài khoản để cập nhật!');
         return;
       }
+      target.password = p1;
 
-      target.password = newPass;
-      saveLocal();
-      await upsertGuestToSupabase(target);
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      raw.guestAccounts = guestAccounts;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(raw));
 
-      const redirectHref = `${returnUrl}?otp_verified=1&mode=reset&user=${encodeURIComponent(target.username)}`;
-      document.getElementById('done-title').textContent = 'Đã đổi mật khẩu mới!';
-      document.getElementById('done-desc').textContent = 'Bạn có thể đăng nhập lại ngay bằng mật khẩu vừa đặt.';
-      document.getElementById('done-return-btn').href = redirectHref;
-      setStepUI(3, true);
-      showToast('Đã lưu mật khẩu mới!', 'success');
-      setTimeout(() => { window.location.href = redirectHref; }, 1800);
+      if (supabaseClient) {
+        await supabaseClient.from('simbu_store').upsert({
+          id: `simbu_guests_${target.username}`,
+          collection: 'simbu_guests',
+          item_id: target.username,
+          data: target,
+          updated_at: new Date().toISOString()
+        });
+      }
+
+      showAlert('Đã đặt lại mật khẩu thành công! Đang chuyển về trang chủ...', 'success');
+      setTimeout(() => {
+        window.location.href = 'index.html?login=guest&user=' + encodeURIComponent(target.username);
+      }, 1200);
     };
 
-    /* ==================== INIT ==================== */
-    document.addEventListener('DOMContentLoaded', async () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       initTheme();
-      document.getElementById('header-back-link').href = returnUrl;
-      document.getElementById('btn-back-home').href = returnUrl;
-      loadLocal();
-      initOtpBoxes();
-      switchOtpMode(currentMode);
-      await initSupabase();
+      setupOtpInputs();
+      loadLocalData();
+
+      if (mode === 'register') {
+        document.getElementById('mode-badge').textContent = 'Đăng ký tài khoản';
+        document.getElementById('mode-icon').className = 'fa-solid fa-user-plus';
+        document.getElementById('page-title').textContent = 'Xác thực Email đăng ký';
+        document.getElementById('page-subtitle').textContent = 'Xác nhận mã OTP gửi về email để kích hoạt tài khoản Guest mới của bạn.';
+        document.getElementById('reset-input-wrap').classList.add('hidden');
+        document.getElementById('register-info-wrap').classList.remove('hidden');
+
+        try {
+          pendingRegisterData = JSON.parse(localStorage.getItem(PENDING_REG_KEY) || 'null');
+        } catch {}
+        if (pendingRegisterData) {
+          document.getElementById('reg-preview-name').textContent = pendingRegisterData.displayName;
+          document.getElementById('reg-preview-user').textContent = '@' + pendingRegisterData.username;
+          document.getElementById('reg-preview-email').textContent = pendingRegisterData.email;
+        } else {
+          showAlert('Không có dữ liệu đăng ký mới. Hãy quay lại Trang chủ bấm Đăng ký nhé!');
+        }
+      } else {
+        document.getElementById('mode-badge').textContent = 'Quên mật khẩu';
+        document.getElementById('mode-icon').className = 'fa-solid fa-key';
+        document.getElementById('page-title').textContent = 'Khôi phục mật khẩu Guest';
+        const prefillUser = params.get('user');
+        if (prefillUser) document.getElementById('reset-identifier').value = prefillUser;
+      }
+
+      await syncFromSupabase();
     });
   </script>
 </body>
