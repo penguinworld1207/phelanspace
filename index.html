@@ -100,7 +100,6 @@
 <body class="bg-stone-50 text-stone-900 dark:bg-neutral-950 dark:text-stone-100 min-h-screen flex flex-col pb-20 lg:pb-0 selection:bg-rose-500 selection:text-white">
 
   <!-- ==================== 1. SYSTEM BOOT / RAIN OVERLAY ==================== -->
-  <!-- Visible by default (no hidden class) to prevent flicker on first load & F5 reload -->
   <div id="matrix-boot-overlay" class="fixed inset-0 z-[120] bg-black text-emerald-400 font-mono flex flex-col items-center justify-center p-5 select-none">
     <canvas id="matrix-rain-canvas" class="fixed inset-0 w-full h-full opacity-40 pointer-events-none"></canvas>
     <div class="relative z-10 w-full max-w-xl rounded-3xl bg-neutral-950/90 border border-emerald-500/35 p-6 sm:p-8 shadow-2xl backdrop-blur-md space-y-5">
@@ -427,7 +426,7 @@
               <span id="stat-guest-count" class="font-extrabold">0</span>
             </div>
             <div class="px-3.5 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 flex items-center justify-between text-xs">
-              <span class="text-stone-500">Báo cáo vi phạm</span>
+              <span class="text-stone-500">Báo cáo / Khiếu nại</span>
               <span id="stat-reports-count" class="font-extrabold text-rose-600">0</span>
             </div>
           </div>
@@ -452,7 +451,7 @@
             <button data-admin-tab="tab-user-reports" onclick="switchAdminTab('tab-user-reports')" class="admin-tab-btn shrink-0 w-auto lg:w-full px-4 py-3 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold flex items-center justify-between gap-3 transition-all">
               <i class="fa-solid fa-flag w-4 text-center shrink-0 text-rose-500"></i>
               <span class="text-right ml-auto flex items-center justify-end gap-2">
-                <span>Người dùng báo cáo</span>
+                <span>Báo cáo &amp; Gỡ khoá</span>
                 <span id="admin-tab-report-badge" class="hidden px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">0</span>
               </span>
             </button>
@@ -640,8 +639,28 @@
             </div>
           </div>
 
-          <!-- TAB 4: ACCOUNT MANAGER -->
+          <!-- TAB 4: ACCOUNT MANAGER (GUEST + ADMIN ACCOUNTS) -->
           <div id="tab-account-manager" class="admin-tab-panel hidden space-y-6">
+            <!-- Admin Account Management -->
+            <div class="rounded-3xl bg-emerald-500/5 dark:bg-emerald-500/10 border border-emerald-500/25 p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-serif text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-user-shield text-emerald-600 dark:text-emerald-400"></i>
+                    <span>Quản lý Admin Account</span>
+                  </h3>
+                  <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">Mặc định: <strong>Phelan Amity (Owner)</strong> — không thể xóa. Admin mới tạo sẽ tự cấp Recovery Key theo định dạng <code class="font-mono font-bold text-rose-600 dark:text-rose-400">ADMINUSERNAME-PHELANSPACEXXX</code>.</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold font-mono" id="admin-next-rcv-preview">Tiếp theo: #001</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input id="admin-new-sub-user" type="text" placeholder="Username Admin mới *" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+                <input id="admin-new-sub-pass" type="password" placeholder="Password *" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+                <button type="button" onclick="adminCreateSubAdmin()" class="py-2.5 px-4 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 transition-all">Tạo Admin Account</button>
+              </div>
+              <div id="console-admin-accounts-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+            </div>
+
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
               <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
                 <h3 class="font-serif text-lg font-bold">Guest Account</h3>
@@ -666,13 +685,31 @@
             </div>
           </div>
 
-          <!-- TAB 5: USER REPORTS -->
-          <div id="tab-user-reports" class="admin-tab-panel hidden space-y-4">
-            <div class="flex justify-between items-center">
-              <h3 class="font-serif text-xl font-bold">Người dùng báo cáo</h3>
-              <button type="button" onclick="adminClearAllReports()" class="px-3.5 py-2 rounded-xl bg-stone-200 dark:bg-neutral-800 text-xs font-bold">Xóa tất cả</button>
+          <!-- TAB 5: USER REPORTS, PUNISHMENT HISTORY & UNBAN APPEALS -->
+          <div id="tab-user-reports" class="admin-tab-panel hidden space-y-6">
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <h3 class="font-serif text-xl font-bold">Người dùng báo cáo</h3>
+                <button type="button" onclick="adminClearAllReports()" class="px-3.5 py-2 rounded-xl bg-stone-200 dark:bg-neutral-800 text-xs font-bold">Xóa tất cả</button>
+              </div>
+              <div id="console-user-reports-list" class="space-y-3"></div>
             </div>
-            <div id="console-user-reports-list" class="space-y-3"></div>
+
+            <div class="pt-4 border-t border-stone-200/70 dark:border-neutral-800 space-y-3">
+              <h3 class="font-serif text-xl font-bold flex items-center gap-2">
+                <i class="fa-solid fa-scale-balanced text-amber-500"></i>
+                <span>Yêu cầu gỡ khoá tài khoản (48–72h)</span>
+              </h3>
+              <div id="console-unban-appeals-list" class="space-y-3"></div>
+            </div>
+
+            <div class="pt-4 border-t border-stone-200/70 dark:border-neutral-800 space-y-3">
+              <h3 class="font-serif text-xl font-bold flex items-center gap-2">
+                <i class="fa-solid fa-gavel text-rose-500"></i>
+                <span>Lịch sử xử phạt trên hệ thống</span>
+              </h3>
+              <div id="console-punishment-history-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+            </div>
           </div>
 
           <!-- TAB 6: PORTFOLIO & ABOUT -->
@@ -762,7 +799,7 @@
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
               <div class="space-y-6">
                 <div class="rounded-3xl bg-stone-50 dark:bg-neutral-800/50 border border-stone-200/70 dark:border-neutral-700/70 p-5 space-y-4">
-                  <h3 class="font-serif text-lg font-bold">Tài khoản Admin &amp; Recovery Key</h3>
+                  <h3 class="font-serif text-lg font-bold">Tài khoản Admin hiện tại &amp; Recovery Key</h3>
                   <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2">
                     <div class="text-xs font-bold text-amber-700 dark:text-amber-300">Mã Recovery Key hiện tại:</div>
                     <div class="flex items-center justify-between gap-2">
@@ -907,13 +944,13 @@
         </div>
 
         <div id="guest-login-box" class="space-y-3">
-          <input id="guest-login-user" type="text" autocomplete="off" data-login-autocomplete="username" onkeyup="if(event.key==='Enter') document.getElementById('guest-login-pass').focus()" placeholder="Tên đăng nhập (username)..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
+          <input id="guest-login-user" type="text" disabled autocomplete="off" data-login-autocomplete="username" onkeyup="if(event.key==='Enter') document.getElementById('guest-login-pass').focus()" placeholder="Tên đăng nhập (username)..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
           <div class="relative">
-            <input id="guest-login-pass" type="text" autocomplete="off" data-login-type="password" data-login-autocomplete="current-password" onkeyup="handlePasswordKeyEvents(event, 'guest-login-caps', submitGuestLogin)" placeholder="Mật khẩu..." class="w-full pl-4 pr-11 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
+            <input id="guest-login-pass" type="text" disabled autocomplete="off" data-login-type="password" data-login-autocomplete="current-password" onkeyup="handlePasswordKeyEvents(event, 'guest-login-caps', submitGuestLogin)" placeholder="Mật khẩu..." class="w-full pl-4 pr-11 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm focus:outline-none focus:border-rose-500">
             <button type="button" onclick="toggleSecretFieldVisibility('guest-login-pass', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 p-1"><i class="fa-regular fa-eye text-sm"></i></button>
           </div>
           <p id="guest-login-caps" class="hidden text-[11px] font-bold text-amber-600 dark:text-amber-400"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Đang bật phím Caps Lock</p>
-          <p id="guest-auth-error" class="hidden text-xs font-bold text-rose-600"></p>
+          <div id="guest-auth-error" class="hidden text-xs font-bold text-rose-600 space-y-2"></div>
           <button onclick="submitGuestLogin()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold hover:bg-rose-700 shadow-md">Đăng nhập Guest</button>
           <div class="text-center pt-1">
             <button type="button" onclick="redirectToSendOtp('reset')" class="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">
@@ -928,20 +965,20 @@
             <div class="flex-1 min-w-0 space-y-1.5">
               <div class="text-[11px] font-bold text-stone-600 dark:text-stone-300">Ảnh đại diện (không bắt buộc)</div>
               <div class="flex gap-1.5">
-                <input id="guest-reg-avatar" type="text" oninput="previewGuestRegAvatar(this.value)" placeholder="Dán link ảnh hoặc chọn tệp..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-[11px]">
+                <input id="guest-reg-avatar" type="text" disabled oninput="previewGuestRegAvatar(this.value)" placeholder="Dán link ảnh hoặc chọn tệp..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-[11px]">
                 <label class="px-2.5 py-1.5 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-[11px] font-bold cursor-pointer shrink-0">Đổi ảnh<input type="file" accept="image/*" class="hidden" onchange="handleDirectMediaUpload(event, 'guest-reg-avatar', previewGuestRegAvatar)"></label>
               </div>
             </div>
           </div>
-          <input id="guest-reg-name" type="text" placeholder="Họ và tên *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
-          <input id="guest-reg-user" type="text" placeholder="Tên đăng nhập (username, viết liền không dấu) *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
-          <input id="guest-reg-email" type="email" placeholder="Email *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+          <input id="guest-reg-name" type="text" disabled placeholder="Họ và tên *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+          <input id="guest-reg-user" type="text" disabled placeholder="Tên đăng nhập (username, viết liền không dấu) *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+          <input id="guest-reg-email" type="email" disabled placeholder="Email *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
           <div class="relative">
-            <input id="guest-reg-pass" type="text" autocomplete="off" data-login-type="password" data-login-autocomplete="new-password" onkeyup="handlePasswordKeyEvents(event, 'guest-reg-caps')" placeholder="Mật khẩu *" class="w-full pl-4 pr-11 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+            <input id="guest-reg-pass" type="text" disabled autocomplete="off" data-login-type="password" data-login-autocomplete="new-password" onkeyup="handlePasswordKeyEvents(event, 'guest-reg-caps')" placeholder="Mật khẩu *" class="w-full pl-4 pr-11 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
             <button type="button" onclick="toggleSecretFieldVisibility('guest-reg-pass', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 p-1"><i class="fa-regular fa-eye text-sm"></i></button>
           </div>
           <div class="relative">
-            <input id="guest-reg-confirm-pass" type="text" autocomplete="off" data-login-type="password" data-login-autocomplete="new-password" onkeyup="handlePasswordKeyEvents(event, 'guest-reg-caps', submitGuestRegister)" placeholder="Xác nhận mật khẩu *" class="w-full pl-4 pr-11 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+            <input id="guest-reg-confirm-pass" type="text" disabled autocomplete="off" data-login-type="password" data-login-autocomplete="new-password" onkeyup="handlePasswordKeyEvents(event, 'guest-reg-caps', submitGuestRegister)" placeholder="Xác nhận mật khẩu *" class="w-full pl-4 pr-11 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
             <button type="button" onclick="toggleSecretFieldVisibility('guest-reg-confirm-pass', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 p-1"><i class="fa-regular fa-eye text-sm"></i></button>
           </div>
           <p id="guest-reg-caps" class="hidden text-[11px] font-bold text-amber-600 dark:text-amber-400"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Đang bật phím Caps Lock</p>
@@ -956,11 +993,11 @@
           <span class="text-[11px] font-bold text-amber-600 dark:text-amber-400">Guest tự do</span>
         </div>
         <div class="space-y-2.5 max-h-[58vh] overflow-y-auto pr-1">
-          <input id="fg-fullname" type="text" placeholder="Họ và tên *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
-          <input id="fg-nickname" type="text" placeholder="Nickname *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
-          <input id="fg-email" type="email" placeholder="Email *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
-          <input id="fg-phone" type="tel" placeholder="Số điện thoại *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
-          <input id="fg-citizen-id" type="text" onkeyup="if(event.key==='Enter') submitFreeGuestDeclaration()" placeholder="Số định danh cá nhân (CCCD) *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+          <input id="fg-fullname" type="text" disabled placeholder="Họ và tên *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+          <input id="fg-nickname" type="text" disabled placeholder="Nickname *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+          <input id="fg-email" type="email" disabled placeholder="Email *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+          <input id="fg-phone" type="tel" disabled placeholder="Số điện thoại *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+          <input id="fg-citizen-id" type="text" disabled onkeyup="if(event.key==='Enter') submitFreeGuestDeclaration()" placeholder="Số định danh cá nhân (CCCD) *" class="w-full px-4 py-2.5 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
           <p id="fg-error" class="hidden text-xs font-bold text-rose-600"></p>
           <button onclick="submitFreeGuestDeclaration()" class="w-full py-3 rounded-2xl bg-amber-600 text-white text-xs sm:text-sm font-extrabold hover:bg-amber-700">Tiếp tục xác nhận</button>
         </div>
@@ -972,9 +1009,9 @@
           <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Quản trị viên</span>
         </div>
         <div id="admin-login-subform" class="space-y-3">
-          <input id="admin-login-user" type="text" autocomplete="off" data-login-autocomplete="username" onkeyup="if(event.key==='Enter') document.getElementById('admin-login-pass').focus()" placeholder="Tên đăng nhập Admin..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+          <input id="admin-login-user" type="text" disabled autocomplete="off" data-login-autocomplete="username" onkeyup="if(event.key==='Enter') document.getElementById('admin-login-pass').focus()" placeholder="Tên đăng nhập Admin..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
           <div class="relative">
-            <input id="admin-login-pass" type="text" autocomplete="off" data-login-type="password" data-login-autocomplete="current-password" onkeyup="handlePasswordKeyEvents(event, 'admin-login-caps', submitAdminLogin)" placeholder="Mật khẩu Admin..." class="w-full pl-4 pr-11 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
+            <input id="admin-login-pass" type="text" disabled autocomplete="off" data-login-type="password" data-login-autocomplete="current-password" onkeyup="handlePasswordKeyEvents(event, 'admin-login-caps', submitAdminLogin)" placeholder="Mật khẩu Admin..." class="w-full pl-4 pr-11 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs sm:text-sm">
             <button type="button" onclick="toggleSecretFieldVisibility('admin-login-pass', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 p-1"><i class="fa-regular fa-eye text-sm"></i></button>
           </div>
           <p id="admin-login-caps" class="hidden text-[11px] font-bold text-amber-600 dark:text-amber-400"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Đang bật phím Caps Lock</p>
@@ -983,13 +1020,52 @@
           <div class="text-center pt-1"><button type="button" onclick="toggleAdminRecoveryForm(true)" class="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">Quên mật khẩu Admin? Khôi phục bằng Recovery Key</button></div>
         </div>
         <div id="admin-recovery-subform" class="hidden space-y-3">
-          <input id="admin-rcv-key-input" type="password" placeholder="Nhập mã Recovery Key..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 font-mono text-xs">
-          <input id="admin-rcv-newpass" type="password" placeholder="Mật khẩu mới..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs">
-          <input id="admin-rcv-confirmpass" type="password" onkeyup="if(event.key==='Enter') submitAdminRecoveryReset()" placeholder="Xác nhận mật khẩu mới..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs">
+          <input id="admin-rcv-key-input" type="text" disabled data-login-type="password" placeholder="Nhập mã Recovery Key..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 font-mono text-xs">
+          <input id="admin-rcv-newpass" type="text" disabled data-login-type="password" placeholder="Mật khẩu mới..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs">
+          <input id="admin-rcv-confirmpass" type="text" disabled data-login-type="password" onkeyup="if(event.key==='Enter') submitAdminRecoveryReset()" placeholder="Xác nhận mật khẩu mới..." class="w-full px-4 py-3 rounded-2xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-xs">
           <p id="admin-rcv-error" class="hidden text-xs font-bold text-rose-600"></p>
           <button onclick="submitAdminRecoveryReset()" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-xs font-extrabold">Xác nhận đặt lại mật khẩu mới</button>
           <div class="text-center"><button type="button" onclick="toggleAdminRecoveryForm(false)" class="text-xs font-bold text-stone-500 hover:underline">Quay lại đăng nhập Admin</button></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== UNBAN APPEAL MODAL ==================== -->
+  <div id="unban-appeal-modal" class="hidden fixed inset-0 z-[129] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-[2.25rem] bg-white dark:bg-neutral-900 border border-amber-500/35 p-6 shadow-2xl space-y-4 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeUnbanAppealModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-stone-100 dark:bg-neutral-800 text-stone-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      <div class="space-y-1 pr-8">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Hỗ trợ tài khoản</span>
+        <h3 class="font-serif text-xl sm:text-2xl font-bold">Yêu cầu gỡ khoá tài khoản</h3>
+        <p class="text-xs text-stone-500 dark:text-stone-400">Vui lòng điền đầy đủ thông tin. Admin sẽ kiểm tra lịch sử vi phạm trong vòng <strong>48 đến 72 giờ</strong> và phản hồi qua email thủ công.</p>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div class="space-y-1">
+          <label class="font-bold">Username *</label>
+          <input id="appeal-username" type="text" placeholder="Nhập username của bạn..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700">
+        </div>
+        <div class="space-y-1">
+          <label class="font-bold">Email liên hệ *</label>
+          <input id="appeal-email" type="email" placeholder="Email để Admin gửi thông báo..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700">
+        </div>
+        <div class="space-y-1">
+          <label class="font-bold">Chọn lỗi vi phạm có trên hệ thống *</label>
+          <select id="appeal-violation-select" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700"></select>
+        </div>
+        <div class="space-y-1">
+          <label class="font-bold">Lý do yêu cầu gỡ tài khoản bị khoá? *</label>
+          <textarea id="appeal-reason" rows="3" placeholder="Trình bày rõ lý do..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700"></textarea>
+        </div>
+        <div class="space-y-1">
+          <label class="font-bold">Lời cam kết không tái phạm sau khi gỡ chặn *</label>
+          <textarea id="appeal-commitment" rows="2" placeholder="Tôi cam kết..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700"></textarea>
+        </div>
+        <p id="appeal-error" class="hidden font-bold text-rose-600"></p>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closeUnbanAppealModal()" class="px-4 py-2.5 rounded-xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold">Hủy</button>
+        <button type="button" onclick="submitUnbanAppeal()" class="px-5 py-2.5 rounded-xl bg-amber-600 text-white text-xs font-extrabold hover:bg-amber-700">Gửi yêu cầu gỡ khoá</button>
       </div>
     </div>
   </div>
@@ -1157,6 +1233,16 @@
     const DISMISSED_ANN_KEY = 'phelan_dismissed_announcement_id';
     const IDLE_TIMEOUT_MS = 60 * 60 * 1000;
 
+    const VIEW_URL_MAP = {
+      'view-home': '#home',
+      'view-news': '#news',
+      'view-portfolio': '#portfolio',
+      'view-diary': '#secret-diary',
+      'view-about': '#about',
+      'view-admin-console': '#admin'
+    };
+    const HASH_TO_VIEW = Object.fromEntries(Object.entries(VIEW_URL_MAP).map(([k, v]) => [v, k]));
+
     const LOADING_QUOTES = [
       '“Hãy nhìn sâu vào thiên nhiên, rồi bạn sẽ hiểu mọi thứ rõ ràng hơn.” — Albert Einstein',
       '“Thiên nhiên không vội vàng, nhưng mọi thứ đều được hoàn thành.” — Lão Tử',
@@ -1189,10 +1275,11 @@
     let currentViewId = 'view-home', activeAdminTabId = 'tab-home-settings';
     let lastActivityTimestamp = Date.now(), eventsCountdownTimer = null;
     let currentUser = null, isDiaryUnlocked = false;
-    let activeNewsTag = 'Tất cả', activePortfolioTag = 'Tất cả';
+    let activeNewsTag = 'For you', activePortfolioTag = '';
     let selectedAnnRepeatMode = '4', pendingFreeGuestData = null;
-    let activeReportTarget = null, activePunishTarget = null;
+    let activeReportTarget = null, activePunishTarget = null, activePunishLabel = '';
     let pendingUploadMedia = { news: [], portfolio: [], diary: [] };
+    let pendingCommentMedia = {};
     let lightboxState = { items: [], index: 0, zoom: 1 };
     let guestReadLogIds = [];
     let adminReadLogIds = [];
@@ -1233,7 +1320,21 @@
         customPlatforms: []
       }
     };
+
+    // Multi-admin account list (Owner cannot be deleted)
+    let adminAccounts = [
+      {
+        username: 'phelanamity',
+        displayName: 'Phelan Amity',
+        password: '25012008phelanamity!@@!',
+        role: 'owner',
+        recoveryKey: 'PHELAN-RCV-2008-AMITY',
+        createdAt: new Date().toISOString()
+      }
+    ];
+    let adminRecoveryCounter = 1; // Starts at 001 -> ADMINUSERNAME-PHELANSPACE001
     let adminCredentials = { username: 'phelanamity', password: '25012008phelanamity!@@!', recoveryKey: 'PHELAN-RCV-2008-AMITY' };
+
     let newsPosts = [{
       id: 'news_welcome_1',
       title: 'Chào mừng đến với Bảng tin của Phelan Amity',
@@ -1260,7 +1361,7 @@
       createdAt: new Date().toISOString()
     }];
     let diaryKeys = ['PHELAN2026'];
-    let guestAccounts = [], freeGuestHistory = [], userReports = [], userPunishments = [], activityLogs = [];
+    let guestAccounts = [], freeGuestHistory = [], userReports = [], userPunishments = [], punishmentHistory = [], unbanAppeals = [], guestNotifications = [], activityLogs = [];
 
     /* ==================== UTILITY HELPERS ==================== */
     function escapeHtml(v) {
@@ -1285,6 +1386,12 @@
     function formatDurationSec(sec) {
       sec = Math.max(0, Math.floor(sec || 0));
       return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+    }
+    function penaltyLevelLabel(level) {
+      if (level === 'mute') return 'Cấm chat';
+      if (level === 'temp_ban') return 'Tạm khoá tài khoản';
+      if (level === 'perm_ban') return 'Khoá vĩnh viễn';
+      return level;
     }
     function copyTextToClipboard(text) {
       if (navigator.clipboard?.writeText) {
@@ -1312,6 +1419,26 @@
       const now = Date.now();
       return userPunishments.find(p => p.actorKey === actorKey && (p.level === 'perm_ban' || (p.expiresAt && p.expiresAt > now))) || null;
     }
+
+    /* ==================== GUEST NOTIFICATIONS (FIX #3) ==================== */
+    function addGuestNotification({ type, targetUsername = 'all', title, message }) {
+      guestNotifications.unshift({
+        id: 'gn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        type, // 'new_post' | 'reply' | 'punish'
+        targetUsername, // 'all' or specific username
+        title,
+        message,
+        createdAt: new Date().toISOString()
+      });
+      if (guestNotifications.length > 100) guestNotifications.length = 100;
+      persistLocalState();
+      updateNotifBadge();
+    }
+    function getVisibleGuestNotifications() {
+      if (!currentUser || currentUser.role === 'admin') return [];
+      const myUser = (currentUser.username || currentUser.nickname || '').toLowerCase();
+      return guestNotifications.filter(n => n.targetUsername === 'all' || (n.targetUsername || '').toLowerCase() === myUser);
+    }
     function updateNotifBadge() {
       const badge = document.getElementById('notif-unread-badge');
       if (!badge) return;
@@ -1320,8 +1447,9 @@
         badge.textContent = '0';
         return;
       }
-      const readList = currentUser.role === 'admin' ? adminReadLogIds : guestReadLogIds;
-      const unreadCount = activityLogs.filter(l => !readList.includes(l.id)).length;
+      const unreadCount = currentUser.role === 'admin'
+        ? activityLogs.filter(l => !adminReadLogIds.includes(l.id)).length
+        : getVisibleGuestNotifications().filter(n => !guestReadLogIds.includes(n.id)).length;
       badge.textContent = unreadCount > 99 ? '99+' : String(unreadCount);
       badge.classList.toggle('hidden', unreadCount === 0);
     }
@@ -1340,13 +1468,11 @@
           <p class="text-xs sm:text-sm font-semibold text-stone-600 dark:text-stone-300">Vui lòng đăng nhập để xem các thông tin cập nhật mới nhất.</p>
           <button type="button" onclick="closeNotificationModal();openAuthModal();" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700">Đăng nhập ngay</button>
         </div>`;
-      } else {
-        const isAdmin = currentUser.role === 'admin';
-        if (titleEl) titleEl.textContent = isAdmin ? 'Lịch sử hoạt động (Admin)' : 'Thông báo của bạn';
+      } else if (currentUser.role === 'admin') {
+        if (titleEl) titleEl.textContent = 'Lịch sử hoạt động (Admin)';
         actionsEl?.classList.remove('hidden');
-        const readList = isAdmin ? adminReadLogIds : guestReadLogIds;
         listEl.innerHTML = activityLogs.map(l => {
-          const isUnread = !readList.includes(l.id);
+          const isUnread = !adminReadLogIds.includes(l.id);
           return `
             <div class="p-3 rounded-2xl border text-xs flex items-start justify-between gap-2 ${isUnread ? 'bg-rose-500/10 border-rose-500/30' : 'bg-stone-50 dark:bg-neutral-800/60 border-stone-200 dark:border-neutral-700 opacity-80'}">
               <div class="min-w-0">
@@ -1356,8 +1482,27 @@
               <span class="text-[10px] text-stone-400 shrink-0">${formatTimeAgo(l.createdAt)}</span>
             </div>`;
         }).join('') || `<div class="text-xs text-stone-400 text-center py-6">Chưa có thông báo nào.</div>`;
+      } else {
+        if (titleEl) titleEl.textContent = 'Thông báo dành cho Guest';
+        actionsEl?.classList.remove('hidden');
+        const items = getVisibleGuestNotifications();
+        listEl.innerHTML = items.map(n => {
+          const isUnread = !guestReadLogIds.includes(n.id);
+          const iconCls = n.type === 'new_post' ? 'fa-newspaper text-sky-500' : n.type === 'reply' ? 'fa-reply text-emerald-500' : 'fa-gavel text-rose-500';
+          return `
+            <div class="p-3.5 rounded-2xl border text-xs flex items-start justify-between gap-2.5 ${isUnread ? 'bg-rose-500/10 border-rose-500/30' : 'bg-stone-50 dark:bg-neutral-800/60 border-stone-200 dark:border-neutral-700 opacity-80'}">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <i class="fa-solid ${iconCls} mt-0.5 shrink-0"></i>
+                <div class="min-w-0">
+                  <div class="font-bold">${escapeHtml(n.title)}</div>
+                  <div class="text-stone-600 dark:text-stone-300 mt-0.5 leading-relaxed">${escapeHtml(n.message)}</div>
+                  <div class="text-[10px] text-stone-400 mt-1">${escapeHtml(formatExactDateTime(n.createdAt))}</div>
+                </div>
+              </div>
+              <span class="text-[10px] text-stone-400 shrink-0">${formatTimeAgo(n.createdAt)}</span>
+            </div>`;
+        }).join('') || `<div class="text-xs text-stone-400 text-center py-6">Chưa có thông báo nào dành cho bạn.</div>`;
       }
-
       modal.classList.remove('hidden');
     };
     window.closeNotificationModal = function() {
@@ -1368,7 +1513,7 @@
       if (currentUser.role === 'admin') {
         adminMarkAllLogsRead();
       } else {
-        guestReadLogIds = activityLogs.map(l => l.id);
+        guestReadLogIds = [...new Set([...guestReadLogIds, ...getVisibleGuestNotifications().map(n => n.id)])];
         try { localStorage.setItem('phelan_guest_read_logs_v1', JSON.stringify(guestReadLogIds)); } catch {}
         updateNotifBadge();
       }
@@ -1379,15 +1524,17 @@
       if (currentUser.role === 'admin') {
         adminClearActivityLogs();
       } else {
-        guestReadLogIds = activityLogs.map(l => l.id);
+        guestReadLogIds = [...new Set([...guestReadLogIds, ...getVisibleGuestNotifications().map(n => n.id)])];
         try { localStorage.setItem('phelan_guest_read_logs_v1', JSON.stringify(guestReadLogIds)); } catch {}
         updateNotifBadge();
-        showToast('Đã ẩn toàn bộ thông báo cũ.', 'info');
+        showToast('Đã đánh dấu ẩn các thông báo cũ.', 'info');
       }
       openNotificationModal();
     };
+
     function updateReportBadges() {
-      const count = userReports.length;
+      const pendingAppeals = unbanAppeals.filter(a => a.status === 'pending').length;
+      const count = userReports.length + pendingAppeals;
       const statEl = document.getElementById('stat-reports-count');
       if (statEl) statEl.textContent = String(count);
       const tabBadge = document.getElementById('admin-tab-report-badge');
@@ -1405,6 +1552,11 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) adminReadLogIds = parsed;
+        }
+        const gRaw = localStorage.getItem('phelan_guest_read_logs_v1');
+        if (gRaw) {
+          const gp = JSON.parse(gRaw);
+          if (Array.isArray(gp)) guestReadLogIds = gp;
         }
       } catch {}
     }
@@ -1519,8 +1671,10 @@
     function persistLocalState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          siteSettings, adminCredentials, newsPosts, portfolioItems, diaryEntries, diaryKeys,
-          guestAccounts, freeGuestHistory, userReports, userPunishments, activityLogs
+          siteSettings, adminCredentials, adminAccounts, adminRecoveryCounter,
+          newsPosts, portfolioItems, diaryEntries, diaryKeys,
+          guestAccounts, freeGuestHistory, userReports, userPunishments,
+          punishmentHistory, unbanAppeals, guestNotifications, activityLogs
         }));
       } catch {}
     }
@@ -1539,6 +1693,8 @@
           };
         }
         if (p.adminCredentials) adminCredentials = { ...adminCredentials, ...p.adminCredentials };
+        if (Array.isArray(p.adminAccounts) && p.adminAccounts.length) adminAccounts = p.adminAccounts;
+        if (typeof p.adminRecoveryCounter === 'number' && p.adminRecoveryCounter >= 1) adminRecoveryCounter = p.adminRecoveryCounter;
         if (Array.isArray(p.newsPosts)) newsPosts = p.newsPosts;
         if (Array.isArray(p.portfolioItems)) portfolioItems = p.portfolioItems;
         if (Array.isArray(p.diaryEntries)) diaryEntries = p.diaryEntries;
@@ -1547,6 +1703,9 @@
         if (Array.isArray(p.freeGuestHistory)) freeGuestHistory = p.freeGuestHistory;
         if (Array.isArray(p.userReports)) userReports = p.userReports;
         if (Array.isArray(p.userPunishments)) userPunishments = p.userPunishments;
+        if (Array.isArray(p.punishmentHistory)) punishmentHistory = p.punishmentHistory;
+        if (Array.isArray(p.unbanAppeals)) unbanAppeals = p.unbanAppeals;
+        if (Array.isArray(p.guestNotifications)) guestNotifications = p.guestNotifications;
         if (Array.isArray(p.activityLogs)) activityLogs = p.activityLogs;
       } catch {}
     }
@@ -1571,6 +1730,7 @@
       if (!supabaseClient || !isSupabaseReady) { showToast('Đã lưu cục bộ (chưa kết nối Supabase).', 'info'); return; }
       await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
       await supabaseUpsertRecord('simbu_meta', 'admin_credentials', adminCredentials);
+      await supabaseUpsertRecord('simbu_meta', 'admin_accounts', { adminAccounts, adminRecoveryCounter });
       for (const p of newsPosts) await supabaseUpsertRecord('simbu_news', p.id, p);
       for (const g of guestAccounts) await supabaseUpsertRecord('simbu_guests', g.username, g);
       showToast('Đã lưu & đồng bộ toàn bộ dữ liệu lên Supabase!', 'success');
@@ -1589,6 +1749,9 @@
           };
         } else if (row.collection === 'simbu_meta' && row.item_id === 'admin_credentials') {
           adminCredentials = { ...adminCredentials, ...row.data };
+        } else if (row.collection === 'simbu_meta' && row.item_id === 'admin_accounts') {
+          if (Array.isArray(row.data.adminAccounts) && row.data.adminAccounts.length) adminAccounts = row.data.adminAccounts;
+          if (typeof row.data.adminRecoveryCounter === 'number') adminRecoveryCounter = row.data.adminRecoveryCounter;
         } else if (row.collection === 'simbu_guests') guests.push(row.data);
         else if (row.collection === 'simbu_news') news.push(row.data);
       });
@@ -1624,7 +1787,6 @@
         matrixRainResizeHandler = null;
       }
     }
-
     function startMatrixRain() {
       const overlay = document.getElementById('matrix-boot-overlay');
       const canvas = document.getElementById('matrix-rain-canvas');
@@ -1636,7 +1798,6 @@
       const fontSize = 15;
       let columns = 0;
       let drops = [];
-
       const resizeCanvas = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const w = overlay.clientWidth || window.innerWidth;
@@ -1647,7 +1808,6 @@
         columns = Math.max(1, Math.floor(w / fontSize));
         drops = Array.from({ length: columns }, (_, i) => drops[i] ?? Math.random() * -40);
       };
-
       resizeCanvas();
       matrixRainResizeHandler = resizeCanvas;
       window.addEventListener('resize', matrixRainResizeHandler);
@@ -1664,17 +1824,14 @@
         ctx.font = `700 ${fontSize}px "JetBrains Mono", monospace`;
         for (let i = 0; i < drops.length; i++) {
           const glyph = MATRIX_GLYPHS[Math.floor(Math.random() * MATRIX_GLYPHS.length)];
-          const x = i * fontSize;
-          const y = drops[i] * fontSize;
           ctx.fillStyle = i % 7 === 0 ? '#a7f3d0' : '#10b981';
-          ctx.fillText(glyph, x, y);
-          if (y > h && Math.random() > 0.972) drops[i] = 0;
+          ctx.fillText(glyph, i * fontSize, drops[i] * fontSize);
+          if (drops[i] * fontSize > h && Math.random() > 0.972) drops[i] = 0;
           drops[i] += 0.65 + Math.random() * 0.55;
         }
       };
       matrixRainAnimId = requestAnimationFrame(renderFrame);
     }
-
     function runMatrixBootSequence(options = {}) {
       const {
         modeBadge = 'SYSTEM BOOT // INITIALIZING',
@@ -1684,7 +1841,6 @@
         durationMs = 1150,
         onComplete = null
       } = options;
-
       const overlay = document.getElementById('matrix-boot-overlay');
       if (!overlay) { onComplete?.(); return; }
 
@@ -1695,7 +1851,6 @@
       detectedEl.classList.toggle('hidden', !detectedText);
       document.getElementById('matrix-progress-bar').style.width = '0%';
       document.getElementById('matrix-percent-text').textContent = '0%';
-
       overlay.classList.remove('hidden');
       startMatrixRain();
 
@@ -1706,10 +1861,8 @@
         document.getElementById('matrix-progress-bar').style.width = `${pct}%`;
         document.getElementById('matrix-percent-text').textContent = `${pct}%`;
         document.getElementById('matrix-log-line').textContent = logs[Math.min(logs.length - 1, Math.floor(progress * logs.length))];
-
-        if (progress < 1) {
-          requestAnimationFrame(step);
-        } else {
+        if (progress < 1) requestAnimationFrame(step);
+        else {
           setTimeout(() => {
             stopMatrixRain();
             overlay.classList.add('hidden');
@@ -1720,11 +1873,10 @@
       requestAnimationFrame(step);
     }
 
-    /* ==================== 2. ANNOUNCEMENT SYSTEM (POPUP + MARQUEE) ==================== */
+    /* ==================== 2. ANNOUNCEMENT SYSTEM ==================== */
     function renderAnnouncementMarquee() {
-      const bar = document.getElementById('home-general-announcement-bar');
       const track = document.getElementById('home-announcement-marquee-track');
-      if (!bar || !track) return;
+      if (!track) return;
       const ann = siteSettings.announcement || {};
       const title = ann.title || 'Chào mừng bạn ghé thăm Phelan Amity';
       const speed = Math.max(5, Math.min(60, Number(ann.marqueeSpeed) || 18));
@@ -1733,21 +1885,17 @@
       track.style.setProperty('--marquee-duration', `${speed}s`);
       track.innerHTML = itemsHtml + itemsHtml;
     }
-
     window.openAnnouncementModal = function(forceShow = false) {
       const ann = siteSettings.announcement || {};
       if (!forceShow) {
         if (!ann.enabled) return;
-        try {
-          if (localStorage.getItem(DISMISSED_ANN_KEY) === ann.id) return;
-        } catch {}
+        try { if (localStorage.getItem(DISMISSED_ANN_KEY) === ann.id) return; } catch {}
       }
       const iconBox = document.getElementById('ann-modal-icon-box');
       const iconEl = document.getElementById('ann-modal-icon');
       const style = ANN_ICON_STYLES[ann.iconType] || ANN_ICON_STYLES.info;
-      if (ann.iconType === 'none') {
-        iconBox.classList.add('hidden');
-      } else {
+      if (ann.iconType === 'none') iconBox.classList.add('hidden');
+      else {
         iconBox.className = `w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 ${style.cls}`;
         iconEl.className = style.icon;
         iconBox.classList.remove('hidden');
@@ -1756,7 +1904,6 @@
       document.getElementById('ann-modal-content').textContent = ann.content || '';
       document.getElementById('announcement-popup-modal').classList.remove('hidden');
     };
-
     window.closeAnnouncementModal = function(dontShowAgain = false) {
       if (dontShowAgain && siteSettings.announcement?.id) {
         try { localStorage.setItem(DISMISSED_ANN_KEY, siteSettings.announcement.id); } catch {}
@@ -1764,13 +1911,11 @@
       }
       document.getElementById('announcement-popup-modal').classList.add('hidden');
     };
-
     window.syncAnnSpeedInputs = function(val) {
       const v = Math.max(5, Math.min(60, Number(val) || 18));
       document.getElementById('admin-ann-speed-num').value = v;
       document.getElementById('admin-ann-speed-range').value = v;
     };
-
     window.selectAnnRepeatPreset = function(val) {
       selectedAnnRepeatMode = String(val);
       document.querySelectorAll('.ann-repeat-btn').forEach(btn => {
@@ -1779,7 +1924,6 @@
       });
       document.getElementById('admin-ann-repeat-custom-wrap').classList.toggle('hidden', selectedAnnRepeatMode !== 'custom');
     };
-
     window.saveAnnouncementSettings = async function() {
       const prevTitle = siteSettings.announcement?.title || '';
       const prevContent = siteSettings.announcement?.content || '';
@@ -1789,7 +1933,6 @@
         ? Math.max(1, Math.min(30, Number(document.getElementById('admin-ann-repeat-custom').value) || 4))
         : Number(selectedAnnRepeatMode) || 4;
       const changed = newTitle !== prevTitle || newContent !== prevContent;
-
       siteSettings.announcement = {
         enabled: document.getElementById('admin-ann-enabled').checked,
         id: changed ? 'ann_' + Date.now() : (siteSettings.announcement?.id || 'ann_default_1'),
@@ -1848,7 +1991,6 @@
       renderHomeEvents();
       eventsCountdownTimer = setInterval(renderHomeEvents, 1000);
     }
-
     function applySiteSettingsToDOM() {
       document.getElementById('home-hero-title').textContent = siteSettings.heroTitle;
       document.getElementById('home-hero-subtitle').textContent = siteSettings.heroSubtitle;
@@ -1866,7 +2008,7 @@
       renderHomeEvents();
     }
 
-    /* ==================== MEDIA UPLOAD (CLOUDINARY + FALLBACK) ==================== */
+    /* ==================== MEDIA UPLOAD ==================== */
     async function uploadFileToCloudinary(file, onProgress) {
       const cloudName = siteSettings.cloudName || SUPABASE_DEFAULT_CONFIG.cloudName;
       const preset = siteSettings.uploadPreset || SUPABASE_DEFAULT_CONFIG.uploadPreset;
@@ -1878,7 +2020,6 @@
       nameEl.textContent = file.name;
       pctEl.textContent = '10%';
       barEl.style.width = '10%';
-
       try {
         const fd = new FormData();
         fd.append('file', file);
@@ -1928,6 +2069,19 @@
       event.target.value = '';
       renderPendingMediaPreview(scope);
     };
+    window.handleCommentMediaUpload = async function(event, postId) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      if (!Array.isArray(pendingCommentMedia[postId])) pendingCommentMedia[postId] = [];
+      for (const file of files) {
+        const url = await uploadFileToCloudinary(file);
+        const type = file.type.startsWith('video') ? 'video' : 'image';
+        pendingCommentMedia[postId].push({ type, url, name: file.name });
+      }
+      event.target.value = '';
+      renderNews();
+      expandCommentBox(postId);
+    };
     function renderPendingMediaPreview(scope) {
       const box = document.getElementById(`${scope}-media-preview-list`);
       if (!box) return;
@@ -1946,20 +2100,20 @@
       renderPendingMediaPreview(scope);
     };
 
-    /* ==================== MEDIA GALLERY & LIGHTBOX ==================== */
+    /* ==================== MEDIA GALLERY & LIGHTBOX (FIX #4: 6-tile balanced grid) ==================== */
     function renderMediaGalleryHtml(items, groupId) {
       if (!Array.isArray(items) || !items.length) return '';
       const encoded = encodeURIComponent(JSON.stringify(items));
       const visualItems = items.map((m, i) => ({ m, i })).filter(x => x.m.type === 'image' || x.m.type === 'video');
       const otherItems = items.filter(m => m.type !== 'image' && m.type !== 'video');
-      const extraCount = Math.max(0, visualItems.length - 5);
-      const visibleVisual = visualItems.slice(0, 5);
+      const extraCount = Math.max(0, visualItems.length - 6);
+      const visibleVisual = visualItems.slice(0, 6);
 
       let html = '';
       if (visibleVisual.length) {
         const gridCols = visibleVisual.length === 1 ? 'grid-cols-1' : 'grid-cols-2';
         html += `<div class="grid ${gridCols} gap-2.5 pt-2">` + visibleVisual.map(({ m, i }, pos) => {
-          const isLastWithMore = pos === 4 && extraCount > 0;
+          const isLastWithMore = pos === 5 && extraCount > 0;
           const moreOverlay = isLastWithMore
             ? `<span class="absolute inset-0 bg-black/65 text-white font-extrabold text-sm sm:text-base flex items-center justify-center backdrop-blur-[1px]">+${extraCount} ảnh khác</span>`
             : '';
@@ -1979,8 +2133,8 @@
       }
       return html;
     }
+
     /* ==================== RICH TEXT & SHARE HELPERS ==================== */
-    let pendingCommentMedia = {};
     window.execRichCmd = function(cmd, value = null) {
       try { document.execCommand(cmd, false, value); } catch {}
     };
@@ -1994,9 +2148,7 @@
       const editor = document.getElementById('news-new-content-editor');
       if (editor) {
         editor.focus();
-        const safeUrl = escapeHtml(url);
-        const safeText = escapeHtml(text);
-        document.execCommand('insertHTML', false, `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeText}</a>&nbsp;`);
+        document.execCommand('insertHTML', false, `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text)}</a>&nbsp;`);
       }
       document.getElementById('admin-news-link-url').value = '';
       document.getElementById('admin-news-link-text').value = '';
@@ -2006,10 +2158,7 @@
       const editor = document.getElementById('news-new-content-editor');
       if (editor) {
         const links = editor.querySelectorAll('a');
-        if (links.length) {
-          links[links.length - 1].remove();
-          showToast('Đã xóa URL vừa chèn.', 'info');
-        }
+        if (links.length) { links[links.length - 1].remove(); showToast('Đã xóa URL vừa chèn.', 'info'); }
       }
       document.getElementById('admin-news-link-url').value = '';
       document.getElementById('admin-news-link-text').value = '';
@@ -2022,6 +2171,27 @@
         submitNewsComment(postId);
       }
     };
+    window.expandCommentBox = function(postId) {
+      document.getElementById(`comment-toolbar-${postId}`)?.classList.remove('hidden');
+    };
+    window.replyToComment = function(postId, targetName) {
+      expandCommentBox(postId);
+      const editor = document.getElementById(`comment-editor-${postId}`);
+      if (!editor) return;
+      editor.focus();
+      const mention = `@${targetName} `;
+      if (!editor.textContent.startsWith(mention)) {
+        editor.textContent = mention + editor.textContent;
+      }
+      // Move caret to end
+      const range = document.createRange();
+      const sel = window.getSelection();
+      range.selectNodeContents(editor);
+      range.collapse(false);
+      sel.removeAllRanges();
+      sel.addRange(range);
+    };
+
     window.openLightboxFromEncoded = function(encoded, index = 0) {
       try {
         const items = JSON.parse(decodeURIComponent(encoded));
@@ -2029,9 +2199,7 @@
         lightboxState = { items, index: Math.max(0, Math.min(index, items.length - 1)), zoom: 1 };
         renderLightboxContent();
         document.getElementById('lightbox-modal')?.classList.remove('hidden');
-      } catch {
-        showToast('Không thể mở xem trước tệp này.', 'error');
-      }
+      } catch { showToast('Không thể mở xem trước tệp này.', 'error'); }
     };
     function renderLightboxContent() {
       const { items, index, zoom } = lightboxState;
@@ -2042,18 +2210,14 @@
       document.getElementById('lightbox-zoom-label').textContent = `${Math.round(zoom * 100)}%`;
       document.getElementById('lightbox-prev-btn').classList.toggle('hidden', items.length <= 1);
       document.getElementById('lightbox-next-btn').classList.toggle('hidden', items.length <= 1);
-
       const container = document.getElementById('lightbox-media-container');
       const vidControls = document.getElementById('lightbox-video-controls');
       container.style.transform = `scale(${zoom})`;
-
       if (item.type === 'video') {
         vidControls.classList.remove('hidden');
         container.innerHTML = `<video id="lightbox-active-video" src="${escapeHtml(item.url)}" class="max-h-[76vh] max-w-[92vw] rounded-2xl shadow-2xl" playsinline></video>`;
         const vid = document.getElementById('lightbox-active-video');
-        vid.onloadedmetadata = () => {
-          document.getElementById('lb-vid-dur-time').textContent = formatDurationSec(vid.duration);
-        };
+        vid.onloadedmetadata = () => { document.getElementById('lb-vid-dur-time').textContent = formatDurationSec(vid.duration); };
         vid.ontimeupdate = () => {
           if (!vid.duration) return;
           document.getElementById('lb-vid-cur-time').textContent = formatDurationSec(vid.currentTime);
@@ -2093,26 +2257,17 @@
       const modal = document.getElementById('lightbox-modal');
       const btn = document.getElementById('lightbox-fullscreen-btn');
       if (!modal) return;
-      if (!document.fullscreenElement) {
-        modal.requestFullscreen?.().then(() => {
-          if (btn) btn.innerHTML = '<i class="fa-solid fa-compress"></i>';
-        }).catch(() => {});
-      } else {
-        document.exitFullscreen?.().then(() => {
-          if (btn) btn.innerHTML = '<i class="fa-solid fa-expand"></i>';
-        }).catch(() => {});
-      }
+      if (!document.fullscreenElement) modal.requestFullscreen?.().then(() => { if (btn) btn.innerHTML = '<i class="fa-solid fa-compress"></i>'; }).catch(() => {});
+      else document.exitFullscreen?.().then(() => { if (btn) btn.innerHTML = '<i class="fa-solid fa-expand"></i>'; }).catch(() => {});
     };
     window.lightboxToggleVideoPlay = function() {
       const vid = document.getElementById('lightbox-active-video');
       if (!vid) return;
-      if (vid.paused) vid.play().catch(() => {});
-      else vid.pause();
+      if (vid.paused) vid.play().catch(() => {}); else vid.pause();
     };
     window.lightboxSeekVideo = function(val) {
       const vid = document.getElementById('lightbox-active-video');
-      if (!vid || !vid.duration) return;
-      vid.currentTime = (Number(val) / 100) * vid.duration;
+      if (vid && vid.duration) vid.currentTime = (Number(val) / 100) * vid.duration;
     };
     window.lightboxSetVideoVolume = function(val) {
       const vid = document.getElementById('lightbox-active-video');
@@ -2126,28 +2281,19 @@
       const post = newsPosts.find(p => p.id === postId);
       if (!post) return;
       const sc = siteSettings.shareConfig || {};
-      const shareUrl = `${window.location.origin}${window.location.pathname}?post=${encodeURIComponent(postId)}`;
+      const shareUrl = `${window.location.origin}${window.location.pathname}?post=${encodeURIComponent(postId)}#news`;
       const title = post.title || 'Phelan Amity';
       document.getElementById('share-modal-post-title').textContent = 'Chia sẻ bài viết';
       document.getElementById('share-modal-og-title').textContent = title;
       document.getElementById('share-modal-og-url').textContent = shareUrl;
       const firstImg = (post.mediaItems || []).find(m => m.type === 'image')?.url;
       document.getElementById('share-modal-preview-img').src = firstImg || sc.defaultOgImage || siteSettings.heroImg;
-
       const btns = [];
       const pf = sc.platforms || {};
-      if (pf.copy !== false) {
-        btns.push(`<button type="button" onclick="copyTextToClipboard('${escapeHtml(shareUrl)}');showToast('Đã sao chép liên kết bài viết!','success');closeSharePostModal()" class="w-full py-2.5 px-4 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-bold flex items-center justify-center gap-2"><i class="fa-regular fa-copy"></i><span>Sao chép liên kết</span></button>`);
-      }
-      if (pf.facebook) {
-        btns.push(`<a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-2"><i class="fa-brands fa-facebook"></i><span>Facebook</span></a>`);
-      }
-      if (pf.instagram) {
-        btns.push(`<button type="button" onclick="copyTextToClipboard('${escapeHtml(shareUrl)}');showToast('Đã sao chép link để dán lên Instagram!','info');closeSharePostModal()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-fuchsia-600 to-amber-500 text-white text-xs font-bold flex items-center justify-center gap-2"><i class="fa-brands fa-instagram"></i><span>Instagram</span></button>`);
-      }
-      if (pf.threads) {
-        btns.push(`<a href="https://www.threads.net/intent/post?text=${encodeURIComponent(title + ' ' + shareUrl)}" target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-xl bg-neutral-900 dark:bg-neutral-800 border border-neutral-700 text-white text-xs font-bold flex items-center justify-center gap-2"><i class="fa-brands fa-threads"></i><span>Thread</span></a>`);
-      }
+      if (pf.copy !== false) btns.push(`<button type="button" onclick="copyTextToClipboard('${escapeHtml(shareUrl)}');showToast('Đã sao chép liên kết bài viết!','success');closeSharePostModal()" class="w-full py-2.5 px-4 rounded-xl bg-stone-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-bold flex items-center justify-center gap-2"><i class="fa-regular fa-copy"></i><span>Sao chép liên kết</span></button>`);
+      if (pf.facebook) btns.push(`<a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-2"><i class="fa-brands fa-facebook"></i><span>Facebook</span></a>`);
+      if (pf.instagram) btns.push(`<button type="button" onclick="copyTextToClipboard('${escapeHtml(shareUrl)}');showToast('Đã sao chép link để dán lên Instagram!','info');closeSharePostModal()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-fuchsia-600 to-amber-500 text-white text-xs font-bold flex items-center justify-center gap-2"><i class="fa-brands fa-instagram"></i><span>Instagram</span></button>`);
+      if (pf.threads) btns.push(`<a href="https://www.threads.net/intent/post?text=${encodeURIComponent(title + ' ' + shareUrl)}" target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-xl bg-neutral-900 dark:bg-neutral-800 border border-neutral-700 text-white text-xs font-bold flex items-center justify-center gap-2"><i class="fa-brands fa-threads"></i><span>Thread</span></a>`);
       (sc.customPlatforms || []).forEach(cp => {
         const target = (cp.url || '').replace('{url}', encodeURIComponent(shareUrl)).replace('{title}', encodeURIComponent(title));
         btns.push(`<a href="${escapeHtml(target)}" target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 text-white text-xs font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-share-nodes"></i><span>${escapeHtml(cp.label)}</span></a>`);
@@ -2160,7 +2306,65 @@
     };
 
     /* ==================== NEWS (BẢNG TIN) ==================== */
-    window.setNewsTagFilter = function(tag) { activeNewsTag = tag; renderNews(); };
+    window.adminCreateNewsPost = async function() {
+      const title = document.getElementById('news-new-title').value.trim();
+      const tagsRaw = document.getElementById('news-new-tags').value.trim();
+      const editor = document.getElementById('news-new-content-editor');
+      const htmlContent = editor?.innerHTML?.trim() || '';
+      const plainText = editor?.textContent?.trim() || '';
+      if (!title && !plainText && !pendingUploadMedia.news.length) {
+        showToast('Vui lòng nhập tiêu đề hoặc nội dung bài viết.', 'error');
+        return;
+      }
+      const post = {
+        id: 'news_' + Date.now(),
+        title: title || 'Bài viết mới',
+        content: plainText,
+        htmlContent,
+        tags: tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : ['Cập nhật'],
+        mediaItems: [...pendingUploadMedia.news],
+        createdAt: new Date().toISOString(),
+        userReactions: {},
+        comments: []
+      };
+      newsPosts.unshift(post);
+      pendingUploadMedia.news = [];
+      renderPendingMediaPreview('news');
+      document.getElementById('news-new-title').value = '';
+      document.getElementById('news-new-tags').value = '';
+      if (editor) editor.innerHTML = '';
+      persistLocalState();
+      await supabaseUpsertRecord('simbu_news', post.id, post);
+      addActivityLog(`Đăng bài viết mới: "${post.title}"`);
+      addGuestNotification({
+        type: 'new_post',
+        targetUsername: 'all',
+        title: 'Admin đã đăng bài viết mới nhất',
+        message: post.title
+      });
+      renderNews();
+      renderAllConsolePanels();
+      showToast('Đã đăng bài viết mới!', 'success');
+    };
+    window.adminDeleteNewsPost = async function(id) {
+      newsPosts = newsPosts.filter(p => p.id !== id);
+      persistLocalState();
+      await supabaseDeleteRecord('simbu_news', id);
+      renderNews();
+      renderAllConsolePanels();
+      showToast('Đã xóa bài viết.', 'info');
+    };
+    window.clearAllNewsPostsForFreshStart = function() {
+      showCustomConfirm('Xóa toàn bộ bài viết', 'Bạn chắc chắn muốn xóa toàn bộ bài viết trên Bảng tin?', async () => {
+        for (const p of newsPosts) await supabaseDeleteRecord('simbu_news', p.id);
+        newsPosts = [];
+        persistLocalState();
+        renderNews();
+        renderAllConsolePanels();
+        showToast('Đã xóa toàn bộ bài viết.', 'info');
+      });
+    };
+
     window.toggleNewsReaction = async function(postId, emoji) {
       if (!currentUser) { openAuthModal(); return; }
       const pun = getActivePunishment(getCurrentActorKey());
@@ -2176,6 +2380,7 @@
       renderNews();
     };
     window.focusNewsCommentBox = function(postId) {
+      expandCommentBox(postId);
       document.getElementById(`comment-editor-${postId}`)?.focus();
     };
     window.submitNewsComment = async function(postId) {
@@ -2190,16 +2395,31 @@
       const post = newsPosts.find(p => p.id === postId);
       if (!post) return;
       if (!Array.isArray(post.comments)) post.comments = [];
+      const authorName = currentUser.displayName || currentUser.nickname || currentUser.username;
+      const authorUsername = currentUser.username || currentUser.nickname || authorName;
       post.comments.push({
         id: 'cmt_' + Date.now(),
         actorKey: getCurrentActorKey(),
-        authorName: currentUser.displayName || currentUser.nickname || currentUser.username,
+        authorUsername,
+        authorName,
         role: currentUser.role,
         text: plainText,
         html: htmlContent,
         mediaItems: [...mediaItems],
         createdAt: new Date().toISOString()
       });
+
+      // Notify mentioned users (@username) via Guest notification bell
+      const mentions = [...new Set((plainText.match(/@([a-zA-Z0-9_.-]+)/g) || []).map(m => m.slice(1).toLowerCase()))];
+      mentions.forEach(targetUser => {
+        addGuestNotification({
+          type: 'reply',
+          targetUsername: targetUser,
+          title: `${authorName} đã trả lời bình luận của bạn`,
+          message: `Trên "${post.title}": ${plainText}`
+        });
+      });
+
       if (editor) editor.innerHTML = '';
       pendingCommentMedia[postId] = [];
       persistLocalState();
@@ -2225,9 +2445,7 @@
       tagBar.innerHTML = `<button type="button" class="px-4 py-1.5 rounded-full text-xs font-bold shrink-0 bg-rose-600 text-white shadow-sm">For you</button>`;
 
       const q = (document.getElementById('news-search-input')?.value || '').trim().toLowerCase();
-      const filtered = newsPosts.filter(p => {
-        return !q || (p.title || '').toLowerCase().includes(q) || (p.content || '').toLowerCase().includes(q);
-      });
+      const filtered = newsPosts.filter(p => !q || (p.title || '').toLowerCase().includes(q) || (p.content || '').toLowerCase().includes(q));
 
       if (!filtered.length) {
         container.innerHTML = `<div class="rounded-3xl bg-white dark:bg-neutral-900 border border-stone-200/80 dark:border-neutral-800 p-10 text-center text-sm text-stone-500">Chưa có bài viết nào phù hợp.</div>`;
@@ -2279,20 +2497,25 @@
             </div>
             <div class="space-y-2.5 pt-1">
               <div class="text-xs font-bold text-stone-500">${comments.length} bình luận</div>
-              <div class="space-y-2">${comments.map(c => `
+              <div class="space-y-2">${comments.map(c => {
+                const replyTarget = c.authorUsername || c.authorName || 'guest';
+                return `
                 <div class="p-3 rounded-2xl bg-stone-50 dark:bg-neutral-800/70 flex items-start justify-between gap-2 text-xs">
                   <div class="min-w-0 flex-1 space-y-1">
                     <div class="font-bold flex items-center gap-1.5"><span>${escapeHtml(c.authorName)}</span><span class="text-[10px] font-normal text-stone-400">${formatTimeAgo(c.createdAt)}</span></div>
                     <div class="news-rich-body text-stone-700 dark:text-stone-300 break-words">${c.html ? c.html : escapeHtml(c.text)}</div>
                     ${c.mediaItems?.length ? renderMediaGalleryHtml(c.mediaItems, c.id) : ''}
                   </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="replyToComment('${post.id}','${escapeHtml(replyTarget)}')" class="text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline" title="Trả lời"><i class="fa-solid fa-reply mr-0.5"></i>Reply</button>
                     ${currentUser && currentUser.role !== 'admin' ? `<button onclick="openReportCommentModal('${post.id}','${c.id}')" class="text-stone-400 hover:text-rose-600" title="Báo cáo"><i class="fa-solid fa-flag"></i></button>` : ''}
                     ${currentUser && (currentUser.role === 'admin' || c.actorKey === myActor) ? `<button onclick="deleteNewsComment('${post.id}','${c.id}')" class="text-stone-400 hover:text-rose-600" title="Xóa"><i class="fa-regular fa-trash-can"></i></button>` : ''}
                   </div>
-                </div>`).join('')}</div>
-              <div class="rounded-2xl bg-stone-100 dark:bg-neutral-800 p-2 space-y-2">
-                <div class="flex flex-wrap items-center gap-1 border-b border-stone-200 dark:border-neutral-700 pb-1.5">
+                </div>`;
+              }).join('')}</div>
+              <!-- Comment box: toolbar hidden by default, expands on hover/click (FIX #4) -->
+              <div id="comment-wrap-${post.id}" onmouseenter="expandCommentBox('${post.id}')" onclick="expandCommentBox('${post.id}')" class="rounded-2xl bg-stone-100 dark:bg-neutral-800 p-2 space-y-2 cursor-text transition-all">
+                <div id="comment-toolbar-${post.id}" class="${pendingFiles.length ? '' : 'hidden'} flex flex-wrap items-center gap-1 border-b border-stone-200 dark:border-neutral-700 pb-1.5">
                   <button type="button" onclick="execRichCmd('bold')" title="In đậm" class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-neutral-700 text-[11px] font-bold"><i class="fa-solid fa-bold"></i></button>
                   <button type="button" onclick="execRichCmd('italic')" title="Chữ nghiêng" class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-neutral-700 text-[11px]"><i class="fa-solid fa-italic"></i></button>
                   <button type="button" onclick="execRichCmd('justifyLeft')" title="Căn trái" class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-neutral-700 text-[11px]"><i class="fa-solid fa-align-left"></i></button>
@@ -2368,7 +2591,7 @@
         </article>`).join('');
     }
 
-    /* ==================== AUTH PORTAL & OTP REDIRECT ==================== */
+    /* ==================== FULLSCREEN SYNC OVERLAY ==================== */
     let syncOverlayAnimId = null;
     function getAdaptiveSyncDurationMs() {
       const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -2379,53 +2602,38 @@
       if (type === '3g' || rtt > 150) return { durationMs: 1900, label: `Mạng trung bình (${type.toUpperCase()}) • Đang đồng bộ...` };
       return { durationMs: 1250, label: `Mạng ổn định (${type.toUpperCase()}) • Đang đồng bộ...` };
     }
-
     function showFullscreenSyncOverlay(title, subtext, badgeText = 'ĐANG ĐỒNG BỘ', onComplete = null) {
       const overlay = document.getElementById('fullscreen-sync-overlay');
       if (!overlay) { onComplete?.(); return; }
-      const badgeEl = document.getElementById('sync-overlay-badge');
-      const titleEl = document.getElementById('sync-overlay-title');
-      const subEl = document.getElementById('sync-overlay-subtext');
-      const netEl = document.getElementById('sync-overlay-net-label');
-      const pctEl = document.getElementById('sync-overlay-percent');
-      const barEl = document.getElementById('sync-overlay-bar');
-      const quoteEl = document.getElementById('sync-overlay-quote');
-
-      if (badgeEl) badgeEl.textContent = badgeText;
-      if (titleEl) titleEl.textContent = title;
-      if (subEl) subEl.textContent = subtext;
-      if (quoteEl) quoteEl.textContent = LOADING_QUOTES[Math.floor(Math.random() * LOADING_QUOTES.length)];
-
+      document.getElementById('sync-overlay-badge').textContent = badgeText;
+      document.getElementById('sync-overlay-title').textContent = title;
+      document.getElementById('sync-overlay-subtext').textContent = subtext;
+      document.getElementById('sync-overlay-quote').textContent = LOADING_QUOTES[Math.floor(Math.random() * LOADING_QUOTES.length)];
       const { durationMs, label } = getAdaptiveSyncDurationMs();
-      if (netEl) netEl.textContent = label;
-      if (pctEl) pctEl.textContent = '0%';
-      if (barEl) barEl.style.width = '0%';
+      document.getElementById('sync-overlay-net-label').textContent = label;
+      document.getElementById('sync-overlay-percent').textContent = '0%';
+      document.getElementById('sync-overlay-bar').style.width = '0%';
       overlay.classList.remove('hidden');
 
       if (syncOverlayAnimId) cancelAnimationFrame(syncOverlayAnimId);
       const start = performance.now();
       const step = (now) => {
         const raw = Math.min(1, (now - start) / durationMs);
-        // Smooth ease with slight realistic pause around 70–85%
         const eased = raw < 0.8 ? raw * 1.05 : 0.84 + ((raw - 0.8) / 0.2) * 0.16;
         const pct = Math.min(100, Math.round(eased * 100));
-        if (pctEl) pctEl.textContent = `${pct}%`;
-        if (barEl) barEl.style.width = `${pct}%`;
-        if (raw < 1) {
-          syncOverlayAnimId = requestAnimationFrame(step);
-        } else {
-          syncOverlayAnimId = null;
-          setTimeout(() => onComplete?.(), 260);
-        }
+        document.getElementById('sync-overlay-percent').textContent = `${pct}%`;
+        document.getElementById('sync-overlay-bar').style.width = `${pct}%`;
+        if (raw < 1) syncOverlayAnimId = requestAnimationFrame(step);
+        else { syncOverlayAnimId = null; setTimeout(() => onComplete?.(), 260); }
       };
       syncOverlayAnimId = requestAnimationFrame(step);
     }
-
     function hideFullscreenSyncOverlay() {
       if (syncOverlayAnimId) { cancelAnimationFrame(syncOverlayAnimId); syncOverlayAnimId = null; }
       document.getElementById('fullscreen-sync-overlay')?.classList.add('hidden');
     }
 
+    /* ==================== AUTH PORTAL, OTP REDIRECT & UNBAN APPEAL ==================== */
     function buildSendOtpUrl(mode, extraParams = {}) {
       const returnUrl = isSafeForHistoryRouting() ? (window.location.pathname || './index.html') : './index.html';
       return `./send-otp.html?${new URLSearchParams({ mode, returnUrl, ...extraParams }).toString()}`;
@@ -2445,15 +2653,14 @@
         onComplete: () => {
           showFullscreenSyncOverlay(
             isRegister ? 'Đang tạo không gian riêng...' : 'Đang mở cổng xác thực OTP...',
-            isRegister
-              ? 'Vui lòng chờ một chút, hệ thống đang chuyển bạn sang bước xác thực Email.'
-              : 'Chờ một chút để trang send-otp.html tải đầy đủ dữ liệu nhé.',
+            isRegister ? 'Vui lòng chờ một chút, hệ thống đang chuyển bạn sang bước xác thực Email.' : 'Chờ một chút để trang send-otp.html tải đầy đủ dữ liệu nhé.',
             isRegister ? 'KHỞI TẠO KHÔNG GIAN' : 'ĐANG CHUYỂN HƯỚNG'
           );
           setTimeout(() => { window.location.href = targetUrl; }, 1350);
         }
       });
     };
+
     window.submitGuestRegister = function() {
       const displayName = document.getElementById('guest-reg-name').value.trim();
       const username = document.getElementById('guest-reg-user').value.trim().toLowerCase().replace(/\s+/g, '');
@@ -2464,54 +2671,28 @@
       const errEl = document.getElementById('guest-reg-error');
 
       if (!displayName || !username || !email || !password || !confirmPass) {
-        errEl.textContent = 'Vui lòng điền đầy đủ các thông tin có dấu *.';
-        errEl.classList.remove('hidden');
-        return;
+        errEl.textContent = 'Vui lòng điền đầy đủ các thông tin có dấu *.'; errEl.classList.remove('hidden'); return;
       }
       if (!/^[a-z0-9_.-]{3,30}$/.test(username)) {
-        errEl.textContent = 'Username chỉ gồm chữ thường, số, dấu . _ - (từ 3–30 ký tự).';
-        errEl.classList.remove('hidden');
-        return;
+        errEl.textContent = 'Username chỉ gồm chữ thường, số, dấu . _ - (từ 3–30 ký tự).'; errEl.classList.remove('hidden'); return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errEl.textContent = 'Địa chỉ email chưa hợp lệ.';
-        errEl.classList.remove('hidden');
-        return;
+        errEl.textContent = 'Địa chỉ email chưa hợp lệ.'; errEl.classList.remove('hidden'); return;
       }
       if (password !== confirmPass) {
-        errEl.textContent = 'Mật khẩu xác nhận chưa khớp.';
-        errEl.classList.remove('hidden');
-        return;
+        errEl.textContent = 'Mật khẩu xác nhận chưa khớp.'; errEl.classList.remove('hidden'); return;
       }
       if (guestAccounts.some(g => g.username.toLowerCase() === username)) {
-        errEl.textContent = 'Username này đã tồn tại, bạn chọn tên khác nhé.';
-        errEl.classList.remove('hidden');
-        return;
+        errEl.textContent = 'Username này đã tồn tại, bạn chọn tên khác nhé.'; errEl.classList.remove('hidden'); return;
       }
       if (guestAccounts.some(g => (g.email || '').toLowerCase() === email.toLowerCase())) {
-        errEl.textContent = 'Email này đã được đăng ký trước đó.';
-        errEl.classList.remove('hidden');
-        return;
+        errEl.textContent = 'Email này đã được đăng ký trước đó.'; errEl.classList.remove('hidden'); return;
       }
-
       errEl.classList.add('hidden');
-      const pendingPayload = {
-        displayName,
-        username,
-        email,
-        password,
-        avatarUrl,
-        createdAt: new Date().toISOString()
-      };
-      try {
-        localStorage.setItem(PENDING_REG_KEY, JSON.stringify(pendingPayload));
-      } catch {}
-
-      redirectToSendOtp('register', {
-        user: username,
-        email
-      });
+      try { localStorage.setItem(PENDING_REG_KEY, JSON.stringify({ displayName, username, email, password, avatarUrl, createdAt: new Date().toISOString() })); } catch {}
+      redirectToSendOtp('register', { user: username, email });
     };
+
     window.submitGuestLogin = function() {
       const username = (document.getElementById('guest-login-user')?.value || '').trim().toLowerCase();
       const password = document.getElementById('guest-login-pass')?.value || '';
@@ -2519,31 +2700,24 @@
       errEl?.classList.add('hidden');
 
       if (!username || !password) {
-        if (errEl) {
-          errEl.textContent = 'Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.';
-          errEl.classList.remove('hidden');
-        }
+        errEl.innerHTML = 'Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.';
+        errEl.classList.remove('hidden');
         return;
       }
-
       const found = guestAccounts.find(g => (g.username || '').toLowerCase() === username || (g.email || '').toLowerCase() === username);
       if (!found || found.password !== password) {
-        if (errEl) {
-          errEl.textContent = 'Tên đăng nhập hoặc mật khẩu không chính xác.';
-          errEl.classList.remove('hidden');
-        }
+        errEl.innerHTML = 'Tên đăng nhập hoặc mật khẩu không chính xác.';
+        errEl.classList.remove('hidden');
         return;
       }
-
       const actorKey = 'guest:' + found.username;
       const pun = getActivePunishment(actorKey);
       if (pun && (pun.level === 'temp_ban' || pun.level === 'perm_ban')) {
-        if (errEl) {
-          errEl.textContent = pun.level === 'perm_ban'
-            ? 'Tài khoản này đã bị khoá vĩnh viễn.'
-            : `Tài khoản đang bị tạm khoá đến ${formatExactDateTime(new Date(pun.expiresAt).toISOString())}.`;
-          errEl.classList.remove('hidden');
-        }
+        const msg = pun.level === 'perm_ban'
+          ? 'Tài khoản này đã bị khoá vĩnh viễn.'
+          : `Tài khoản đang bị tạm khoá đến ${formatExactDateTime(new Date(pun.expiresAt).toISOString())}.`;
+        errEl.innerHTML = `<div>${escapeHtml(msg)}</div><button type="button" onclick="openUnbanAppealModal('${escapeHtml(found.username)}','${escapeHtml(found.email || '')}')" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold hover:bg-amber-700">Gửi yêu cầu gỡ khoá tài khoản</button>`;
+        errEl.classList.remove('hidden');
         return;
       }
 
@@ -2565,67 +2739,49 @@
       runMatrixBootSequence({
         modeBadge: 'AUTH // GUEST LOGIN',
         title: `Chào mừng ${currentUser.displayName}!`,
-        logs: [
-          '> Đang xác thực thông tin Guest...',
-          '> Đang đồng bộ không gian cá nhân...',
-          '> Đăng nhập thành công.'
-        ],
+        logs: ['> Đang xác thực thông tin Guest...', '> Đang đồng bộ không gian cá nhân...', '> Đăng nhập thành công.'],
         durationMs: 750,
-        onComplete: () => {
-          renderNews();
-          showToast(`Đăng nhập thành công! Chào mừng ${currentUser.displayName}.`, 'success');
-        }
+        onComplete: () => { renderNews(); showToast(`Đăng nhập thành công! Chào mừng ${currentUser.displayName}.`, 'success'); }
       });
     };
 
     window.submitAdminLogin = function() {
-      const username = (document.getElementById('admin-login-user')?.value || '').trim();
+      const username = (document.getElementById('admin-login-user')?.value || '').trim().toLowerCase();
       const password = document.getElementById('admin-login-pass')?.value || '';
       const errEl = document.getElementById('admin-login-error');
       errEl?.classList.add('hidden');
-
       if (!username || !password) {
-        if (errEl) {
-          errEl.textContent = 'Vui lòng nhập tên đăng nhập và mật khẩu Admin.';
-          errEl.classList.remove('hidden');
-        }
+        errEl.textContent = 'Vui lòng nhập tên đăng nhập và mật khẩu Admin.';
+        errEl.classList.remove('hidden');
         return;
       }
-
-      if (username !== adminCredentials.username || password !== adminCredentials.password) {
-        if (errEl) {
-          errEl.textContent = 'Sai tên đăng nhập hoặc mật khẩu Admin.';
-          errEl.classList.remove('hidden');
-        }
+      const found = adminAccounts.find(a => a.username.toLowerCase() === username && a.password === password);
+      if (!found) {
+        errEl.textContent = 'Sai tên đăng nhập hoặc mật khẩu Admin.';
+        errEl.classList.remove('hidden');
         return;
       }
-
       currentUser = {
         role: 'admin',
-        username: adminCredentials.username,
-        displayName: 'Phelan Amity',
+        adminRole: found.role || 'admin',
+        username: found.username,
+        displayName: found.displayName || found.username,
         loggedInAt: Date.now()
       };
+      adminCredentials = { username: found.username, password: found.password, recoveryKey: found.recoveryKey };
       lastActivityTimestamp = Date.now();
       persistSessionState();
       closeAuthModal();
       updateAuthHeaderUI();
       updateNotifBadge();
-      addActivityLog('Admin đã đăng nhập vào hệ thống');
+      addActivityLog(`Admin "${currentUser.displayName}" đã đăng nhập vào hệ thống`);
 
       runMatrixBootSequence({
         modeBadge: 'AUTH // ADMIN LOGIN',
         title: 'Đang mở Admin Console...',
-        logs: [
-          '> Xác thực quyền quản trị thành công...',
-          '> Đang tải 9 bảng điều khiển Admin...',
-          '> Sẵn sàng.'
-        ],
+        logs: ['> Xác thực quyền quản trị thành công...', '> Đang tải 9 bảng điều khiển Admin...', '> Sẵn sàng.'],
         durationMs: 800,
-        onComplete: () => {
-          switchView('view-admin-console');
-          showToast('Đăng nhập Admin thành công!', 'success');
-        }
+        onComplete: () => { switchView('view-admin-console'); showToast('Đăng nhập Admin thành công!', 'success'); }
       });
     };
 
@@ -2635,30 +2791,87 @@
       const confirmPass = document.getElementById('admin-rcv-confirmpass')?.value || '';
       const errEl = document.getElementById('admin-rcv-error');
       errEl?.classList.add('hidden');
-
-      if (!rcvKey || rcvKey !== adminCredentials.recoveryKey) {
-        if (errEl) {
-          errEl.textContent = 'Mã Recovery Key không chính xác.';
-          errEl.classList.remove('hidden');
-        }
-        return;
+      const target = adminAccounts.find(a => a.recoveryKey === rcvKey);
+      if (!rcvKey || !target) {
+        errEl.textContent = 'Mã Recovery Key không chính xác.'; errEl.classList.remove('hidden'); return;
       }
       if (!newPass || newPass.length < 4 || newPass !== confirmPass) {
-        if (errEl) {
-          errEl.textContent = 'Mật khẩu mới tối thiểu 4 ký tự và phải trùng khớp.';
-          errEl.classList.remove('hidden');
-        }
-        return;
+        errEl.textContent = 'Mật khẩu mới tối thiểu 4 ký tự và phải trùng khớp.'; errEl.classList.remove('hidden'); return;
       }
-
-      adminCredentials.password = newPass;
+      target.password = newPass;
+      if (target.username === adminCredentials.username) adminCredentials.password = newPass;
       persistLocalState();
-      await supabaseUpsertRecord('simbu_meta', 'admin_credentials', adminCredentials);
+      await supabaseUpsertRecord('simbu_meta', 'admin_accounts', { adminAccounts, adminRecoveryCounter });
       document.getElementById('admin-rcv-key-input').value = '';
       document.getElementById('admin-rcv-newpass').value = '';
       document.getElementById('admin-rcv-confirmpass').value = '';
       toggleAdminRecoveryForm(false);
-      showToast('Đã đặt lại mật khẩu Admin mới! Bạn có thể đăng nhập ngay.', 'success');
+      showToast(`Đã đặt lại mật khẩu mới cho Admin @${target.username}!`, 'success');
+    };
+
+    window.openUnbanAppealModal = function(prefillUser = '', prefillEmail = '') {
+      document.getElementById('appeal-username').value = prefillUser;
+      document.getElementById('appeal-email').value = prefillEmail;
+      document.getElementById('appeal-reason').value = '';
+      document.getElementById('appeal-commitment').value = '';
+      document.getElementById('appeal-error').classList.add('hidden');
+
+      const sel = document.getElementById('appeal-violation-select');
+      const key = 'guest:' + prefillUser;
+      const userHistory = punishmentHistory.filter(h => !prefillUser || h.actorKey === key);
+      if (userHistory.length) {
+        sel.innerHTML = userHistory.map(h => `<option value="${escapeHtml(h.id)}">[${escapeHtml(penaltyLevelLabel(h.level))}] ${escapeHtml(h.reason)} (${escapeHtml(formatExactDateTime(h.createdAt))})</option>`).join('');
+      } else {
+        sel.innerHTML = `<option value="general">Vi phạm quy định cộng đồng / Chưa có mã lỗi cụ thể</option>`;
+      }
+      document.getElementById('unban-appeal-modal')?.classList.remove('hidden');
+    };
+    window.closeUnbanAppealModal = function() {
+      document.getElementById('unban-appeal-modal')?.classList.add('hidden');
+    };
+    window.submitUnbanAppeal = function() {
+      const username = document.getElementById('appeal-username').value.trim();
+      const email = document.getElementById('appeal-email').value.trim();
+      const violationId = document.getElementById('appeal-violation-select').value;
+      const violationText = document.getElementById('appeal-violation-select').selectedOptions[0]?.textContent || '';
+      const reason = document.getElementById('appeal-reason').value.trim();
+      const commitment = document.getElementById('appeal-commitment').value.trim();
+      const errEl = document.getElementById('appeal-error');
+
+      if (!username || !email || !violationId || !reason || !commitment) {
+        errEl.textContent = 'Vui lòng điền đầy đủ tất cả các thông tin bắt buộc (*).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      unbanAppeals.unshift({
+        id: 'app_' + Date.now(),
+        username, email, violationId, violationText, reason, commitment,
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      });
+      persistLocalState();
+      updateReportBadges();
+      closeUnbanAppealModal();
+      addActivityLog(`Yêu cầu gỡ khoá mới từ @${username}`);
+      showToast('Đã tiếp nhận yêu cầu gỡ khoá. Vui lòng chờ 48 đến 72 giờ để kiểm tra và phản hồi qua email thủ công.', 'success');
+    };
+    window.adminResolveAppeal = function(id, action) {
+      const appeal = unbanAppeals.find(a => a.id === id);
+      if (!appeal) return;
+      appeal.status = action;
+      if (action === 'approved') {
+        userPunishments = userPunishments.filter(p => p.actorKey !== 'guest:' + appeal.username);
+        addGuestNotification({
+          type: 'punish',
+          targetUsername: appeal.username,
+          title: 'Yêu cầu gỡ khoá đã được chấp nhận',
+          message: `Tài khoản @${appeal.username} đã được Admin gỡ khoá. Vui lòng tuân thủ cam kết không tái phạm.`
+        });
+      }
+      persistLocalState();
+      updateReportBadges();
+      renderAllConsolePanels();
+      showToast(action === 'approved' ? `Đã duyệt & gỡ khoá @${appeal.username}. Hãy gửi email thông báo thủ công.` : `Đã từ chối yêu cầu của @${appeal.username}.`, 'info');
     };
 
     window.submitFreeGuestDeclaration = function() {
@@ -2669,42 +2882,27 @@
       const citizenId = (document.getElementById('fg-citizen-id')?.value || '').trim();
       const errEl = document.getElementById('fg-error');
       errEl?.classList.add('hidden');
-
       if (!fullName || !nickname || !email || !phone || !citizenId) {
-        if (errEl) {
-          errEl.textContent = 'Vui lòng điền đầy đủ tất cả các thông tin bắt buộc (*).';
-          errEl.classList.remove('hidden');
-        }
-        return;
+        errEl.textContent = 'Vui lòng điền đầy đủ tất cả các thông tin bắt buộc (*).'; errEl.classList.remove('hidden'); return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        if (errEl) {
-          errEl.textContent = 'Địa chỉ email chưa hợp lệ.';
-          errEl.classList.remove('hidden');
-        }
-        return;
+        errEl.textContent = 'Địa chỉ email chưa hợp lệ.'; errEl.classList.remove('hidden'); return;
       }
-
       pendingFreeGuestData = { fullName, nickname, email, phone, citizenId };
-      const checkbox = document.getElementById('fg-compliance-checkbox');
-      if (checkbox) checkbox.checked = false;
+      document.getElementById('fg-compliance-checkbox').checked = false;
       document.getElementById('freeguest-compliance-modal')?.classList.remove('hidden');
     };
-
     window.cancelFreeGuestCompliance = function() {
       pendingFreeGuestData = null;
       document.getElementById('freeguest-compliance-modal')?.classList.add('hidden');
     };
-
     window.confirmFreeGuestCompliance = function() {
-      if (!document.getElementById('fg-compliance-checkbox').checked) {
-        showToast('Vui lòng đồng ý cam kết quy định trước khi tiếp tục.', 'error');
-        return;
-      }
+      if (!document.getElementById('fg-compliance-checkbox').checked) { showToast('Vui lòng đồng ý cam kết quy định trước khi tiếp tục.', 'error'); return; }
       if (!pendingFreeGuestData) return;
       currentUser = {
         role: 'free-guest',
         sessionId: 'fg_' + Date.now(),
+        username: pendingFreeGuestData.nickname,
         nickname: pendingFreeGuestData.nickname,
         displayName: pendingFreeGuestData.nickname,
         fullName: pendingFreeGuestData.fullName,
@@ -2726,44 +2924,53 @@
         title: 'Đang mở không gian cho bạn...',
         logs: ['> Đã xác nhận cam kết cộng đồng...', '> Đang đồng bộ phiên Guest tự do...'],
         durationMs: 700,
-        onComplete: () => {
-          renderNews();
-          showToast(`Chào mừng ${currentUser.displayName}!`, 'success');
-        }
+        onComplete: () => { renderNews(); showToast(`Chào mừng ${currentUser.displayName}!`, 'success'); }
       });
     };
-    window.adminDeleteEvent = async function(id) {
-      siteSettings.events = (siteSettings.events || []).filter(e => e.id !== id);
+
+    /* ==================== ADMIN ACTIONS ==================== */
+    window.adminCreateSubAdmin = async function() {
+      const username = (document.getElementById('admin-new-sub-user')?.value || '').trim().toLowerCase().replace(/\s+/g, '');
+      const password = document.getElementById('admin-new-sub-pass')?.value || '';
+      if (!username || !password) { showToast('Nhập đầy đủ username và password Admin!', 'error'); return; }
+      if (!/^[a-z0-9_.-]{3,30}$/.test(username)) { showToast('Username chỉ gồm chữ thường, số, dấu . _ - (3–30 ký tự).', 'error'); return; }
+      if (adminAccounts.some(a => a.username.toLowerCase() === username)) { showToast('Username Admin này đã tồn tại!', 'error'); return; }
+
+      const seq = String(adminRecoveryCounter).padStart(3, '0');
+      adminRecoveryCounter++;
+      const recoveryKey = `${username.toUpperCase()}-PHELANSPACE${seq}`;
+      adminAccounts.push({
+        username,
+        displayName: username,
+        password,
+        role: 'admin',
+        recoveryKey,
+        createdAt: new Date().toISOString()
+      });
+      document.getElementById('admin-new-sub-user').value = '';
+      document.getElementById('admin-new-sub-pass').value = '';
       persistLocalState();
-      await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
-      renderHomeEvents();
+      await supabaseUpsertRecord('simbu_meta', 'admin_accounts', { adminAccounts, adminRecoveryCounter });
+      addActivityLog(`Tạo Admin Account mới: @${username} (RCV: ${recoveryKey})`);
       renderAllConsolePanels();
-      showToast('Đã xóa sự kiện.', 'info');
+      showToast(`Đã tạo Admin @${username} — Recovery Key: ${recoveryKey}`, 'success');
     };
-    window.adminClearAllEvents = async function() {
-      siteSettings.events = [];
-      persistLocalState();
-      await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
-      renderHomeEvents();
-      renderAllConsolePanels();
-      showToast('Đã xóa tất cả sự kiện.', 'info');
+    window.adminDeleteSubAdmin = function(username) {
+      const acc = adminAccounts.find(a => a.username === username);
+      if (!acc || acc.role === 'owner') {
+        showToast('Không thể xóa tài khoản Owner (Phelan Amity)!', 'error');
+        return;
+      }
+      showCustomConfirm('Xóa Admin Account', `Bạn chắc chắn muốn xóa tài khoản Admin @${username}?`, async () => {
+        adminAccounts = adminAccounts.filter(a => a.username !== username);
+        persistLocalState();
+        await supabaseUpsertRecord('simbu_meta', 'admin_accounts', { adminAccounts, adminRecoveryCounter });
+        addActivityLog(`Xóa Admin Account: @${username}`);
+        renderAllConsolePanels();
+        showToast(`Đã xóa Admin @${username}.`, 'info');
+      });
     };
-    window.adminAddEvent = async function() {
-      const title = document.getElementById('admin-new-ev-title').value.trim();
-      const date = document.getElementById('admin-new-ev-date').value;
-      const desc = document.getElementById('admin-new-ev-desc').value.trim();
-      if (!title || !date) { showToast('Vui lòng nhập tên và thời gian sự kiện.', 'error'); return; }
-      if (!Array.isArray(siteSettings.events)) siteSettings.events = [];
-      siteSettings.events.push({ id: 'ev_' + Date.now(), title, date, desc });
-      document.getElementById('admin-new-ev-title').value = '';
-      document.getElementById('admin-new-ev-date').value = '';
-      document.getElementById('admin-new-ev-desc').value = '';
-      persistLocalState();
-      await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
-      renderHomeEvents();
-      renderAllConsolePanels();
-      showToast('Đã thêm sự kiện mới!', 'success');
-    };
+
     window.saveHomeAndFooterSettings = async function() {
       siteSettings.heroTitle = document.getElementById('admin-hero-title').value.trim() || siteSettings.heroTitle;
       siteSettings.heroSubtitle = document.getElementById('admin-hero-subtitle').value.trim();
@@ -2772,250 +2979,181 @@
       siteSettings.btnAboutLabel = document.getElementById('admin-btn-about-label').value.trim() || 'About me';
       siteSettings.heroImg = document.getElementById('admin-hero-img').value.trim() || siteSettings.heroImg;
       siteSettings.heroNote = document.getElementById('admin-hero-note').value.trim();
-      siteSettings.footerText = document.getElementById('admin-footer-text').value.trim();
+      siteSettings.footerText = document.getElementById('admin-footer-text').value.trim() || siteSettings.footerText;
       siteSettings.cloudName = document.getElementById('admin-cloudinary-name').value.trim() || SUPABASE_DEFAULT_CONFIG.cloudName;
       siteSettings.uploadPreset = document.getElementById('admin-cloudinary-preset').value.trim() || SUPABASE_DEFAULT_CONFIG.uploadPreset;
       persistLocalState();
       await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
       applySiteSettingsToDOM();
-      showToast('Đã lưu cài đặt Trang chủ & Chân trang!', 'success');
-    };
-    window.openPunishUserModal = function(actorKey, label) {
-      activePunishTarget = actorKey;
-      document.getElementById('punish-target-label').textContent = `Đối tượng: ${label}`;
-      document.getElementById('punish-user-modal')?.classList.remove('hidden');
-    };
-    window.closePunishUserModal = function() {
-      activePunishTarget = null;
-      document.getElementById('punish-user-modal')?.classList.add('hidden');
-    };
-    window.togglePunishDurationUI = function() {
-      const level = document.querySelector('input[name="punish-level"]:checked')?.value;
-      document.getElementById('punish-duration-section')?.classList.toggle('hidden', level === 'perm_ban');
-    };
-    window.confirmPunishUser = function() {
-      if (!activePunishTarget) return;
-      const level = document.querySelector('input[name="punish-level"]:checked')?.value || 'mute';
-      const val = Math.max(1, Number(document.getElementById('punish-custom-value').value) || 1);
-      const unit = document.getElementById('punish-custom-unit').value;
-      const ms = unit === 'months' ? Math.min(12, val) * 30 * 86400000 : val * 86400000;
-      const expiresAt = level === 'perm_ban' ? null : Date.now() + ms;
-      userPunishments = userPunishments.filter(p => p.actorKey !== activePunishTarget);
-      userPunishments.push({ actorKey: activePunishTarget, level, expiresAt, note: document.getElementById('punish-note').value.trim() });
-      persistLocalState();
-      closePunishUserModal();
-      renderAllConsolePanels();
-      showToast('Đã áp dụng hình phạt.', 'success');
-    };
-    window.unpunishUser = function(actorKey) {
-      userPunishments = userPunishments.filter(p => p.actorKey !== actorKey);
-      persistLocalState();
-      renderAllConsolePanels();
-      showToast('Đã gỡ hình phạt.', 'info');
-    };
-    window.openReportCommentModal = function(postId, commentId) {
-      const post = newsPosts.find(p => p.id === postId);
-      const cmt = post?.comments?.find(c => c.id === commentId);
-      if (!cmt) return;
-      activeReportTarget = { postId, commentId, actorKey: cmt.actorKey, authorName: cmt.authorName, text: cmt.text };
-      document.getElementById('report-target-summary').textContent = `Bình luận của ${cmt.authorName}: "${cmt.text}"`;
-      document.getElementById('report-reasons-list').innerHTML = [...QUICK_REPORT_REASONS, 'Khác'].map((r, i) => `
-        <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800 cursor-pointer text-xs">
-          <input type="radio" name="report-reason" value="${escapeHtml(r)}" ${i===0?'checked':''} onchange="document.getElementById('report-other-detail-box').classList.toggle('hidden', this.value!=='Khác')" class="accent-rose-600">
-          <span>${escapeHtml(r)}</span>
-        </label>`).join('');
-      document.getElementById('report-other-detail-box').classList.add('hidden');
-      document.getElementById('report-comment-modal')?.classList.remove('hidden');
-    };
-    window.closeReportCommentModal = function() {
-      activeReportTarget = null;
-      document.getElementById('report-comment-modal')?.classList.add('hidden');
-    };
-    window.submitCommentReport = function() {
-      if (!activeReportTarget) return;
-      const reason = document.querySelector('input[name="report-reason"]:checked')?.value || 'Khác';
-      const detail = document.getElementById('report-other-text').value.trim();
-      userReports.unshift({ id: 'rep_' + Date.now(), ...activeReportTarget, reason, detail, createdAt: new Date().toISOString() });
-      persistLocalState();
-      updateReportBadges();
-      closeReportCommentModal();
-      showToast('Đã gửi báo cáo bình luận tới Admin.', 'success');
-    };
-
-    window.adminCreateGuestAccount = async function() {
-      const displayName = document.getElementById('admin-create-guest-name').value.trim();
-      const username = document.getElementById('admin-create-guest-user').value.trim().toLowerCase().replace(/\s+/g,'');
-      const email = document.getElementById('admin-create-guest-email').value.trim();
-      const password = document.getElementById('admin-create-guest-pass').value;
-      if (!displayName || !username || !email || !password) { showToast('Điền đủ thông tin tài khoản.', 'error'); return; }
-      if (guestAccounts.some(g => g.username.toLowerCase() === username)) { showToast('Username đã tồn tại.', 'error'); return; }
-      const g = { displayName, username, email, password, avatarUrl: '', createdAt: new Date().toISOString() };
-      guestAccounts.push(g);
-      persistLocalState();
-      await supabaseUpsertRecord('simbu_guests', g.username, g);
-      ['admin-create-guest-name','admin-create-guest-user','admin-create-guest-email','admin-create-guest-pass'].forEach(id => document.getElementById(id).value = '');
-      renderAllConsolePanels();
-      showToast('Đã tạo tài khoản Guest!', 'success');
-    };
-    window.adminDeleteGuestAccount = async function(username) {
-      guestAccounts = guestAccounts.filter(g => g.username !== username);
-      persistLocalState();
-      await supabaseDeleteRecord('simbu_guests', username);
-      renderAllConsolePanels();
-    };
-    window.adminClearAllFreeGuestHistory = function() {
-      freeGuestHistory = [];
-      persistLocalState();
-      renderAllConsolePanels();
-    };
-    window.adminDismissReport = function(id) {
-      userReports = userReports.filter(r => r.id !== id);
-      persistLocalState();
-      updateReportBadges();
-      renderAllConsolePanels();
-    };
-    window.adminClearAllReports = function() {
-      userReports = [];
-      persistLocalState();
-      updateReportBadges();
-      renderAllConsolePanels();
-    };
-
-    window.adminAddPortfolioItem = function() {
-      const title = document.getElementById('pf-new-title').value.trim();
-      const tag = document.getElementById('pf-new-tag').value.trim() || 'Dự án';
-      const desc = document.getElementById('pf-new-desc').value.trim();
-      const link = document.getElementById('pf-new-link').value.trim();
-      if (!title) { showToast('Nhập tên dự án.', 'error'); return; }
-      portfolioItems.unshift({ id: 'pf_' + Date.now(), title, tag, desc, link, mediaItems: [...pendingUploadMedia.portfolio] });
-      pendingUploadMedia.portfolio = [];
-      renderPendingMediaPreview('portfolio');
-      ['pf-new-title','pf-new-tag','pf-new-desc','pf-new-link'].forEach(id => document.getElementById(id).value = '');
-      persistLocalState();
-      renderPortfolio();
-      renderAllConsolePanels();
-      showToast('Đã thêm dự án Portfolio!', 'success');
-    };
-    window.adminDeletePortfolioItem = function(id) {
-      portfolioItems = portfolioItems.filter(p => p.id !== id);
-      persistLocalState();
-      renderPortfolio();
-      renderAllConsolePanels();
-    };
-    window.saveAboutMeSettings = async function() {
-      siteSettings.aboutHeading = document.getElementById('admin-about-heading').value.trim();
-      siteSettings.aboutAvatar = document.getElementById('admin-about-avatar').value.trim() || siteSettings.aboutAvatar;
-      siteSettings.aboutBio = document.getElementById('admin-about-bio').value.trim();
-      persistLocalState();
-      await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
-      applySiteSettingsToDOM();
-      showToast('Đã lưu thông tin About me!', 'success');
-    };
-
-    window.adminAddDiaryEntry = function() {
-      const title = document.getElementById('diary-new-title').value.trim();
-      const content = document.getElementById('diary-new-content').value.trim();
-      if (!title || !content) { showToast('Nhập tiêu đề và nội dung nhật ký.', 'error'); return; }
-      diaryEntries.unshift({ id: 'diary_' + Date.now(), title, content, mediaItems: [...pendingUploadMedia.diary], createdAt: new Date().toISOString() });
-      pendingUploadMedia.diary = [];
-      renderPendingMediaPreview('diary');
-      document.getElementById('diary-new-title').value = '';
-      document.getElementById('diary-new-content').value = '';
-      persistLocalState();
-      if (isDiaryUnlocked) renderDiaryEntries();
-      renderAllConsolePanels();
-      showToast('Đã thêm trang nhật ký!', 'success');
-    };
-    window.adminDeleteDiaryEntry = function(id) {
-      diaryEntries = diaryEntries.filter(d => d.id !== id);
-      persistLocalState();
-      if (isDiaryUnlocked) renderDiaryEntries();
-      renderAllConsolePanels();
-    };
-    window.adminAddDiaryKey = function() {
-      const code = document.getElementById('diary-new-key-code').value.trim();
-      if (!code || diaryKeys.includes(code)) return;
-      diaryKeys.push(code);
-      document.getElementById('diary-new-key-code').value = '';
-      persistLocalState();
-      renderAllConsolePanels();
-      showToast('Đã thêm mã khóa mới!', 'success');
-    };
-    window.adminDeleteDiaryKey = function(code) {
-      if (diaryKeys.length <= 1) { showToast('Cần giữ lại ít nhất 1 mã khóa.', 'error'); return; }
-      diaryKeys = diaryKeys.filter(k => k !== code);
-      persistLocalState();
-      renderAllConsolePanels();
-    };
-
-    window.adminAddCustomSharePlatform = function() {
-      const label = document.getElementById('share-custom-label').value.trim();
-      const url = document.getElementById('share-custom-url').value.trim();
-      if (!label || !url) return;
-      siteSettings.shareConfig.customPlatforms.push({ id: 'sp_' + Date.now(), label, url });
-      document.getElementById('share-custom-label').value = '';
-      document.getElementById('share-custom-url').value = '';
-      persistLocalState();
-      renderAllConsolePanels();
-    };
-    window.adminDeleteCustomSharePlatform = function(id) {
-      siteSettings.shareConfig.customPlatforms = (siteSettings.shareConfig.customPlatforms || []).filter(p => p.id !== id);
-      persistLocalState();
-      renderAllConsolePanels();
-    };
-    window.saveShareSettings = async function() {
-      siteSettings.shareConfig = {
-        ...siteSettings.shareConfig,
-        isLive: document.getElementById('admin-share-live-enabled').checked,
-        defaultOgImage: document.getElementById('admin-og-default-image').value.trim() || siteSettings.heroImg,
-        platforms: {
-          copy: document.getElementById('share-opt-copy').checked,
-          facebook: document.getElementById('share-opt-facebook').checked,
-          instagram: document.getElementById('share-opt-instagram').checked,
-          threads: document.getElementById('share-opt-threads').checked
-        }
-      };
-      persistLocalState();
-      await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
-      showToast('Đã lưu cài đặt chia sẻ!', 'success');
-    };
-
-    window.copyRecoveryKeyFromConsole = function() {
-      copyTextToClipboard(adminCredentials.recoveryKey);
-      showToast('Đã sao chép Recovery Key!', 'success');
+      addActivityLog('Cập nhật Trang chủ & Chân trang');
+      showToast('Đã lưu Trang chủ & Chân trang!', 'success');
     };
     window.saveEmailJsSettings = async function() {
       siteSettings.emailjs = {
-        publicKey: document.getElementById('admin-emailjs-public-key').value.trim(),
-        serviceId: document.getElementById('admin-emailjs-service-id').value.trim(),
-        templateId: document.getElementById('admin-emailjs-template-id').value.trim(),
-        registerOtpMinutes: Math.max(1, Math.min(1440, Number(document.getElementById('admin-otp-register-ttl').value) || 60)),
-        resetOtpMinutes: Math.max(1, Math.min(1440, Number(document.getElementById('admin-otp-reset-ttl').value) || 30))
+        publicKey: document.getElementById('admin-emailjs-public-key').value.trim() || EMAILJS_DEFAULT_CONFIG.publicKey,
+        serviceId: document.getElementById('admin-emailjs-service-id').value.trim() || EMAILJS_DEFAULT_CONFIG.serviceId,
+        templateId: document.getElementById('admin-emailjs-template-id').value.trim() || EMAILJS_DEFAULT_CONFIG.templateId,
+        registerOtpMinutes: Math.max(1, Number(document.getElementById('admin-otp-register-ttl').value) || 60),
+        resetOtpMinutes: Math.max(1, Number(document.getElementById('admin-otp-reset-ttl').value) || 30)
       };
       persistLocalState();
       await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
       addActivityLog('Cập nhật cấu hình EmailJS & thời hạn OTP');
       showToast('Đã lưu cấu hình EmailJS & OTP!', 'success');
     };
+    window.adminAddEvent = async function() {
+      const title = document.getElementById('admin-new-ev-title').value.trim();
+      const date = document.getElementById('admin-new-ev-date').value;
+      const desc = document.getElementById('admin-new-ev-desc').value.trim();
+      if (!title || !date) { showToast('Nhập tên sự kiện và ngày giờ nhé!', 'error'); return; }
+      siteSettings.events = siteSettings.events || [];
+      siteSettings.events.push({ id: 'ev_' + Date.now(), title, date, desc });
+      document.getElementById('admin-new-ev-title').value = '';
+      document.getElementById('admin-new-ev-desc').value = '';
+      persistLocalState();
+      await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
+      renderHomeEvents(); renderAllConsolePanels();
+      showToast('Đã thêm sự kiện đếm ngược!', 'success');
+    };
+    window.adminDeleteEvent = async function(id) {
+      siteSettings.events = (siteSettings.events || []).filter(e => e.id !== id);
+      persistLocalState();
+      await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
+      renderHomeEvents(); renderAllConsolePanels();
+    };
+    window.adminClearAllEvents = function() {
+      showCustomConfirm('Xóa tất cả sự kiện', 'Bạn có chắc muốn xóa toàn bộ sự kiện đếm ngược?', async () => {
+        siteSettings.events = [];
+        persistLocalState();
+        await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
+        renderHomeEvents(); renderAllConsolePanels();
+        showToast('Đã xóa tất cả sự kiện.', 'info');
+      });
+    };
+    window.adminCreateGuestAccount = async function() {
+      const displayName = document.getElementById('admin-create-guest-name').value.trim();
+      const username = document.getElementById('admin-create-guest-user').value.trim().toLowerCase().replace(/\s+/g,'');
+      const email = document.getElementById('admin-create-guest-email').value.trim();
+      const password = document.getElementById('admin-create-guest-pass').value;
+      if (!displayName || !username || !email || !password) { showToast('Điền đủ thông tin Guest nhé!', 'error'); return; }
+      if (guestAccounts.some(g => g.username === username)) { showToast('Username đã tồn tại.', 'error'); return; }
+      const g = { displayName, username, email, password, createdAt: new Date().toISOString() };
+      guestAccounts.unshift(g);
+      persistLocalState();
+      await supabaseUpsertRecord('simbu_guests', username, g);
+      ['admin-create-guest-name','admin-create-guest-user','admin-create-guest-email','admin-create-guest-pass'].forEach(id => document.getElementById(id).value = '');
+      renderAllConsolePanels();
+      showToast('Đã tạo tài khoản Guest!', 'success');
+    };
+    window.adminDeleteGuest = async function(username) {
+      guestAccounts = guestAccounts.filter(g => g.username !== username);
+      persistLocalState();
+      await supabaseDeleteRecord('simbu_guests', username);
+      renderAllConsolePanels();
+      showToast('Đã xóa Guest.', 'info');
+    };
+    window.adminClearAllFreeGuestHistory = function() {
+      freeGuestHistory = []; persistLocalState(); renderAllConsolePanels(); showToast('Đã làm sạch lịch sử Guest tự do.', 'info');
+    };
+    window.adminClearAllReports = function() {
+      userReports = []; persistLocalState(); updateReportBadges(); renderAllConsolePanels(); showToast('Đã xóa tất cả báo cáo.', 'info');
+    };
+    window.adminAddPortfolioItem = function() {
+      const title = document.getElementById('pf-new-title').value.trim();
+      if (!title) { showToast('Nhập tên dự án.', 'error'); return; }
+      portfolioItems.unshift({ id: 'pf_' + Date.now(), title, tag: document.getElementById('pf-new-tag').value.trim() || 'Khác', desc: document.getElementById('pf-new-desc').value.trim(), mediaItems: [...pendingUploadMedia.portfolio], link: document.getElementById('pf-new-link').value.trim() });
+      pendingUploadMedia.portfolio = []; renderPendingMediaPreview('portfolio');
+      ['pf-new-title','pf-new-tag','pf-new-desc','pf-new-link'].forEach(id => document.getElementById(id).value = '');
+      persistLocalState(); renderPortfolio(); renderAllConsolePanels(); showToast('Đã thêm dự án Portfolio!', 'success');
+    };
+    window.adminDeletePortfolio = function(id) {
+      portfolioItems = portfolioItems.filter(p => p.id !== id);
+      persistLocalState(); renderPortfolio(); renderAllConsolePanels();
+    };
+    window.saveAboutMeSettings = async function() {
+      siteSettings.aboutHeading = document.getElementById('admin-about-heading').value.trim() || siteSettings.aboutHeading;
+      siteSettings.aboutAvatar = document.getElementById('admin-about-avatar').value.trim() || siteSettings.aboutAvatar;
+      siteSettings.aboutBio = document.getElementById('admin-about-bio').value.trim();
+      persistLocalState();
+      await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
+      applySiteSettingsToDOM(); showToast('Đã lưu About me!', 'success');
+    };
+    window.adminAddDiaryEntry = function() {
+      const title = document.getElementById('diary-new-title').value.trim();
+      const content = document.getElementById('diary-new-content').value.trim();
+      if (!title && !content) return;
+      diaryEntries.unshift({ id: 'diary_' + Date.now(), title: title || 'Không tiêu đề', content, mediaItems: [...pendingUploadMedia.diary], createdAt: new Date().toISOString() });
+      pendingUploadMedia.diary = []; renderPendingMediaPreview('diary');
+      document.getElementById('diary-new-title').value = ''; document.getElementById('diary-new-content').value = '';
+      persistLocalState(); if (isDiaryUnlocked) renderDiaryEntries(); renderAllConsolePanels(); showToast('Đã thêm trang nhật ký!', 'success');
+    };
+    window.adminDeleteDiary = function(id) {
+      diaryEntries = diaryEntries.filter(d => d.id !== id);
+      persistLocalState(); if (isDiaryUnlocked) renderDiaryEntries(); renderAllConsolePanels();
+    };
+    window.adminAddDiaryKey = function() {
+      const k = document.getElementById('diary-new-key-code').value.trim();
+      if (!k || diaryKeys.includes(k)) return;
+      diaryKeys.push(k); document.getElementById('diary-new-key-code').value = '';
+      persistLocalState(); renderAllConsolePanels(); showToast('Đã thêm mã khóa.', 'success');
+    };
+    window.adminDeleteDiaryKey = function(k) {
+      if (diaryKeys.length <= 1) { showToast('Cần giữ lại ít nhất 1 mã khóa.', 'error'); return; }
+      diaryKeys = diaryKeys.filter(x => x !== k);
+      persistLocalState(); renderAllConsolePanels();
+    };
+    window.adminAddCustomSharePlatform = function() {
+      const label = document.getElementById('share-custom-label').value.trim();
+      const url = document.getElementById('share-custom-url').value.trim();
+      if (!label || !url) return;
+      siteSettings.shareConfig.customPlatforms = siteSettings.shareConfig.customPlatforms || [];
+      siteSettings.shareConfig.customPlatforms.push({ label, url });
+      document.getElementById('share-custom-label').value = ''; document.getElementById('share-custom-url').value = '';
+      persistLocalState(); renderAllConsolePanels();
+    };
+    window.saveShareSettings = async function() {
+      siteSettings.shareConfig.isLive = document.getElementById('admin-share-live-enabled').checked;
+      siteSettings.shareConfig.defaultOgImage = document.getElementById('admin-og-default-image').value.trim();
+      siteSettings.shareConfig.platforms = {
+        copy: document.getElementById('share-opt-copy').checked,
+        facebook: document.getElementById('share-opt-facebook').checked,
+        instagram: document.getElementById('share-opt-instagram').checked,
+        threads: document.getElementById('share-opt-threads').checked
+      };
+      persistLocalState(); await supabaseUpsertRecord('simbu_meta', 'site_settings', siteSettings);
+      showToast('Đã lưu cài đặt chia sẻ!', 'success');
+    };
+    window.copyRecoveryKeyFromConsole = function() {
+      copyTextToClipboard(adminCredentials.recoveryKey);
+      showToast('Đã sao chép Recovery Key!', 'success');
+    };
     window.adminUpdateCredentials = async function() {
       const u = document.getElementById('admin-sec-username').value.trim();
       const np = document.getElementById('admin-sec-newpass').value;
       const cp = document.getElementById('admin-sec-confirmpass').value;
-      if (u) adminCredentials.username = u;
-      if (np) {
-        if (np !== cp) { showToast('Mật khẩu mới chưa khớp!', 'error'); return; }
-        adminCredentials.password = np;
+      if (np && np !== cp) { showToast('Mật khẩu xác nhận không khớp.', 'error'); return; }
+      const target = adminAccounts.find(a => a.username === adminCredentials.username);
+      if (target) {
+        if (u) target.username = u;
+        if (np) target.password = np;
+        adminCredentials.username = target.username;
+        adminCredentials.password = target.password;
       }
+      persistLocalState();
+      await supabaseUpsertRecord('simbu_meta', 'admin_accounts', { adminAccounts, adminRecoveryCounter });
       document.getElementById('admin-sec-newpass').value = '';
       document.getElementById('admin-sec-confirmpass').value = '';
-      persistLocalState();
-      await supabaseUpsertRecord('simbu_meta', 'admin_credentials', adminCredentials);
-      showToast('Đã cập nhật thông tin bảo mật Admin!', 'success');
+      showToast('Đã cập nhật thông tin tài khoản Admin!', 'success');
     };
-    window.adminMarkLogRead = function(logId) {
-      if (!logId || adminReadLogIds.includes(logId)) return;
-      adminReadLogIds.push(logId);
+    window.toggleAdminLogsFilter = function() {
+      adminLogsFilterMode = adminLogsFilterMode === 'all' ? 'unread' : 'all';
+      renderAllConsolePanels();
+    };
+    window.adminToggleLogRead = function(logId) {
+      if (adminReadLogIds.includes(logId)) adminReadLogIds = adminReadLogIds.filter(id => id !== logId);
+      else adminReadLogIds.push(logId);
       syncAdminReadLogsStorage();
+      updateNotifBadge();
       renderAllConsolePanels();
     };
     window.adminMarkAllLogsRead = function() {
@@ -3023,93 +3161,95 @@
       syncAdminReadLogsStorage();
       updateNotifBadge();
       renderAllConsolePanels();
-      showToast('Đã đánh dấu toàn bộ lịch sử logs là đã đọc.', 'success');
-    };
-    window.toggleAdminLogsFilter = function() {
-      adminLogsFilterMode = adminLogsFilterMode === 'all' ? 'unread' : 'all';
-      renderAllConsolePanels();
+      showToast('Đã đánh dấu tất cả logs là đã đọc.', 'success');
     };
     window.adminClearActivityLogs = function() {
-      showCustomConfirm('Xóa lịch sử logs', 'Bạn chắc chắn muốn xóa toàn bộ lịch sử logs?', () => {
+      showCustomConfirm('Xóa toàn bộ logs', 'Bạn chắc chắn muốn xóa toàn bộ lịch sử logs?', () => {
         activityLogs = [];
         adminReadLogIds = [];
-        guestReadLogIds = [];
         syncAdminReadLogsStorage();
         persistLocalState();
         updateNotifBadge();
         renderAllConsolePanels();
-        showToast('Đã xóa toàn bộ lịch sử logs.', 'info');
+        showToast('Đã xóa lịch sử logs.', 'info');
       });
     };
 
-    window.switchView = function(viewId) {
-      const targetId = document.getElementById(viewId) ? viewId : 'view-home';
-      if (targetId === 'view-admin-console' && currentUser?.role !== 'admin') {
-        openAuthModal();
-        selectAuthRole('admin');
-        return;
-      }
-      currentViewId = targetId;
-      document.querySelectorAll('.page-view').forEach(sec => {
-        sec.classList.toggle('hidden', sec.id !== targetId);
+    /* ==================== REPORT & PUNISH (FIX #6) ==================== */
+    window.openReportCommentModal = function(postId, commentId) {
+      const post = newsPosts.find(p => p.id === postId);
+      const cmt = post?.comments?.find(c => c.id === commentId);
+      if (!cmt) return;
+      activeReportTarget = { postId, commentId, authorName: cmt.authorName, actorKey: cmt.actorKey };
+      document.getElementById('report-target-summary').textContent = `Bình luận của "${cmt.authorName}": ${cmt.text}`;
+      document.getElementById('report-reasons-list').innerHTML = [...QUICK_REPORT_REASONS, 'Khác'].map((r, i) => `
+        <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-stone-50 dark:bg-neutral-800/70 cursor-pointer text-xs">
+          <input type="radio" name="report-reason" value="${escapeHtml(r)}" ${i===0?'checked':''} onchange="document.getElementById('report-other-detail-box').classList.toggle('hidden', this.value!=='Khác')" class="accent-rose-600">
+          <span class="font-semibold">${escapeHtml(r)}</span>
+        </label>`).join('');
+      document.getElementById('report-other-detail-box').classList.add('hidden');
+      document.getElementById('report-comment-modal').classList.remove('hidden');
+    };
+    window.closeReportCommentModal = function() { document.getElementById('report-comment-modal').classList.add('hidden'); };
+    window.submitCommentReport = function() {
+      if (!activeReportTarget) return;
+      const reason = document.querySelector('input[name="report-reason"]:checked')?.value || 'Khác';
+      const detail = document.getElementById('report-other-text').value.trim();
+      userReports.unshift({ id: 'rep_' + Date.now(), ...activeReportTarget, reason, detail, createdAt: new Date().toISOString() });
+      persistLocalState(); updateReportBadges(); closeReportCommentModal();
+      showToast('Đã gửi báo cáo cho Admin!', 'success');
+    };
+    window.openPunishUserModal = function(actorKey, label) {
+      activePunishTarget = actorKey;
+      activePunishLabel = label;
+      document.getElementById('punish-target-label').textContent = `Đối tượng: ${label}`;
+      document.getElementById('punish-note').value = '';
+      document.getElementById('punish-user-modal').classList.remove('hidden');
+      togglePunishDurationUI();
+    };
+    window.closePunishUserModal = function() { document.getElementById('punish-user-modal').classList.add('hidden'); };
+    window.togglePunishDurationUI = function() {
+      const level = document.querySelector('input[name="punish-level"]:checked')?.value || 'mute';
+      document.getElementById('punish-duration-section').classList.toggle('hidden', level === 'perm_ban');
+    };
+    window.confirmPunishUser = function() {
+      if (!activePunishTarget) return;
+      const level = document.querySelector('input[name="punish-level"]:checked')?.value || 'mute';
+      const val = Math.max(1, Number(document.getElementById('punish-custom-value').value) || 1);
+      const unit = document.getElementById('punish-custom-unit').value;
+      const reason = document.getElementById('punish-note').value.trim() || 'Vi phạm quy định cộng đồng';
+      const expiresAt = level === 'perm_ban' ? null : Date.now() + val * (unit === 'months' ? 30 : 1) * 86400000;
+      const createdAt = new Date().toISOString();
+
+      userPunishments = userPunishments.filter(p => p.actorKey !== activePunishTarget);
+      userPunishments.push({ actorKey: activePunishTarget, level, expiresAt, reason, createdAt });
+      punishmentHistory.unshift({
+        id: 'pun_' + Date.now(),
+        actorKey: activePunishTarget,
+        targetLabel: activePunishLabel || activePunishTarget,
+        level,
+        reason,
+        expiresAt,
+        createdAt
       });
-      document.querySelectorAll('.nav-pill').forEach(btn => {
-        const isActive = btn.getAttribute('data-nav') === targetId;
-        const isMobile = btn.closest('nav.lg\\:hidden') !== null;
-        if (isMobile) {
-          btn.className = isActive
-            ? 'nav-pill flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-2xl text-[11px] font-bold bg-white dark:bg-neutral-800 text-rose-600 dark:text-rose-400 shadow-sm'
-            : 'nav-pill flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-2xl text-[11px] font-bold text-stone-600 dark:text-stone-300';
-        } else {
-          btn.className = isActive
-            ? 'nav-pill px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-white dark:bg-neutral-800 text-rose-600 dark:text-rose-400 shadow-sm flex items-center gap-1.5'
-            : 'nav-pill px-4 py-1.5 rounded-full text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition-all flex items-center gap-1.5';
-        }
+
+      const levelTxt = penaltyLevelLabel(level);
+      addGuestNotification({
+        type: 'punish',
+        targetUsername: 'all',
+        title: `Thông báo chế tài (${levelTxt})`,
+        message: `Admin đã phạt ${activePunishLabel || activePunishTarget} — Chế tài: ${levelTxt} — Lý do: ${reason}`
       });
-      if (targetId === 'view-admin-console') {
-        renderAllConsolePanels();
-        switchAdminTab(activeAdminTabId || 'tab-home-settings');
-      } else if (targetId === 'view-news') {
-        renderNews();
-      } else if (targetId === 'view-portfolio') {
-        renderPortfolio();
-      } else if (targetId === 'view-diary' && isDiaryUnlocked) {
-        renderDiaryEntries();
-      }
-      persistSessionState();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      addActivityLog(`Đã phạt ${activePunishLabel || activePunishTarget} (${levelTxt}): ${reason}`);
+
+      persistLocalState();
+      closePunishUserModal();
+      renderAllConsolePanels();
+      showToast('Đã áp dụng chế tài & ghi vào lịch sử xử phạt!', 'success');
     };
 
-    window.openAdminConsole = function() {
-      if (currentUser?.role !== 'admin') {
-        openAuthModal();
-        selectAuthRole('admin');
-        return;
-      }
-      switchView('view-admin-console');
-    };
-
-    window.switchAdminTab = function(tabId) {
-      const targetTab = document.getElementById(tabId) ? tabId : 'tab-home-settings';
-      activeAdminTabId = targetTab;
-      document.querySelectorAll('.admin-tab-panel').forEach(panel => {
-        panel.classList.toggle('hidden', panel.id !== targetTab);
-      });
-      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-        const active = btn.getAttribute('data-admin-tab') === targetTab;
-        btn.className = active
-          ? 'admin-tab-btn shrink-0 w-auto lg:w-full px-4 py-3 rounded-2xl bg-rose-600 text-white text-xs font-bold flex items-center justify-between gap-3 transition-all shadow-sm'
-          : 'admin-tab-btn shrink-0 w-auto lg:w-full px-4 py-3 rounded-2xl bg-stone-100 dark:bg-neutral-800 text-xs font-bold flex items-center justify-between gap-3 transition-all';
-      });
-    };
-
-    function renderAllConsolePanels() {
-      // Stats
-      document.getElementById('stat-news-count').textContent = String(newsPosts.length);
-      document.getElementById('stat-guest-count').textContent = String(guestAccounts.length);
-      updateReportBadges();
-
-      // Tab 1: Home & Events
+    /* ==================== CONSOLE RENDER & PREFILL ==================== */
+    function prefillConsoleForms() {
       document.getElementById('admin-hero-title').value = siteSettings.heroTitle || '';
       document.getElementById('admin-hero-subtitle').value = siteSettings.heroSubtitle || '';
       document.getElementById('admin-btn-news-label').value = siteSettings.btnNewsLabel || '';
@@ -3118,15 +3258,9 @@
       document.getElementById('admin-hero-img').value = siteSettings.heroImg || '';
       document.getElementById('admin-hero-note').value = siteSettings.heroNote || '';
       document.getElementById('admin-footer-text').value = siteSettings.footerText || '';
-      document.getElementById('admin-cloudinary-name').value = siteSettings.cloudName || SUPABASE_DEFAULT_CONFIG.cloudName;
-      document.getElementById('admin-cloudinary-preset').value = siteSettings.uploadPreset || SUPABASE_DEFAULT_CONFIG.uploadPreset;
-      document.getElementById('console-events-list').innerHTML = (siteSettings.events || []).map(ev => `
-        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
-          <div class="min-w-0"><div class="font-bold truncate">${escapeHtml(ev.title)}</div><div class="text-[11px] text-stone-400">${escapeHtml((ev.date||'').replace('T',' '))}</div></div>
-          <button onclick="adminDeleteEvent('${ev.id}')" class="px-2 py-1 rounded-lg bg-rose-500/10 text-rose-600 font-bold shrink-0">Xóa</button>
-        </div>`).join('') || `<div class="text-xs text-stone-400 text-center py-2">Chưa có sự kiện nào.</div>`;
+      document.getElementById('admin-cloudinary-name').value = siteSettings.cloudName || '';
+      document.getElementById('admin-cloudinary-preset').value = siteSettings.uploadPreset || '';
 
-      // Tab 2: Announcement
       const ann = siteSettings.announcement || {};
       document.getElementById('admin-ann-enabled').checked = !!ann.enabled;
       document.getElementById('admin-ann-title').value = ann.title || '';
@@ -3134,182 +3268,251 @@
       document.getElementById('admin-ann-content').value = ann.content || '';
       syncAnnSpeedInputs(ann.marqueeSpeed || 18);
       const rc = String(ann.repeatCount || 4);
-      selectAnnRepeatPreset(['1','2','4','6'].includes(rc) ? rc : 'custom');
-      document.getElementById('admin-ann-repeat-custom').value = ann.repeatCount || 4;
+      if (['1','2','4','6'].includes(rc)) selectAnnRepeatPreset(rc);
+      else { selectAnnRepeatPreset('custom'); document.getElementById('admin-ann-repeat-custom').value = rc; }
 
-      // Tab 3: News Inspector
-      document.getElementById('console-news-inspector-list').innerHTML = newsPosts.map(p => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
-          <div class="min-w-0"><div class="font-bold truncate">${escapeHtml(p.title)}</div><div class="text-[11px] text-stone-400">${formatTimeAgo(p.createdAt)} • ${(p.comments||[]).length} bình luận</div></div>
-          <button onclick="adminDeleteNewsPost('${p.id}')" class="px-3 py-1.5 rounded-xl bg-rose-500/10 text-rose-600 font-bold shrink-0">Xóa</button>
-        </div>`).join('') || `<div class="text-xs text-stone-400 text-center py-4">Chưa có bài viết nào.</div>`;
-
-      // Tab 4: Accounts
-      document.getElementById('console-guest-accounts-list').innerHTML = guestAccounts.map(g => {
-        const key = 'guest:' + g.username;
-        const pun = getActivePunishment(key);
-        return `
-          <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs space-y-2">
-            <div class="flex justify-between gap-2"><div class="min-w-0"><div class="font-bold truncate">${escapeHtml(g.displayName)} (@${escapeHtml(g.username)})</div><div class="text-[11px] text-stone-400 truncate">${escapeHtml(g.email)}</div></div>${pun ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-600 text-[10px] font-bold h-fit shrink-0">${pun.level}</span>` : ''}</div>
-            <div class="flex gap-1.5">
-              ${pun ? `<button onclick="unpunishUser('${escapeHtml(key)}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 font-bold">Gỡ phạt</button>` : `<button onclick="openPunishUserModal('${escapeHtml(key)}','${escapeHtml(g.displayName)}')" class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-600 font-bold">Phạt</button>`}
-              <button onclick="adminDeleteGuestAccount('${escapeHtml(g.username)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-600 font-bold">Xóa</button>
-            </div>
-          </div>`;
-      }).join('') || `<div class="text-xs text-stone-400 text-center py-4">Chưa có tài khoản Guest.</div>`;
-      document.getElementById('console-free-guest-history-list').innerHTML = freeGuestHistory.map(f => `
-        <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
-          <div class="font-bold">${escapeHtml(f.fullName)} (${escapeHtml(f.nickname)})</div>
-          <div class="text-[11px] text-stone-400">${escapeHtml(f.email)} • ${escapeHtml(f.phone)} • CCCD: ${escapeHtml(f.citizenId)}</div>
-        </div>`).join('') || `<div class="text-xs text-stone-400 text-center py-4">Trống.</div>`;
-
-      // Tab 5: Reports
-      document.getElementById('console-user-reports-list').innerHTML = userReports.map(r => `
-        <div class="p-4 rounded-2xl bg-stone-50 dark:bg-neutral-800/60 border border-rose-500/25 text-xs space-y-2">
-          <div class="flex justify-between gap-2"><span class="font-bold text-rose-600">${escapeHtml(r.reason)}</span><span class="text-stone-400">${formatTimeAgo(r.createdAt)}</span></div>
-          <div>Bị báo cáo: <b>${escapeHtml(r.authorName)}</b> — "${escapeHtml(r.text)}"</div>
-          ${r.detail ? `<div class="text-stone-500">Chi tiết: ${escapeHtml(r.detail)}</div>` : ''}
-          <div class="flex gap-2">
-            <button onclick="openPunishUserModal('${escapeHtml(r.actorKey)}','${escapeHtml(r.authorName)}')" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold">Phạt</button>
-            <button onclick="adminDismissReport('${r.id}')" class="px-3 py-1.5 rounded-xl bg-stone-200 dark:bg-neutral-700 font-bold">Bỏ qua</button>
-          </div>
-        </div>`).join('') || `<div class="text-xs text-stone-400 text-center py-6">Không có báo cáo nào.</div>`;
-
-      // Tab 6: Portfolio & About
-      document.getElementById('console-portfolio-list').innerHTML = portfolioItems.map(p => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
-          <span class="font-bold truncate">${escapeHtml(p.title)}</span>
-          <button onclick="adminDeletePortfolioItem('${p.id}')" class="px-2 py-1 rounded-lg bg-rose-500/10 text-rose-600 font-bold shrink-0">Xóa</button>
-        </div>`).join('');
       document.getElementById('admin-about-heading').value = siteSettings.aboutHeading || '';
       document.getElementById('admin-about-avatar').value = siteSettings.aboutAvatar || '';
       document.getElementById('admin-about-bio').value = siteSettings.aboutBio || '';
 
-      // Tab 7: Diary & Keys
-      document.getElementById('console-diary-list').innerHTML = diaryEntries.map(d => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
-          <span class="font-bold truncate">${escapeHtml(d.title)}</span>
-          <button onclick="adminDeleteDiaryEntry('${d.id}')" class="px-2 py-1 rounded-lg bg-rose-500/10 text-rose-600 font-bold shrink-0">Xóa</button>
-        </div>`).join('');
-      document.getElementById('console-diary-keys-list').innerHTML = diaryKeys.map(k => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
-          <code class="font-mono font-bold text-amber-600">${escapeHtml(k)}</code>
-          <button onclick="adminDeleteDiaryKey('${escapeHtml(k)}')" class="px-2 py-1 rounded-lg bg-rose-500/10 text-rose-600 font-bold">Xóa</button>
-        </div>`).join('');
-
-      // Tab 8: Share
       const sc = siteSettings.shareConfig || {};
       document.getElementById('admin-share-live-enabled').checked = !!sc.isLive;
+      document.getElementById('admin-og-default-image').value = sc.defaultOgImage || '';
       document.getElementById('share-opt-copy').checked = sc.platforms?.copy !== false;
       document.getElementById('share-opt-facebook').checked = !!sc.platforms?.facebook;
       document.getElementById('share-opt-instagram').checked = !!sc.platforms?.instagram;
       document.getElementById('share-opt-threads').checked = !!sc.platforms?.threads;
-      document.getElementById('admin-og-default-image').value = sc.defaultOgImage || '';
-      document.getElementById('console-custom-share-list').innerHTML = (sc.customPlatforms || []).map(cp => `
-        <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
-          <span class="font-bold truncate">${escapeHtml(cp.label)}</span>
-          <button onclick="adminDeleteCustomSharePlatform('${cp.id}')" class="text-rose-600 font-bold">Xóa</button>
-        </div>`).join('');
 
-      // Tab 9: Security, EmailJS & Logs
-      const ejs = { ...EMAILJS_DEFAULT_CONFIG, ...(siteSettings.emailjs || {}) };
-      document.getElementById('admin-emailjs-public-key').value = ejs.publicKey;
-      document.getElementById('admin-emailjs-service-id').value = ejs.serviceId;
-      document.getElementById('admin-emailjs-template-id').value = ejs.templateId;
-      document.getElementById('admin-otp-register-ttl').value = ejs.registerOtpMinutes;
-      document.getElementById('admin-otp-reset-ttl').value = ejs.resetOtpMinutes;
       document.getElementById('admin-console-recovery-display').textContent = adminCredentials.recoveryKey;
       document.getElementById('admin-sec-username').value = adminCredentials.username;
-      const unreadLogs = activityLogs.filter(l => !adminReadLogIds.includes(l.id));
-      const logsBadge = document.getElementById('admin-logs-unread-badge');
-      if (logsBadge) {
-        logsBadge.textContent = `${unreadLogs.length} chưa đọc`;
-        logsBadge.classList.toggle('hidden', unreadLogs.length === 0);
+
+      const ejs = siteSettings.emailjs || EMAILJS_DEFAULT_CONFIG;
+      document.getElementById('admin-emailjs-public-key').value = ejs.publicKey || '';
+      document.getElementById('admin-emailjs-service-id').value = ejs.serviceId || '';
+      document.getElementById('admin-emailjs-template-id').value = ejs.templateId || '';
+      document.getElementById('admin-otp-register-ttl').value = ejs.registerOtpMinutes ?? 60;
+      document.getElementById('admin-otp-reset-ttl').value = ejs.resetOtpMinutes ?? 30;
+    }
+
+    function renderAllConsolePanels() {
+      document.getElementById('stat-news-count').textContent = String(newsPosts.length);
+      document.getElementById('stat-guest-count').textContent = String(guestAccounts.length);
+      updateReportBadges();
+
+      // Admin Accounts list (FIX #5)
+      const nextPreview = document.getElementById('admin-next-rcv-preview');
+      if (nextPreview) nextPreview.textContent = `Tiếp theo: #${String(adminRecoveryCounter).padStart(3, '0')}`;
+      const adminListEl = document.getElementById('console-admin-accounts-list');
+      if (adminListEl) {
+        adminListEl.innerHTML = adminAccounts.map(a => `
+          <div class="p-3 rounded-2xl bg-white dark:bg-neutral-900 border ${a.role === 'owner' ? 'border-amber-500/40' : 'border-stone-200 dark:border-neutral-700'} text-xs flex items-start justify-between gap-2">
+            <div class="min-w-0 space-y-0.5">
+              <div class="font-bold flex items-center gap-1.5 flex-wrap">
+                <span>${escapeHtml(a.displayName || a.username)}</span>
+                <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold ${a.role === 'owner' ? 'bg-amber-500/15 text-amber-600' : 'bg-emerald-500/15 text-emerald-600'}">${a.role === 'owner' ? 'OWNER' : 'ADMIN'}</span>
+              </div>
+              <div class="text-stone-500">@${escapeHtml(a.username)}</div>
+              <div class="font-mono text-[10px] text-rose-600 dark:text-rose-400 break-all">RCV: ${escapeHtml(a.recoveryKey)}</div>
+            </div>
+            ${a.role === 'owner'
+              ? `<span class="text-[10px] font-bold text-stone-400 shrink-0"><i class="fa-solid fa-lock"></i></span>`
+              : `<button type="button" onclick="adminDeleteSubAdmin('${escapeHtml(a.username)}')" class="text-rose-500 font-bold text-[11px] shrink-0 hover:underline">Xóa</button>`}
+          </div>`).join('');
+      }
+
+      document.getElementById('console-events-list').innerHTML = (siteSettings.events || []).map(ev => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+          <div class="min-w-0"><div class="font-bold truncate">${escapeHtml(ev.title)}</div><div class="text-[10px] text-stone-400">${escapeHtml(ev.date)}</div></div>
+          <button onclick="adminDeleteEvent('${ev.id}')" class="text-rose-500 font-bold shrink-0">Xóa</button>
+        </div>`).join('') || `<div class="text-xs text-stone-400 text-center py-2">Chưa có sự kiện nào.</div>`;
+
+      document.getElementById('console-news-inspector-list').innerHTML = newsPosts.map(p => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+          <div class="min-w-0"><div class="font-bold truncate">${escapeHtml(p.title)}</div><div class="text-[10px] text-stone-400">${(p.comments||[]).length} bình luận • ${formatTimeAgo(p.createdAt)}</div></div>
+          <button onclick="adminDeleteNewsPost('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-600 font-bold shrink-0">Xóa</button>
+        </div>`).join('') || `<div class="text-xs text-stone-400 text-center py-3">Chưa có bài viết nào.</div>`;
+
+      document.getElementById('console-guest-accounts-list').innerHTML = guestAccounts.map(g => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+          <div class="min-w-0"><div class="font-bold truncate">${escapeHtml(g.displayName)} (@${escapeHtml(g.username)})</div><div class="text-[10px] text-stone-400 truncate">${escapeHtml(g.email)}</div></div>
+          <div class="flex gap-1.5 shrink-0">
+            <button onclick="openPunishUserModal('guest:${escapeHtml(g.username)}','@${escapeHtml(g.username)}')" class="px-2 py-1 rounded-lg bg-amber-500/15 text-amber-600 font-bold text-[10px]">Phạt</button>
+            <button onclick="adminDeleteGuest('${escapeHtml(g.username)}')" class="px-2 py-1 rounded-lg bg-rose-500/10 text-rose-600 font-bold text-[10px]">Xóa</button>
+          </div>
+        </div>`).join('') || `<div class="text-xs text-stone-400 text-center py-2">Chưa có tài khoản Guest nào.</div>`;
+
+      document.getElementById('console-free-guest-history-list').innerHTML = freeGuestHistory.map(f => `
+        <div class="p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs space-y-0.5">
+          <div class="font-bold">${escapeHtml(f.fullName)} (${escapeHtml(f.nickname)})</div>
+          <div class="text-[10px] text-stone-400">${escapeHtml(f.email)} • ${escapeHtml(f.phone)} • CCCD: ${escapeHtml(f.citizenId)}</div>
+        </div>`).join('') || `<div class="text-xs text-stone-400 text-center py-2">Trống.</div>`;
+
+      document.getElementById('console-user-reports-list').innerHTML = userReports.map(r => `
+        <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-neutral-800/60 border border-stone-200 dark:border-neutral-700 text-xs flex items-start justify-between gap-2">
+          <div><div class="font-bold text-rose-600">${escapeHtml(r.reason)}</div><div>Đối tượng: <strong>${escapeHtml(r.authorName)}</strong></div>${r.detail ? `<div class="text-stone-500 mt-0.5">${escapeHtml(r.detail)}</div>` : ''}</div>
+          <button onclick="openPunishUserModal('${escapeHtml(r.actorKey)}','${escapeHtml(r.authorName)}')" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold shrink-0">Phạt</button>
+        </div>`).join('') || `<div class="text-xs text-stone-400 text-center py-4">Chưa có báo cáo nào.</div>`;
+
+      // Unban appeals list (FIX #6)
+      const appealsEl = document.getElementById('console-unban-appeals-list');
+      if (appealsEl) {
+        appealsEl.innerHTML = unbanAppeals.map(a => `
+          <div class="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/25 text-xs space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-amber-700 dark:text-amber-300">@${escapeHtml(a.username)} (${escapeHtml(a.email)})</div>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${a.status === 'pending' ? 'bg-amber-500/20 text-amber-600' : a.status === 'approved' ? 'bg-emerald-500/20 text-emerald-600' : 'bg-rose-500/20 text-rose-600'}">${escapeHtml(a.status.toUpperCase())}</span>
+            </div>
+            <div><strong>Lỗi chọn:</strong> ${escapeHtml(a.violationText || a.violationId)}</div>
+            <div><strong>Lý do:</strong> ${escapeHtml(a.reason)}</div>
+            <div><strong>Cam kết:</strong> ${escapeHtml(a.commitment)}</div>
+            <div class="text-[10px] text-stone-400">${escapeHtml(formatExactDateTime(a.createdAt))}</div>
+            ${a.status === 'pending' ? `<div class="flex gap-2 pt-1">
+              <button type="button" onclick="adminResolveAppeal('${a.id}','approved')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-[11px]">Duyệt &amp; Gỡ khoá</button>
+              <button type="button" onclick="adminResolveAppeal('${a.id}','rejected')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 font-bold text-[11px]">Từ chối</button>
+            </div>` : ''}
+          </div>`).join('') || `<div class="text-xs text-stone-400 text-center py-4">Chưa có yêu cầu gỡ khoá nào.</div>`;
+      }
+
+      // Punishment History list (FIX #6)
+      const punHistEl = document.getElementById('console-punishment-history-list');
+      if (punHistEl) {
+        punHistEl.innerHTML = punishmentHistory.map(h => `
+          <div class="p-3 rounded-2xl bg-stone-50 dark:bg-neutral-800/60 border border-stone-200 dark:border-neutral-700 text-xs flex items-start justify-between gap-2">
+            <div>
+              <div class="font-bold text-rose-600">${escapeHtml(h.targetLabel || h.actorKey)} — ${escapeHtml(penaltyLevelLabel(h.level))}</div>
+              <div class="text-stone-600 dark:text-stone-300 mt-0.5">Lý do: ${escapeHtml(h.reason)}</div>
+              <div class="text-[10px] text-stone-400 mt-0.5">${escapeHtml(formatExactDateTime(h.createdAt))}</div>
+            </div>
+          </div>`).join('') || `<div class="text-xs text-stone-400 text-center py-4">Chưa có lịch sử xử phạt nào.</div>`;
+      }
+
+      document.getElementById('console-portfolio-list').innerHTML = portfolioItems.map(p => `
+        <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+          <span class="truncate font-bold">${escapeHtml(p.title)}</span>
+          <button onclick="adminDeletePortfolio('${p.id}')" class="text-rose-500 font-bold shrink-0">Xóa</button>
+        </div>`).join('');
+
+      document.getElementById('console-diary-list').innerHTML = diaryEntries.map(d => `
+        <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs">
+          <span class="truncate font-bold">${escapeHtml(d.title)}</span>
+          <button onclick="adminDeleteDiary('${d.id}')" class="text-rose-500 font-bold shrink-0">Xóa</button>
+        </div>`).join('');
+
+      document.getElementById('console-diary-keys-list').innerHTML = diaryKeys.map(k => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 text-xs font-mono">
+          <span>${escapeHtml(k)}</span>
+          <button onclick="adminDeleteDiaryKey('${escapeHtml(k)}')" class="text-rose-500 font-bold">Xóa</button>
+        </div>`).join('');
+
+      document.getElementById('console-custom-share-list').innerHTML = (siteSettings.shareConfig?.customPlatforms || []).map((c, idx) => `
+        <div class="flex items-center justify-between p-2 rounded-xl bg-white dark:bg-neutral-900 text-xs">
+          <span><strong>${escapeHtml(c.label)}</strong>: ${escapeHtml(c.url)}</span>
+          <button onclick="siteSettings.shareConfig.customPlatforms.splice(${idx},1);persistLocalState();renderAllConsolePanels()" class="text-rose-500 font-bold">Xóa</button>
+        </div>`).join('');
+
+      const unreadLogsCount = activityLogs.filter(l => !adminReadLogIds.includes(l.id)).length;
+      const unreadBadge = document.getElementById('admin-logs-unread-badge');
+      if (unreadBadge) {
+        unreadBadge.textContent = `${unreadLogsCount} chưa đọc`;
+        unreadBadge.classList.toggle('hidden', unreadLogsCount === 0);
       }
       const filterBtn = document.getElementById('admin-logs-filter-btn');
-      if (filterBtn) {
-        filterBtn.textContent = adminLogsFilterMode === 'unread' ? 'Đang lọc: Chưa đọc' : 'Tất cả';
-      }
-      const visibleLogs = adminLogsFilterMode === 'unread' ? unreadLogs : activityLogs;
+      if (filterBtn) filterBtn.textContent = adminLogsFilterMode === 'unread' ? 'Đang lọc: Chưa đọc' : 'Tất cả';
+
+      const visibleLogs = adminLogsFilterMode === 'unread' ? activityLogs.filter(l => !adminReadLogIds.includes(l.id)) : activityLogs;
       document.getElementById('console-activity-logs-list').innerHTML = visibleLogs.map(l => {
         const isUnread = !adminReadLogIds.includes(l.id);
         return `
-          <div onclick="adminMarkLogRead('${escapeHtml(l.id)}')" class="p-2.5 rounded-xl border text-xs flex items-start justify-between gap-2 cursor-pointer transition-all ${isUnread ? 'bg-emerald-500/10 border-emerald-500/35' : 'bg-white dark:bg-neutral-900 border-stone-200 dark:border-neutral-700 opacity-75'}">
-            <div class="min-w-0 flex items-start gap-2">
-              <span class="mt-1.5 w-2 h-2 rounded-full shrink-0 ${isUnread ? 'bg-emerald-500' : 'bg-stone-300 dark:bg-neutral-600'}"></span>
-              <div class="min-w-0">
-                <span class="font-bold">${escapeHtml(l.who)}:</span> <span>${escapeHtml(l.action)}</span>
-                <div class="text-[10px] text-stone-400 mt-0.5">${escapeHtml(formatExactDateTime(l.createdAt))}</div>
+          <div class="p-2.5 rounded-xl border text-[11px] flex items-start justify-between gap-2 transition-all ${isUnread ? 'bg-rose-500/10 border-rose-500/30' : 'bg-white dark:bg-neutral-900 border-stone-200 dark:border-neutral-700 opacity-75'}">
+            <div class="min-w-0">
+              <div class="font-bold flex items-center gap-1.5 flex-wrap">
+                ${isUnread ? '<span class="w-2 h-2 rounded-full bg-rose-600 shrink-0"></span>' : ''}
+                <span>${escapeHtml(l.who)}:</span>
+                <span class="font-normal">${escapeHtml(l.action)}</span>
               </div>
+              <div class="text-[10px] text-stone-400 mt-0.5">${escapeHtml(formatExactDateTime(l.createdAt))}</div>
             </div>
-            <span class="text-[10px] text-stone-400 shrink-0">${formatTimeAgo(l.createdAt)}</span>
+            <button type="button" onclick="adminToggleLogRead('${l.id}')" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-neutral-800 text-[10px] font-bold shrink-0 hover:opacity-80">
+              ${isUnread ? 'Đã đọc' : 'Chưa đọc'}
+            </button>
           </div>`;
-      }).join('') || `<div class="text-xs text-stone-400 text-center py-4">${adminLogsFilterMode === 'unread' ? 'Không còn log chưa đọc.' : 'Chưa có log nào.'}</div>`;
+      }).join('') || `<div class="text-xs text-stone-400 text-center py-4">${adminLogsFilterMode === 'unread' ? 'Không còn log chưa đọc nào.' : 'Chưa có lịch sử logs.'}</div>`;
     }
 
-    /* ==================== AUTH HEADER & MODAL HELPERS ==================== */
+    /* ==================== NAVIGATION & AUTH MODAL (FIX #1 & FIX #2) ==================== */
+    window.switchView = function(viewId) {
+      const targetId = viewId === 'view-admin-console' && currentUser?.role !== 'admin' ? 'view-home' : viewId;
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(targetId)?.classList.remove('hidden');
+      currentViewId = targetId;
+
+      // Sync URL hash dynamically (FIX #2)
+      if (isSafeForHistoryRouting()) {
+        const hash = VIEW_URL_MAP[targetId] || '#home';
+        if (window.location.hash !== hash || window.location.search) {
+          window.history.replaceState({}, '', window.location.pathname + hash);
+        }
+      }
+
+      persistSessionState();
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const isActive = btn.getAttribute('data-nav') === targetId;
+        btn.classList.toggle('bg-white', isActive);
+        btn.classList.toggle('dark:bg-neutral-800', isActive);
+        btn.classList.toggle('text-rose-600', isActive);
+        btn.classList.toggle('dark:text-rose-400', isActive);
+        btn.classList.toggle('shadow-sm', isActive);
+      });
+      if (targetId === 'view-news') renderNews();
+      else if (targetId === 'view-portfolio') renderPortfolio();
+      else if (targetId === 'view-admin-console') { prefillConsoleForms(); renderAllConsolePanels(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.openAdminConsole = function() {
+      if (currentUser?.role !== 'admin') { showToast('Chỉ Admin mới mở được Admin Console!', 'error'); return; }
+      switchView('view-admin-console');
+    };
+    window.switchAdminTab = function(tabId) {
+      activeAdminTabId = tabId;
+      document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(tabId)?.classList.remove('hidden');
+      document.querySelectorAll('.admin-tab-btn').forEach(b => {
+        const active = b.getAttribute('data-admin-tab') === tabId;
+        b.className = `admin-tab-btn shrink-0 w-auto lg:w-full px-4 py-3 rounded-2xl text-xs font-bold flex items-center justify-between gap-3 transition-all ${active ? 'bg-rose-600 text-white shadow-md' : 'bg-stone-100 dark:bg-neutral-800'}`;
+      });
+      renderAllConsolePanels();
+    };
     function updateAuthHeaderUI() {
-      const labelEl = document.getElementById('header-auth-label');
+      const label = document.getElementById('header-auth-label');
       const adminBtn = document.getElementById('header-admin-console-btn');
-      if (labelEl) {
-        if (currentUser) {
-          labelEl.textContent = currentUser.displayName || currentUser.nickname || currentUser.username || 'Account';
-        } else {
-          labelEl.textContent = 'Login';
-        }
+      if (currentUser) {
+        label.textContent = currentUser.displayName || currentUser.nickname || currentUser.username || 'User';
+        adminBtn.classList.toggle('hidden', currentUser.role !== 'admin');
+        adminBtn.classList.toggle('inline-flex', currentUser.role === 'admin');
+      } else {
+        label.textContent = 'Login';
+        adminBtn.classList.add('hidden');
+        adminBtn.classList.remove('inline-flex');
       }
-      if (adminBtn) {
-        const isAdmin = currentUser?.role === 'admin';
-        adminBtn.classList.toggle('hidden', !isAdmin);
-        adminBtn.classList.toggle('inline-flex', isAdmin);
-      }
+      updateNotifBadge();
     }
-
     window.handleHeaderAuthClick = function() {
-      if (!currentUser) {
-        openAuthModal();
-        return;
-      }
-      showCustomConfirm(
-        'Đăng xuất tài khoản',
-        `Bạn muốn đăng xuất khỏi "${currentUser.displayName || currentUser.nickname || currentUser.username}"?`,
-        () => {
-          const prevName = currentUser.displayName || currentUser.nickname || currentUser.username;
-          const wasAdmin = currentUser.role === 'admin';
-          addActivityLog(`${prevName} đã đăng xuất`);
-          currentUser = null;
-          persistSessionState();
-          updateAuthHeaderUI();
-          updateNotifBadge();
-          runMatrixBootSequence({
-            modeBadge: 'AUTH // LOGOUT',
-            title: 'Đang đăng xuất tài khoản...',
-            logs: [
-              '> Đang đóng phiên làm việc hiện tại...',
-              '> Đang làm mới trạng thái giao diện...',
-              '> Đã đăng xuất an toàn.'
-            ],
-            durationMs: 700,
-            onComplete: () => {
-              if (wasAdmin && currentViewId === 'view-admin-console') {
-                switchView('view-home');
-              } else {
-                renderNews();
-              }
-              showToast('Đã đăng xuất thành công.', 'info');
-            }
-          });
-        }
-      );
+      if (!currentUser) { openAuthModal(); return; }
+      showCustomConfirm('Đăng xuất', `Bạn muốn đăng xuất khỏi tài khoản "${currentUser.displayName || currentUser.username}"?`, () => {
+        currentUser = null;
+        persistSessionState();
+        updateAuthHeaderUI();
+        if (currentViewId === 'view-admin-console') switchView('view-home');
+        showToast('Đã đăng xuất.', 'info');
+      });
     };
 
+    // Single clean openAuthModal & closeAuthModal (FIX #1: no duplicate, disables inputs when closed)
     window.openAuthModal = function() {
       const modal = document.getElementById('auth-modal');
       if (!modal) return;
-      // Chỉ bật type="password" và autocomplete khi người dùng thực sự mở cổng Login
-      modal.querySelectorAll('[data-login-type="password"]').forEach(el => {
-        el.type = 'password';
-      });
+      modal.querySelectorAll('input').forEach(el => { el.disabled = false; });
+      modal.querySelectorAll('[data-login-type="password"]').forEach(el => { el.type = 'password'; });
       modal.querySelectorAll('[data-login-autocomplete]').forEach(el => {
         el.setAttribute('autocomplete', el.getAttribute('data-login-autocomplete'));
       });
@@ -3319,18 +3522,12 @@
     window.closeAuthModal = function() {
       const modal = document.getElementById('auth-modal');
       if (!modal) return;
-      // Tắt type="password" và autocomplete khi đóng cổng Login để trình duyệt không popup hỏi lưu mật khẩu
-      modal.querySelectorAll('[data-login-type="password"]').forEach(el => {
-        el.type = 'text';
-      });
-      modal.querySelectorAll('[data-login-autocomplete]').forEach(el => {
-        el.setAttribute('autocomplete', 'off');
-      });
+      modal.querySelectorAll('[data-login-type="password"]').forEach(el => { el.type = 'text'; });
+      modal.querySelectorAll('[data-login-autocomplete]').forEach(el => { el.setAttribute('autocomplete', 'off'); });
+      modal.querySelectorAll('input').forEach(el => { el.disabled = true; });
       modal.classList.add('hidden');
     };
-    window.closeAuthModal = function() {
-      document.getElementById('auth-modal')?.classList.add('hidden');
-    };
+
     window.backToRoleChooser = function() {
       document.getElementById('auth-role-chooser')?.classList.remove('hidden');
       document.getElementById('auth-guest-panel')?.classList.add('hidden');
@@ -3344,36 +3541,23 @@
       document.getElementById('auth-admin-panel')?.classList.toggle('hidden', role !== 'admin');
     };
     window.switchGuestSubTab = function(tab) {
-      const isLogin = tab === 'login';
-      document.getElementById('guest-login-box')?.classList.toggle('hidden', !isLogin);
-      document.getElementById('guest-register-box')?.classList.toggle('hidden', isLogin);
-      const loginBtn = document.getElementById('guest-subtab-login');
-      const regBtn = document.getElementById('guest-subtab-register');
-      if (loginBtn) {
-        loginBtn.className = isLogin
-          ? 'py-2 rounded-xl bg-white dark:bg-neutral-900 text-xs font-bold shadow-sm transition-all'
-          : 'py-2 rounded-xl text-xs font-bold text-stone-500 transition-all';
-      }
-      if (regBtn) {
-        regBtn.className = !isLogin
-          ? 'py-2 rounded-xl bg-white dark:bg-neutral-900 text-xs font-bold shadow-sm transition-all'
-          : 'py-2 rounded-xl text-xs font-bold text-stone-500 transition-all';
-      }
+      document.getElementById('guest-login-box')?.classList.toggle('hidden', tab !== 'login');
+      document.getElementById('guest-register-box')?.classList.toggle('hidden', tab !== 'register');
+      document.getElementById('guest-subtab-login').className = `py-2 rounded-xl text-xs font-bold transition-all ${tab === 'login' ? 'bg-white dark:bg-neutral-900 shadow-sm' : 'text-stone-500'}`;
+      document.getElementById('guest-subtab-register').className = `py-2 rounded-xl text-xs font-bold transition-all ${tab === 'register' ? 'bg-white dark:bg-neutral-900 shadow-sm' : 'text-stone-500'}`;
     };
     window.toggleAdminRecoveryForm = function(show) {
-      document.getElementById('admin-login-subform')?.classList.toggle('hidden', !!show);
+      document.getElementById('admin-login-subform')?.classList.toggle('hidden', show);
       document.getElementById('admin-recovery-subform')?.classList.toggle('hidden', !show);
     };
 
     function renderAllViews() {
       applySiteSettingsToDOM();
-      updateAuthHeaderUI();
-      updateNotifBadge();
-      updateReportBadges();
       renderNews();
       renderPortfolio();
       if (isDiaryUnlocked) renderDiaryEntries();
-      if (currentViewId === 'view-admin-console') renderAllConsolePanels();
+      if (currentViewId === 'view-admin-console') { prefillConsoleForms(); renderAllConsolePanels(); }
+      updateAuthHeaderUI();
     }
 
     function handleOtpReturnQuery() {
@@ -3383,6 +3567,12 @@
       const user = params.get('user') || '';
       if (mode === 'register') showToast(`Xác thực OTP thành công! Tài khoản @${user} đã sẵn sàng đăng nhập.`, 'success');
       else if (mode === 'reset') showToast(`Đã đổi mật khẩu mới cho @${user}! Bạn đăng nhập ngay nhé.`, 'success');
+
+      // Clear ?otp_verified=1... from URL bar immediately (FIX #2)
+      if (isSafeForHistoryRouting()) {
+        window.history.replaceState({}, '', window.location.pathname + '#home');
+      }
+
       openAuthModal();
       selectAuthRole('guest');
       switchGuestSubTab('login');
@@ -3390,45 +3580,48 @@
       if (loginUser && user) loginUser.value = user;
     }
 
-    /* ==================== INIT ==================== */
-    window.addEventListener('DOMContentLoaded', () => {
+    /* ==================== INITIALIZE ==================== */
+    document.addEventListener('DOMContentLoaded', () => {
       initSavedTheme();
       loadLocalState();
       loadAdminReadLogsStorage();
       restoreSessionStateOnLoad();
       setupIdleTracking();
-      startEventsCountdownTimer();
-      renderAllViews();
-      switchView(currentViewId || 'view-home');
 
-      const returningFromOtp = new URLSearchParams(window.location.search).get('otp_verified') === '1';
-      initSupabase();
-
-      if (returningFromOtp) {
-        stopMatrixRain();
-        document.getElementById('matrix-boot-overlay')?.classList.add('hidden');
-        handleOtpReturnQuery();
-      } else {
-        const navEntry = performance.getEntriesByType?.('navigation')?.[0];
-        const isReload = navEntry?.type === 'reload';
-        runMatrixBootSequence({
-          modeBadge: isReload ? 'SYSTEM RELOAD // F5' : 'SYSTEM BOOT // INITIALIZING',
-          title: isReload ? 'ĐANG TẢI LẠI KHÔNG GIAN...' : 'SYSTEM IS INITIALIZING...',
-          durationMs: isReload ? 850 : 1150,
-          onComplete: () => {
-            showFullscreenSyncOverlay(
-              'Đang tạo không gian riêng...',
-              'Chờ một chút để trang tải đầy đủ nội dung nhé.',
-              'PHELAN AMITY'
-            );
-            setTimeout(() => {
-              hideFullscreenSyncOverlay();
-              handleOtpReturnQuery();
-              openAnnouncementModal(false);
-            }, 950);
-          }
-        });
+      // Restore tab from URL hash if present (FIX #2)
+      if (HASH_TO_VIEW[window.location.hash]) {
+        const hv = HASH_TO_VIEW[window.location.hash];
+        if (hv !== 'view-admin-console' || currentUser?.role === 'admin') currentViewId = hv;
       }
+
+      renderAllViews();
+      switchView(currentViewId);
+      startEventsCountdownTimer();
+      handleOtpReturnQuery();
+
+      // Step 1: Matrix boot/rain -> Step 2: Fullscreen sync overlay -> Step 3: Home & Announcement popup
+      runMatrixBootSequence({
+        modeBadge: 'SYSTEM BOOT // INITIALIZING',
+        title: 'SYSTEM IS INITIALIZING...',
+        logs: [
+          '> Đang khởi tạo Phelan Amity Personal Space...',
+          '> Đang tải cấu hình giao diện, bảng tin & mã bảo mật...',
+          '> Kết nối đồng bộ dữ liệu đám mây Supabase...'
+        ],
+        durationMs: 1150,
+        onComplete: () => {
+          showFullscreenSyncOverlay(
+            'Đang tạo không gian riêng...',
+            'Chờ một chút để trang tải đầy đủ nội dung mới nhất nhé.',
+            'ĐANG ĐỒNG BỘ',
+            () => {
+              hideFullscreenSyncOverlay();
+              openAnnouncementModal(false);
+            }
+          );
+          initSupabase();
+        }
+      });
     });
   </script>
 </body>
